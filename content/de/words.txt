@@ -1,0 +1,209 @@
+# Словарь немецкого: 200 частотных слов. Порядок строк = порядок изучения (по частотности).
+#
+# Формат: лемма | часть речи | перевод (ru) | формы | отображение
+#   часть речи: pron, v, conj, part, art, det, adv, adj, prep, intj, num,
+#               n.m / n.f / n.n (существительное с родом), n.pl (только мн. ч.), n (без артикля)
+#   формы: через запятую. Для глаголов, прилагательных и det правильные формы
+#          добавляются автоматически; «=» в начале — только перечисленные формы.
+#   отображение: как показывать слово, если не совпадает с леммой (необязательно).
+
+ich | pron | я | mich, mir
+du | pron | ты | dich, dir
+er | pron | он | ihn, ihm
+sie | pron | она; они; Вы (вежливо) | Sie, Ihnen
+sein | v | быть, являться | =bin, bist, ist, sind, seid, war, warst, waren
+haben | v | иметь (у меня есть) | =habe, hast, hat, habt, hatte, hatten
+und | conj | и
+nicht | part | не
+ja | part | да
+nein | part | нет
+der | art | определённый артикль; das — «это» | die, das, den, dem, des | der / die / das
+ein | art | неопределённый артикль; один | eine, einen, einem, einer, eines | ein / eine
+es | pron | оно; это
+wir | pron | мы | uns
+ihr | pron | вы (вы все) | euch
+hier | adv | здесь, тут
+da | adv | там, тут; вот
+gut | adj | хороший; хорошо
+sehr | adv | очень
+auch | adv | тоже, также
+was | pron | что
+wer | pron | кто | wen, wem
+wo | adv | где
+woher | adv | откуда
+wie | adv | как
+mein | det | мой
+dein | det | твой
+kein | det | никакой; не (перед сущ.)
+aber | conj | но
+oder | conj | или
+jetzt | adv | сейчас
+heute | adv | сегодня
+noch | adv | ещё
+schon | adv | уже
+so | adv | так, такой
+machen | v | делать
+gehen | v | идти, ходить
+kommen | v | приходить, приезжать
+in | prep | в
+mit | prep | с
+zu | prep | к; (zu Hause — дома)
+auf | prep | на
+für | prep | для
+aus | prep | из
+nach | prep | в (город, страну); после; (nach Hause — домой)
+von | prep | от
+an | prep | у, на; (am Abend — вечером)
+um | prep | в (о времени: um drei Uhr)
+bis | prep | до
+Mann | n.m | мужчина; муж | Männer
+Frau | n.f | женщина; жена | Frauen
+Kind | n.n | ребёнок | Kinder
+Haus | n.n | дом | Hause, Häuser
+heißen | v | называться (меня зовут)
+wohnen | v | жить, проживать
+Name | n.m | имя | Namen
+Tag | n.m | день | Tage
+groß | adj | большой; высокий
+klein | adj | маленький
+viel | adv | много | viele, vielen
+danke | intj | спасибо
+bitte | intj | пожалуйста
+hallo | intj | привет
+können | v | мочь, уметь | =kann, kannst, können, könnt
+wollen | v | хотеть | =will, willst, wollen, wollt
+müssen | v | быть должным, нужно | =muss, musst, müssen, müsst
+mögen | v | нравиться | =mag, magst, mögen, mögt
+möchten | v | хотеть бы (вежливо)
+gern | adv | охотно, с удовольствием | gerne
+trinken | v | пить
+essen | v | есть, кушать | =esse, isst, essen, esst
+Wasser | n.n | вода
+Kaffee | n.m | кофе
+Tee | n.m | чай
+Brot | n.n | хлеб
+Milch | n.f | молоко
+Freund | n.m | друг | Freunde, Freunden
+Freundin | n.f | подруга
+Mutter | n.f | мать, мама
+Vater | n.m | отец, папа
+Familie | n.f | семья
+Bruder | n.m | брат | Brüder
+Schwester | n.f | сестра
+Sohn | n.m | сын
+Tochter | n.f | дочь
+unser | det | наш
+sprechen | v | говорить (на языке), разговаривать | =spreche, sprichst, spricht, sprechen, sprecht
+Deutsch | n | немецкий язык
+Russisch | n | русский язык
+lernen | v | учить, изучать
+verstehen | v | понимать
+sagen | v | сказать, говорить
+sehen | v | видеть, смотреть | =sehe, siehst, sieht, sehen, seht
+wissen | v | знать (что-то) | =weiß, weißt, wissen, wisst
+kennen | v | знать (быть знакомым)
+finden | v | находить; считать
+geben | v | давать; es gibt — есть, имеется | =gebe, gibst, gibt, geben, gebt
+nehmen | v | брать | =nehme, nimmst, nimmt, nehmen, nehmt
+brauchen | v | нуждаться (мне нужно)
+kaufen | v | покупать
+arbeiten | v | работать
+Arbeit | n.f | работа
+Schule | n.f | школа
+Stadt | n.f | город
+Straße | n.f | улица
+Auto | n.n | машина, автомобиль
+Zug | n.m | поезд
+Bus | n.m | автобус
+fahren | v | ехать, ездить | =fahre, fährst, fährt, fahren, fahrt
+Zeit | n.f | время
+Uhr | n.f | часы; час (о времени)
+Stunde | n.f | час (60 минут) | Stunden
+Jahr | n.n | год | Jahre
+Woche | n.f | неделя | Wochen
+morgen | adv | завтра
+gestern | adv | вчера
+immer | adv | всегда
+oft | adv | часто
+nie | adv | никогда
+wieder | adv | снова
+nur | adv | только
+dann | adv | потом, тогда
+neu | adj | новый
+alt | adj | старый
+schön | adj | красивый; прекрасно
+schwer | adj | трудный; тяжёлый
+leicht | adj | лёгкий
+Buch | n.n | книга | Bücher
+lesen | v | читать | =lese, liest, lesen, lest
+schreiben | v | писать
+hören | v | слушать; слышать
+Musik | n.f | музыка
+spielen | v | играть
+Hund | n.m | собака
+Katze | n.f | кошка | Katzen
+lieben | v | любить
+schlafen | v | спать | =schlafe, schläfst, schläft, schlafen, schlaft
+müde | adj | усталый
+krank | adj | больной
+Apfel | n.m | яблоко
+Geld | n.n | деньги
+Euro | n.m | евро
+teuer | adj | дорогой | teure, teuren, teurer, teures
+billig | adj | дешёвый
+Tisch | n.m | стол
+Tür | n.f | дверь
+Fenster | n.n | окно
+Zimmer | n.n | комната
+Wohnung | n.f | квартира
+Essen | n.n | еда
+kochen | v | готовить (еду), варить
+heiß | adj | горячий; жаркий | =heißer, heißes, heißem
+kalt | adj | холодный
+warm | adj | тёплый
+Wetter | n.n | погода
+Sonne | n.f | солнце
+Abend | n.m | вечер
+Nacht | n.f | ночь
+warten | v | ждать
+helfen | v | помогать | =helfe, hilfst, hilft, helfen, helft
+fragen | v | спрашивать
+Frage | n.f | вопрос | Fragen
+zwei | num | два
+drei | num | три
+zehn | num | десять
+Bier | n.n | пиво
+Mädchen | n.n | девочка, девушка
+Lehrer | n.m | учитель
+Arzt | n.m | врач
+nett | adj | милый, приятный
+schnell | adj | быстрый; быстро
+langsam | adj | медленный; медленно
+richtig | adj | правильный; правильно
+spät | adj | поздний; поздно
+früh | adj | ранний; рано
+Land | n.n | страна; деревня (auf dem Land)
+Deutschland | n | Германия
+Kino | n.n | кино, кинотеатр
+Bahnhof | n.m | вокзал
+Hunger | n.m | голод
+bleiben | v | оставаться
+zusammen | adv | вместе
+dort | adv | там
+links | adv | слева, налево
+rechts | adv | справа, направо
+warum | adv | почему
+wann | adv | когда
+bald | adv | скоро
+leider | adv | к сожалению
+vielleicht | adv | может быть
+natürlich | adv | конечно
+mehr | adv | больше
+alles | pron | всё
+nichts | pron | ничего
+etwas | pron | что-то; немного
+Sport | n.m | спорт
+Film | n.m | фильм
+Fisch | n.m | рыба
+Geburtstag | n.m | день рождения
+Urlaub | n.m | отпуск

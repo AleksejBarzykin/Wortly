@@ -1,0 +1,12 @@
+{
+  "ui": "ru",
+  "languages": [
+    {
+      "code": "de",
+      "name": "Немецкий",
+      "tts": "de-DE",
+      "words": "data/de/words.json",
+      "sentences": "data/de/sentences.json"
+    }
+  ]
+}

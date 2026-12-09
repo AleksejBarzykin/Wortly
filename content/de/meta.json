@@ -1,0 +1,14 @@
+{
+  "code": "de",
+  "name": "Немецкий",
+  "tts": "de-DE",
+  "contractions": {
+    "im": ["in", "der"],
+    "ins": ["in", "der"],
+    "am": ["an", "der"],
+    "zum": ["zu", "der"],
+    "zur": ["zu", "der"],
+    "vom": ["von", "der"]
+  },
+  "names": ["Anna", "Tom", "Max", "Lena", "Paul", "Maria", "Peter", "Eva", "Berlin", "München", "Hamburg", "Wien", "Moskau"]
+}

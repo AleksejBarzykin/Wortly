@@ -1,0 +1,75 @@
+import { loadLanguage } from './data.js';
+import * as store from './store.js';
+import { closeSheet, esc } from './ui.js';
+import { stopSpeaking } from './speech.js';
+import { renderHome } from './views/home.js';
+import { renderLesson } from './views/lesson.js';
+import { renderReview } from './views/review.js';
+import { renderReading } from './views/reading.js';
+import { renderSettings } from './views/settings.js';
+
+const root = document.getElementById('view');
+
+const routes = {
+  '': renderHome,
+  lesson: renderLesson,
+  review: (el, ctx) => renderReview(el, ctx, { practice: false }),
+  practice: (el, ctx) => renderReview(el, ctx, { practice: true }),
+  read: renderReading,
+  settings: renderSettings,
+};
+
+let ctx = null;
+let cleanup = null;
+
+function route() {
+  if (!ctx) return;
+  if (typeof cleanup === 'function') cleanup();
+  cleanup = null;
+  closeSheet();
+  stopSpeaking();
+  const name = location.hash.replace(/^#\/?/, '').split('?')[0];
+  const view = routes[name] || routes[''];
+  root.innerHTML = '';
+  root.dataset.view = name || 'home';
+  window.scrollTo(0, 0);
+  cleanup = view(root, ctx);
+}
+
+async function boot() {
+  try {
+    const data = await loadLanguage(store.getLang());
+    ctx = {
+      data,
+      go: (path) => {
+        const target = `#/${path}`;
+        if (location.hash === target) route();
+        else location.hash = target;
+      },
+    };
+    route();
+  } catch (err) {
+    console.error(err);
+    root.innerHTML = `
+      <div class="empty">
+        <h2>Не удалось загрузить слова</h2>
+        <p>Проверьте подключение к интернету и откройте приложение ещё раз.</p>
+        <p class="muted">${esc(err.message)}</p>
+      </div>`;
+  }
+}
+
+window.addEventListener('hashchange', route);
+
+// Новый день мог наступить, пока приложение было свёрнуто: перерисовываем главный экран.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && (root.dataset.view === 'home')) route();
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('SW:', err));
+  });
+}
+
+boot();

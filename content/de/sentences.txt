@@ -1,0 +1,766 @@
+# Простые предложения уровня A1: «немецкое предложение | перевод».
+# Базовые формы слов скрипт tools/build_data.py находит сам.
+# Неоднозначное слово: Wort{lemma}; имена собственные перечислены в meta.json.
+
+# --- Я, ты, он, она; быть ---
+Ich bin hier. | Я здесь.
+Du bist hier. | Ты здесь.
+Er ist hier. | Он здесь.
+Sie ist hier. | Она здесь.
+Wir sind hier. | Мы здесь.
+Ihr seid hier. | Вы здесь.
+Sie sind hier. | Они здесь.
+Ich bin da. | Я тут.
+Er ist da. | Он там.
+Ist er da? | Он там?
+Bist du da? | Ты тут?
+Seid ihr da? | Вы тут?
+Ihr seid da. | Вы тут.
+Ja, ich bin da. | Да, я тут.
+Ja, wir sind hier. | Да, мы здесь.
+Nein, er ist nicht da. | Нет, его нет.
+Nein, sie ist nicht hier. | Нет, её здесь нет.
+Ich bin nicht hier. | Меня здесь нет.
+Er ist nicht hier. | Его здесь нет.
+Sie ist nicht da. | Её нет.
+Wir sind nicht da. | Нас нет.
+Ich bin hier und du bist da. | Я здесь, а ты там.
+Ich bin Anna. | Я Анна.
+Du bist Tom. | Ты Том.
+Er ist Max. | Он Макс.
+Sie ist Lena. | Она Лена.
+Bist du Paul? | Ты Пауль?
+Ja, ich bin Paul. | Да, я Пауль.
+Nein, ich bin nicht Paul. | Нет, я не Пауль.
+Ich bin Anna und du bist Tom. | Я Анна, а ты Том.
+Er und sie sind da. | Он и она там.
+
+# --- иметь ---
+Ich habe es. | Оно у меня.
+Du hast es. | Оно у тебя.
+Sie hat es. | Оно у неё.
+Wir haben es. | Оно у нас.
+Habt ihr es? | Оно у вас?
+Hast du es? | Оно у тебя?
+Ja, ich habe es. | Да, оно у меня.
+Er hat es nicht. | У него этого нет.
+Ich habe es nicht. | У меня этого нет.
+Ich habe es auch. | У меня оно тоже есть.
+Es ist da. | Оно там.
+Es ist hier. | Оно здесь.
+Ist es hier? | Оно здесь?
+
+# --- артикли, это ---
+Das ist ein Haus. | Это дом.
+Das ist mein Haus. | Это мой дом.
+Das Haus ist groß. | Дом большой.
+Das Haus ist klein. | Дом маленький.
+Das ist ein Mann. | Это мужчина.
+Das ist eine Frau. | Это женщина.
+Das ist ein Kind. | Это ребёнок.
+Der Mann ist hier. | Мужчина здесь.
+Die Frau ist da. | Женщина там.
+Das Kind ist klein. | Ребёнок маленький.
+Das Kind ist hier. | Ребёнок здесь.
+Der Mann ist nicht da. | Мужчины нет.
+Die Frau ist nett. | Женщина милая.
+Ist das dein Haus? | Это твой дом?
+Ja, das ist mein Haus. | Да, это мой дом.
+Nein, das ist nicht mein Haus. | Нет, это не мой дом.
+Das ist dein Kind. | Это твой ребёнок.
+Das ist kein Haus. | Это не дом.
+Ich habe ein Haus. | У меня есть дом.
+Ich habe kein Haus. | У меня нет дома.
+Er hat ein Kind. | У него есть ребёнок.
+Sie hat zwei Kinder. | У неё двое детей.
+Wir haben drei Kinder. | У нас трое детей.
+Hast du Kinder? | У тебя есть дети?
+Nein, ich habe keine Kinder. | Нет, у меня нет детей.
+Das Haus ist alt, aber schön. | Дом старый, но красивый.
+Mein Haus ist klein, aber gut. | Мой дом маленький, но хороший.
+Ist das Haus groß oder klein? | Дом большой или маленький?
+
+# --- хорошо, тоже, очень ---
+Das ist gut. | Это хорошо.
+Das ist sehr gut. | Это очень хорошо.
+Das ist nicht gut. | Это нехорошо.
+Ist das gut? | Это хорошо?
+Ja, das ist gut. | Да, это хорошо.
+Das ist auch gut. | Это тоже хорошо.
+Es ist gut. | Хорошо.
+Er ist gut. | Он хороший.
+Sie ist sehr gut. | Она очень хорошая.
+Du bist gut! | Ты молодец!
+Ich bin auch hier. | Я тоже здесь.
+Er ist auch da. | Он тоже там.
+Wir sind auch da. | Мы тоже тут.
+Sie ist auch nicht da. | Её тоже нет.
+
+# --- вопросы ---
+Was ist das? | Что это?
+Was hast du? | Что у тебя?
+Was hat er? | Что у него?
+Wer ist das? | Кто это?
+Wer ist da? | Кто там?
+Wer bist du? | Кто ты?
+Wer ist er? | Кто он?
+Wer ist sie? | Кто она?
+Wer seid ihr? | Кто вы?
+Wer hat es? | У кого оно?
+Wo bist du? | Где ты?
+Wo ist er? | Где он?
+Wo ist sie? | Где она?
+Wo ist es? | Где оно?
+Wo sind wir? | Где мы?
+Wo seid ihr? | Где вы?
+Wo ist das Kind? | Где ребёнок?
+Wo ist der Mann? | Где мужчина?
+Wo ist die Frau? | Где женщина?
+Woher kommst du? | Откуда ты?
+Woher kommen Sie? | Откуда Вы?
+Woher kommt er? | Откуда он?
+Wie heißt du? | Как тебя зовут?
+Wie heißt er? | Как его зовут?
+Wie heißt sie? | Как её зовут?
+Wie heißen Sie? | Как Вас зовут?
+Wie ist dein Name? | Как твоё имя?
+Wie geht es dir? | Как у тебя дела?
+Wie geht es Ihnen? | Как у Вас дела?
+Wie ist das Wetter? | Какая погода?
+Wie alt bist du? | Сколько тебе лет?
+
+# --- мой, твой, никакой ---
+Das ist mein Mann. | Это мой муж.
+Das ist meine Frau. | Это моя жена.
+Das ist mein Kind. | Это мой ребёнок.
+Ist das dein Mann? | Это твой муж?
+Ist das deine Frau? | Это твоя жена?
+Ist das dein Kind? | Это твой ребёнок?
+Mein Name ist Max. | Меня зовут Макс.
+Mein Name ist Anna. | Меня зовут Анна.
+Das ist kein Kind. | Это не ребёнок.
+Er hat keine Frau. | У него нет жены.
+Das ist mein Name. | Это моё имя.
+Dein Name ist schön. | У тебя красивое имя.
+
+# --- сейчас, сегодня, ещё, уже ---
+Ich bin jetzt hier. | Я сейчас здесь.
+Er ist jetzt da. | Он сейчас там.
+Wo bist du jetzt? | Где ты сейчас?
+Heute bin ich hier. | Сегодня я здесь.
+Heute ist er nicht da. | Сегодня его нет.
+Bist du heute da? | Ты сегодня тут?
+Bist du noch da? | Ты ещё там?
+Ja, ich bin noch hier. | Да, я ещё здесь.
+Er ist noch nicht da. | Его ещё нет.
+Er ist schon da. | Он уже здесь.
+Sie ist schon hier. | Она уже здесь.
+Bist du schon da? | Ты уже тут?
+Wir sind schon hier. | Мы уже здесь.
+Das ist so gut! | Это так хорошо!
+Das Kind ist so klein. | Ребёнок такой маленький.
+Das Haus ist so groß! | Дом такой большой!
+Er ist so nett. | Он такой милый.
+
+# --- делать, идти, приходить ---
+Was machst du? | Что ты делаешь?
+Was machst du heute? | Что ты делаешь сегодня?
+Was macht er jetzt? | Что он сейчас делает?
+Was machen wir heute? | Что мы сегодня делаем?
+Was macht ihr? | Что вы делаете?
+Ich mache das. | Я это делаю.
+Er macht das gut. | Он делает это хорошо.
+Wir machen das zusammen. | Мы делаем это вместе.
+Das mache ich morgen. | Это я сделаю завтра.
+Ich gehe jetzt. | Я сейчас ухожу.
+Wir gehen jetzt. | Мы сейчас уходим.
+Gehst du schon? | Ты уже уходишь?
+Er geht nach Hause. | Он идёт домой.
+Ich gehe nach Hause. | Я иду домой.
+Wir gehen heute nach Hause. | Сегодня мы идём домой.
+Ich bin zu Hause. | Я дома.
+Er ist nicht zu Hause. | Его нет дома.
+Bist du zu Hause? | Ты дома?
+Wir sind heute zu Hause. | Сегодня мы дома.
+Ist sie zu Hause? | Она дома?
+Kommst du? | Ты идёшь?
+Ich komme. | Я иду.
+Er kommt heute. | Он придёт сегодня.
+Sie kommt aus Berlin. | Она из Берлина.
+Ich komme aus Moskau. | Я из Москвы.
+Ich komme aus Deutschland. | Я из Германии.
+Er kommt aus Wien. | Он из Вены.
+Wir kommen aus Hamburg. | Мы из Гамбурга.
+Kommst du mit? | Ты пойдёшь с нами?
+Ich gehe mit Anna. | Я иду с Анной.
+Er kommt mit dem Kind. | Он приходит с ребёнком.
+Kommt ihr auch? | Вы тоже придёте?
+Ja, wir kommen. | Да, мы придём.
+
+# --- где жить, как зовут ---
+Ich heiße Anna. | Меня зовут Анна.
+Er heißt Tom. | Его зовут Том.
+Sie heißt Lena. | Её зовут Лена.
+Ich heiße Max, und du? | Меня зовут Макс, а тебя?
+Das Kind heißt Paul. | Ребёнка зовут Пауль.
+Ich wohne in Berlin. | Я живу в Берлине.
+Wo wohnst du? | Где ты живёшь?
+Er wohnt in München. | Он живёт в Мюнхене.
+Wir wohnen in Hamburg. | Мы живём в Гамбурге.
+Wohnt ihr hier? | Вы здесь живёте?
+Sie wohnen in einem Haus. | Они живут в доме.
+Ich wohne in einem kleinen Haus. | Я живу в маленьком доме.
+Wir wohnen nicht hier. | Мы здесь не живём.
+Wo wohnt er jetzt? | Где он сейчас живёт?
+Das Kind ist im Haus. | Ребёнок в доме.
+Der Mann ist auf der Straße. | Мужчина на улице.
+
+# --- для, с, из ---
+Das ist für dich. | Это для тебя.
+Ist das für mich? | Это для меня?
+Das ist für mein Kind. | Это для моего ребёнка.
+Das ist nur für dich. | Это только для тебя.
+Ich komme mit dir. | Я пойду с тобой.
+Kommst du mit mir? | Ты пойдёшь со мной?
+Er ist mit uns hier. | Он здесь с нами.
+Das ist nett von dir. | Это мило с твоей стороны.
+Das Buch ist von meinem Vater. | Книга от моего отца.
+Ich komme vom Arzt. | Я иду от врача.
+
+# --- приветствия, спасибо ---
+Danke! | Спасибо!
+Bitte! | Пожалуйста!
+Danke schön! | Большое спасибо!
+Bitte schön! | Пожалуйста!
+Danke, das ist sehr gut. | Спасибо, это очень хорошо.
+Ja, bitte. | Да, пожалуйста.
+Nein, danke. | Нет, спасибо.
+Hallo, Anna! | Привет, Анна!
+Hallo, wie geht es dir? | Привет, как дела?
+Hallo, ich bin Tom. | Привет, я Том.
+Es geht mir gut. | У меня всё хорошо.
+Mir geht es gut, danke. | У меня всё хорошо, спасибо.
+Es geht mir nicht so gut. | У меня дела не очень.
+Und dir? | А у тебя?
+Guten Tag! | Добрый день!
+Guten Tag, ich bin Anna. | Добрый день, я Анна.
+Guten Abend! | Добрый вечер!
+Gute Nacht! | Спокойной ночи!
+Bis morgen! | До завтра!
+Bis bald! | До скорого!
+Schön, dich zu sehen! | Рад тебя видеть!
+
+# --- время, много ---
+Ich habe viel Zeit. | У меня много времени.
+Ich habe keine Zeit. | У меня нет времени.
+Hast du heute Zeit? | У тебя есть сегодня время?
+Hast du jetzt Zeit? | У тебя сейчас есть время?
+Er hat nie Zeit. | У него никогда нет времени.
+Wir haben noch Zeit. | У нас ещё есть время.
+Wann hast du Zeit? | Когда у тебя есть время?
+Ich habe nur eine Stunde Zeit. | У меня есть только час.
+Er hat viel Arbeit. | У него много работы.
+
+# --- мочь, хотеть, должен ---
+Ich kann das. | Я это умею.
+Kannst du das? | Ты это умеешь?
+Er kann das nicht. | Он этого не умеет.
+Ich kann heute nicht. | Сегодня я не могу.
+Kannst du heute kommen? | Ты можешь сегодня прийти?
+Ich kann nicht kommen. | Я не могу прийти.
+Kannst du mir helfen? | Можешь мне помочь?
+Wir können das zusammen machen. | Мы можем сделать это вместе.
+Ich kann gut kochen. | Я хорошо готовлю.
+Ich will nach Hause. | Я хочу домой.
+Willst du das? | Ты этого хочешь?
+Er will das nicht. | Он этого не хочет.
+Was willst du? | Чего ты хочешь?
+Wir wollen nach Berlin. | Мы хотим в Берлин.
+Ich will Deutsch lernen. | Я хочу учить немецкий.
+Ich muss jetzt gehen. | Мне нужно сейчас уходить.
+Du musst das machen. | Ты должен это сделать.
+Er muss heute arbeiten. | Сегодня ему нужно работать.
+Musst du schon gehen? | Тебе уже нужно уходить?
+Wir müssen nach Hause. | Нам нужно домой.
+Ich muss viel lernen. | Мне нужно много учить.
+Ich mag das. | Мне это нравится.
+Magst du das? | Тебе это нравится?
+Er mag das nicht. | Ему это не нравится.
+Ich mag Kaffee. | Я люблю кофе.
+Magst du Tee? | Ты любишь чай?
+Ich mag Katzen. | Мне нравятся кошки.
+Ich mag keinen Fisch. | Я не люблю рыбу.
+
+# --- хотел бы, пить, есть ---
+Ich möchte Kaffee. | Я хотел бы кофе.
+Ich möchte einen Kaffee, bitte. | Мне кофе, пожалуйста.
+Möchtest du Tee? | Хочешь чаю?
+Was möchtest du? | Что ты хочешь?
+Ich möchte Wasser, bitte. | Мне воды, пожалуйста.
+Er möchte nach Hause. | Он хочет домой.
+Möchtest du etwas trinken? | Хочешь что-нибудь выпить?
+Ich möchte etwas essen. | Я хотел бы что-нибудь съесть.
+Ich möchte mehr Kaffee. | Я хочу ещё кофе.
+Ich trinke gern Kaffee. | Я люблю пить кофе.
+Trinkst du gern Tee? | Ты любишь чай?
+Er trinkt Wasser. | Он пьёт воду.
+Wir trinken Milch. | Мы пьём молоко.
+Das Kind trinkt Milch. | Ребёнок пьёт молоко.
+Was trinkst du? | Что ты пьёшь?
+Ich trinke nur Wasser. | Я пью только воду.
+Ich trinke immer Kaffee. | Я всегда пью кофе.
+Ich trinke nie Bier. | Я никогда не пью пиво.
+Ich esse Brot. | Я ем хлеб.
+Was isst du? | Что ты ешь?
+Er isst gern Brot. | Он любит хлеб.
+Wir essen jetzt. | Мы сейчас едим.
+Wir essen zusammen. | Мы едим вместе.
+Isst du gern Fisch? | Ты любишь рыбу?
+Ich esse einen Apfel. | Я ем яблоко.
+Das Brot ist gut. | Хлеб хороший.
+Das Brot ist billig. | Хлеб дешёвый.
+Der Kaffee ist heiß. | Кофе горячий.
+Der Kaffee ist sehr gut. | Кофе очень хороший.
+Der Tee ist kalt. | Чай холодный.
+Der Tee ist heiß. | Чай горячий.
+Das Wasser ist kalt. | Вода холодная.
+Die Milch ist warm. | Молоко тёплое.
+Ich trinke Tee mit Milch. | Я пью чай с молоком.
+Kaffee oder Tee? | Кофе или чай?
+Wasser, bitte. | Воды, пожалуйста.
+Ich habe Hunger. | Я голоден.
+Hast du Hunger? | Ты голоден?
+Er hat keinen Hunger. | Он не голоден.
+Das Kind hat Hunger. | Ребёнок голоден.
+
+# --- друзья и семья ---
+Das ist mein Freund. | Это мой друг.
+Das ist meine Freundin. | Это моя подруга.
+Er ist mein Freund. | Он мой друг.
+Sie ist meine Freundin. | Она моя подруга.
+Mein Freund heißt Tom. | Моего друга зовут Том.
+Meine Freundin heißt Anna. | Мою подругу зовут Анна.
+Ich gehe mit meinem Freund. | Я иду со своим другом.
+Hast du viele Freunde? | У тебя много друзей?
+Ich habe viele Freunde. | У меня много друзей.
+Er hat keine Freunde hier. | У него здесь нет друзей.
+Meine Freundin wohnt in Wien. | Моя подруга живёт в Вене.
+Wir sind Freunde. | Мы друзья.
+Meine Mutter ist hier. | Моя мама здесь.
+Mein Vater ist nicht da. | Моего папы нет.
+Das ist meine Mutter. | Это моя мама.
+Das ist mein Vater. | Это мой папа.
+Meine Mutter heißt Maria. | Мою маму зовут Мария.
+Mein Vater heißt Peter. | Моего папу зовут Петер.
+Meine Mutter kocht sehr gut. | Моя мама очень хорошо готовит.
+Mein Vater ist alt. | Мой отец старый.
+Mein Vater ist Arzt. | Мой отец врач.
+Wo ist deine Mutter? | Где твоя мама?
+Meine Familie ist groß. | Моя семья большая.
+Meine Familie ist klein. | Моя семья маленькая.
+Meine Familie wohnt in Berlin. | Моя семья живёт в Берлине.
+Das ist meine Familie. | Это моя семья.
+Hast du Familie? | У тебя есть семья?
+Hast du einen Bruder? | У тебя есть брат?
+Ich habe einen Bruder. | У меня есть брат.
+Ich habe zwei Brüder. | У меня два брата.
+Mein Bruder ist groß. | Мой брат высокий.
+Mein Bruder wohnt in München. | Мой брат живёт в Мюнхене.
+Meine Schwester ist klein. | Моя сестра маленькая.
+Hast du eine Schwester? | У тебя есть сестра?
+Ich habe keine Schwester. | У меня нет сестры.
+Meine Schwester wohnt in Wien. | Моя сестра живёт в Вене.
+Mein Bruder und meine Schwester sind hier. | Мой брат и моя сестра здесь.
+Mein Sohn heißt Paul. | Моего сына зовут Пауль.
+Meine Tochter heißt Eva. | Мою дочь зовут Ева.
+Ich habe einen Sohn und eine Tochter. | У меня есть сын и дочь.
+Mein Sohn ist zehn Jahre alt. | Моему сыну десять лет.
+Meine Tochter ist zwei Jahre alt. | Моей дочери два года.
+Unsere Tochter lernt Deutsch. | Наша дочь учит немецкий.
+Das ist unser Haus. | Это наш дом.
+Unser Haus ist alt. | Наш дом старый.
+Unsere Familie ist groß. | Наша семья большая.
+Unsere Wohnung ist klein. | Наша квартира маленькая.
+
+# --- языки ---
+Ich spreche Deutsch. | Я говорю по-немецки.
+Sprichst du Deutsch? | Ты говоришь по-немецки?
+Er spricht Russisch. | Он говорит по-русски.
+Ich spreche nur Russisch. | Я говорю только по-русски.
+Sprechen Sie Russisch? | Вы говорите по-русски?
+Ich spreche noch nicht gut Deutsch. | Я ещё плохо говорю по-немецки.
+Ich spreche etwas Deutsch. | Я немного говорю по-немецки.
+Bitte sprechen Sie langsam. | Пожалуйста, говорите медленно.
+Er spricht sehr schnell. | Он говорит очень быстро.
+Wir sprechen Deutsch und Russisch. | Мы говорим по-немецки и по-русски.
+Ich lerne Deutsch. | Я учу немецкий.
+Er lernt Russisch. | Он учит русский.
+Wir lernen zusammen Deutsch. | Мы вместе учим немецкий.
+Lernst du Deutsch? | Ты учишь немецкий?
+Ich lerne Deutsch in der Schule. | Я учу немецкий в школе.
+Warum lernst du Deutsch? | Почему ты учишь немецкий?
+Deutsch ist schwer. | Немецкий трудный.
+Deutsch ist nicht so schwer. | Немецкий не такой уж трудный.
+Deutsch ist nicht leicht. | Немецкий нелёгкий.
+Russisch ist auch schwer. | Русский тоже трудный.
+Das ist leicht. | Это легко.
+Das ist nicht schwer. | Это несложно.
+Ich verstehe das. | Я это понимаю.
+Ich verstehe das nicht. | Я этого не понимаю.
+Verstehst du mich? | Ты меня понимаешь?
+Er versteht nichts. | Он ничего не понимает.
+Ich verstehe dich nicht. | Я тебя не понимаю.
+Ich verstehe alles. | Я всё понимаю.
+Verstehen Sie Deutsch? | Вы понимаете по-немецки?
+
+# --- сказать, видеть, знать ---
+Was sagst du? | Что ты говоришь?
+Was sagt er? | Что он говорит?
+Er sagt nichts. | Он ничего не говорит.
+Das sage ich nicht. | Этого я не скажу.
+Sie sagt, sie kommt heute. | Она говорит, что придёт сегодня.
+Er sagt immer ja. | Он всегда говорит «да».
+Ich sehe dich. | Я тебя вижу.
+Siehst du das? | Ты это видишь?
+Er sieht nichts. | Он ничего не видит.
+Ich sehe das Haus. | Я вижу дом.
+Wir sehen einen Film. | Мы смотрим фильм.
+Ich sehe dich morgen. | Увидимся завтра.
+Ich weiß das. | Я это знаю.
+Ich weiß es nicht. | Я не знаю.
+Weißt du das? | Ты это знаешь?
+Er weiß alles. | Он всё знает.
+Wer weiß das? | Кто это знает?
+Weißt du, wo er wohnt? | Ты знаешь, где он живёт?
+Ich weiß nicht, wo sie ist. | Я не знаю, где она.
+Ich kenne ihn. | Я его знаю.
+Kennst du sie? | Ты её знаешь?
+Ich kenne Berlin gut. | Я хорошо знаю Берлин.
+Kennt ihr euch? | Вы знакомы?
+Wir kennen uns schon. | Мы уже знакомы.
+Ich finde das gut. | По-моему, это хорошо.
+Wie findest du das? | Как тебе это?
+Er findet das nicht gut. | Ему это не нравится.
+Ich finde Berlin schön. | По-моему, Берлин красивый.
+Wie findest du den Film? | Как тебе фильм?
+
+# --- давать, брать, нужно, покупать ---
+Gibst du mir das Buch? | Дашь мне книгу?
+Ich gebe dir das Geld. | Я даю тебе деньги.
+Er gibt mir Wasser. | Он даёт мне воду.
+Es gibt hier ein Kino. | Здесь есть кинотеатр.
+Es gibt kein Brot. | Хлеба нет.
+Was gibt es heute? | Что сегодня есть?
+Gibt es noch Kaffee? | Кофе ещё есть?
+Ich nehme einen Kaffee. | Я возьму кофе.
+Nimmst du Milch? | Ты будешь молоко?
+Er nimmt den Bus. | Он едет на автобусе.
+Wir nehmen den Zug. | Мы едем на поезде.
+Ich nehme das. | Я возьму это.
+Ich brauche Geld. | Мне нужны деньги.
+Brauchst du etwas? | Тебе что-нибудь нужно?
+Ich brauche nichts. | Мне ничего не нужно.
+Wir brauchen mehr Zeit. | Нам нужно больше времени.
+Ich brauche mehr Geld. | Мне нужно больше денег.
+Ich kaufe Brot. | Я покупаю хлеб.
+Was kaufst du? | Что ты покупаешь?
+Er kauft ein Auto. | Он покупает машину.
+Ich kaufe heute nichts. | Сегодня я ничего не покупаю.
+
+# --- деньги ---
+Ich habe kein Geld. | У меня нет денег.
+Hast du Geld? | У тебя есть деньги?
+Ich habe nur zehn Euro. | У меня только десять евро.
+Das sind drei Euro. | Это три евро.
+Zwei Euro, bitte. | Два евро, пожалуйста.
+Das ist teuer. | Это дорого.
+Das ist nicht teuer. | Это недорого.
+Das ist billig. | Это дёшево.
+Das ist sehr teuer! | Это очень дорого!
+Berlin ist nicht billig. | Берлин недешёвый.
+
+# --- работа и школа ---
+Ich arbeite hier. | Я здесь работаю.
+Wo arbeitest du? | Где ты работаешь?
+Er arbeitet viel. | Он много работает.
+Wir arbeiten zusammen. | Мы работаем вместе.
+Arbeitest du heute? | Ты сегодня работаешь?
+Meine Arbeit ist gut. | У меня хорошая работа.
+Die Arbeit ist nicht leicht. | Работа нелёгкая.
+Ich habe viel Arbeit. | У меня много работы.
+Ich gehe zur Arbeit. | Я иду на работу.
+Er ist auf der Arbeit. | Он на работе.
+Ich fahre mit dem Bus zur Arbeit. | Я езжу на работу на автобусе.
+Das Kind geht zur Schule. | Ребёнок ходит в школу.
+Die Schule ist hier. | Школа здесь.
+Die Schule ist groß. | Школа большая.
+Wo ist die Schule? | Где школа?
+Die Kinder sind in der Schule. | Дети в школе.
+Die Schule ist links. | Школа слева.
+Er ist Lehrer. | Он учитель.
+Mein Lehrer ist sehr nett. | Мой учитель очень приятный.
+Ich frage meinen Lehrer. | Я спрашиваю своего учителя.
+Der Lehrer spricht langsam. | Учитель говорит медленно.
+
+# --- город и транспорт ---
+Berlin ist eine große Stadt. | Берлин — большой город.
+Die Stadt ist schön. | Город красивый.
+Die Stadt ist alt und schön. | Город старый и красивый.
+Ich wohne in einer kleinen Stadt. | Я живу в маленьком городе.
+Wien ist eine schöne Stadt. | Вена — красивый город.
+Die Straße ist alt. | Улица старая.
+Wo ist die Straße? | Где эта улица?
+Das Kind spielt auf der Straße. | Ребёнок играет на улице.
+Das Auto ist neu. | Машина новая.
+Mein Auto ist alt. | Моя машина старая.
+Hast du ein Auto? | У тебя есть машина?
+Ich habe kein Auto. | У меня нет машины.
+Das Auto ist sehr teuer. | Машина очень дорогая.
+Ist das Auto neu? | Машина новая?
+Ich fahre mit dem Auto. | Я еду на машине.
+Er fährt mit dem Bus. | Он едет на автобусе.
+Wir fahren mit dem Zug nach Berlin. | Мы едем на поезде в Берлин.
+Fährst du heute nach Hause? | Ты сегодня едешь домой?
+Er fährt sehr schnell. | Он ездит очень быстро.
+Wir fahren morgen nach Wien. | Завтра мы едем в Вену.
+Fahrt ihr auch nach Hamburg? | Вы тоже едете в Гамбург?
+Der Zug kommt. | Поезд прибывает.
+Der Zug ist schon da. | Поезд уже здесь.
+Der Zug ist schnell. | Поезд быстрый.
+Wann kommt der Zug? | Когда приходит поезд?
+Der Bus kommt um zehn Uhr. | Автобус приходит в десять часов.
+Wann kommt der Bus? | Когда придёт автобус?
+Der Bus ist langsam. | Автобус медленный.
+Der Bus ist heute spät. | Автобус сегодня опаздывает.
+Wir warten auf den Bus. | Мы ждём автобус.
+Wo ist der Bahnhof? | Где вокзал?
+Der Bahnhof ist dort. | Вокзал там.
+Ich bin am Bahnhof. | Я на вокзале.
+Der Bahnhof ist rechts. | Вокзал справа.
+Ich warte am Bahnhof. | Я жду на вокзале.
+
+# --- часы, дни, годы ---
+Wie spät ist es? | Который час?
+Es ist zehn Uhr. | Десять часов.
+Es ist drei Uhr. | Три часа.
+Es ist schon spät. | Уже поздно.
+Es ist noch früh. | Ещё рано.
+Ich komme um drei Uhr. | Я приду в три часа.
+Der Film ist um zehn Uhr. | Фильм в десять часов.
+Ich arbeite bis zehn Uhr. | Я работаю до десяти часов.
+Wir warten schon zwei Stunden. | Мы ждём уже два часа.
+Er wartet schon eine Stunde. | Он ждёт уже час.
+Ich bin zehn Jahre alt. | Мне десять лет.
+Er ist drei Jahre alt. | Ему три года.
+Wie alt ist dein Sohn? | Сколько лет твоему сыну?
+Ich wohne schon drei Jahre hier. | Я живу здесь уже три года.
+Ich habe zwei Wochen Urlaub. | У меня две недели отпуска.
+Ich komme in einer Woche. | Я приеду через неделю.
+Guten Tag, wie geht es Ihnen? | Добрый день, как у Вас дела?
+Heute ist ein schöner Tag. | Сегодня прекрасный день.
+Der Tag ist schön. | День прекрасный.
+
+# --- день рождения, отпуск ---
+Heute ist mein Geburtstag. | Сегодня мой день рождения.
+Wann ist dein Geburtstag? | Когда твой день рождения?
+Morgen ist mein Geburtstag. | Завтра мой день рождения.
+Alles Gute zum Geburtstag! | С днём рождения!
+Ich habe morgen Geburtstag. | У меня завтра день рождения.
+Hast du heute Geburtstag? | У тебя сегодня день рождения?
+Bald ist mein Geburtstag. | Скоро мой день рождения.
+Ich habe Urlaub. | У меня отпуск.
+Wir haben bald Urlaub. | У нас скоро отпуск.
+Im Urlaub fahren wir nach Deutschland. | В отпуск мы едем в Германию.
+Wo machst du Urlaub? | Где ты проводишь отпуск?
+Ich mache Urlaub in Wien. | Я провожу отпуск в Вене.
+
+# --- завтра, вчера, всегда, часто ---
+Morgen komme ich. | Завтра я приду.
+Kommst du morgen? | Ты придёшь завтра?
+Morgen habe ich keine Zeit. | Завтра у меня нет времени.
+Vielleicht komme ich morgen. | Может быть, я приду завтра.
+Gestern war ich krank. | Вчера я болел.
+Gestern war das Wetter schön. | Вчера была хорошая погода.
+Wo warst du gestern? | Где ты был вчера?
+Ich war gestern zu Hause. | Вчера я был дома.
+Gestern waren wir im Kino. | Вчера мы были в кино.
+Er ist immer hier. | Он всегда здесь.
+Sie ist immer so nett. | Она всегда такая милая.
+Er kommt immer spät. | Он всегда опаздывает.
+Wir gehen oft ins Kino. | Мы часто ходим в кино.
+Ich bin oft müde. | Я часто устаю.
+Er kommt oft zu uns. | Он часто к нам приходит.
+Er kommt nie. | Он никогда не приходит.
+Sie ist nie zu Hause. | Её никогда нет дома.
+Er ist wieder da. | Он снова здесь.
+Ich bin wieder zu Hause. | Я снова дома.
+Wir kommen wieder. | Мы ещё придём.
+Das Kind ist wieder krank. | Ребёнок снова болеет.
+Ich habe nur eine Frage. | У меня только один вопрос.
+Ich esse, dann gehe ich. | Я поем, а потом пойду.
+Dann gehen wir nach Hause. | Потом мы идём домой.
+Und dann? | А потом?
+Er kommt bald. | Он скоро придёт.
+Bald sind wir zu Hause. | Скоро мы будем дома.
+
+# --- новый, старый, красивый ---
+Das ist neu. | Это новое.
+Das Buch ist alt. | Книга старая.
+Das ist schön! | Это прекрасно!
+Deutschland ist ein schönes Land. | Германия — красивая страна.
+Ich wohne auf dem Land. | Я живу в деревне.
+Das Land ist groß. | Страна большая.
+
+# --- читать, писать, слушать ---
+Ich lese ein Buch. | Я читаю книгу.
+Was liest du? | Что ты читаешь?
+Liest du gern? | Ты любишь читать?
+Das Buch ist sehr gut. | Книга очень хорошая.
+Ich lese am Abend. | Я читаю вечером.
+Das Buch ist auf dem Tisch. | Книга на столе.
+Ich habe drei Bücher. | У меня три книги.
+Ich schreibe auf Deutsch. | Я пишу по-немецки.
+Was schreibst du? | Что ты пишешь?
+Er schreibt ein Buch. | Он пишет книгу.
+Ich höre Musik. | Я слушаю музыку.
+Hörst du mich? | Ты меня слышишь?
+Er hört gern Musik. | Он любит слушать музыку.
+Die Musik ist schön. | Музыка красивая.
+Wir hören zusammen Musik. | Мы вместе слушаем музыку.
+Ich höre nichts. | Я ничего не слышу.
+
+# --- играть, спорт ---
+Er spielt mit dem Hund. | Он играет с собакой.
+Ich mache Sport. | Я занимаюсь спортом.
+Machst du Sport? | Ты занимаешься спортом?
+Sport ist gut. | Спорт — это хорошо.
+Er macht viel Sport. | Он много занимается спортом.
+
+# --- животные ---
+Der Hund ist groß. | Собака большая.
+Ich habe einen Hund. | У меня есть собака.
+Der Hund schläft. | Собака спит.
+Mein Hund heißt Max. | Мою собаку зовут Макс.
+Die Katze ist klein. | Кошка маленькая.
+Hast du eine Katze? | У тебя есть кошка?
+Die Katze trinkt Milch. | Кошка пьёт молоко.
+
+# --- любить, спать, усталый, больной ---
+Ich liebe dich. | Я тебя люблю.
+Er liebt sie. | Он её любит.
+Ich liebe Musik. | Я люблю музыку.
+Wir lieben Berlin. | Мы любим Берлин.
+Ich schlafe schon. | Я уже сплю.
+Schläfst du? | Ты спишь?
+Das Kind schläft jetzt. | Ребёнок сейчас спит.
+Er schläft noch. | Он ещё спит.
+In der Nacht schlafe ich. | Ночью я сплю.
+Ich gehe früh schlafen. | Я рано ложусь спать.
+Ich bin müde. | Я устал.
+Bist du müde? | Ты устал?
+Wir sind sehr müde. | Мы очень устали.
+Er ist krank. | Он болен.
+Ich bin krank. | Я болею.
+Das Kind ist krank. | Ребёнок болеет.
+Ich bin krank und bleibe zu Hause. | Я болею и остаюсь дома.
+Vielleicht ist er krank. | Может быть, он болен.
+Ich gehe zum Arzt. | Я иду к врачу.
+Er ist Arzt. | Он врач.
+
+# --- еда ---
+Der Apfel ist gut. | Яблоко хорошее.
+Möchtest du einen Apfel? | Хочешь яблоко?
+Das Essen ist gut. | Еда вкусная.
+Das Essen ist kalt. | Еда остыла.
+Das Essen ist auf dem Tisch. | Еда на столе.
+Ich koche heute. | Сегодня готовлю я.
+Kochst du gern? | Ты любишь готовить?
+Er kocht Kaffee. | Он варит кофе.
+Wir kochen zusammen. | Мы готовим вместе.
+Ich esse gern Fisch. | Я люблю рыбу.
+Der Fisch ist teuer. | Рыба дорогая.
+Ich trinke ein Bier. | Я пью пиво.
+Ein Bier, bitte! | Одно пиво, пожалуйста!
+
+# --- дом и квартира ---
+Der Tisch ist neu. | Стол новый.
+Die Tür ist auf. | Дверь открыта.
+Die Tür ist zu. | Дверь закрыта.
+Das Fenster ist auf. | Окно открыто.
+Das Fenster ist groß. | Окно большое.
+Das Zimmer ist klein. | Комната маленькая.
+Mein Zimmer ist schön. | Моя комната красивая.
+Das ist mein Zimmer. | Это моя комната.
+Die Wohnung ist groß. | Квартира большая.
+Ich habe eine neue Wohnung. | У меня новая квартира.
+Die Wohnung ist teuer. | Квартира дорогая.
+
+# --- погода ---
+Heute ist es heiß. | Сегодня жарко.
+Es ist kalt. | Холодно.
+Heute ist es sehr kalt. | Сегодня очень холодно.
+Es ist warm. | Тепло.
+Das Wetter ist schön. | Погода хорошая.
+Das Wetter ist heute nicht gut. | Сегодня плохая погода.
+Die Sonne ist warm. | Солнце тёплое.
+Heute haben wir viel Sonne. | Сегодня много солнца.
+Die Nacht ist kalt. | Ночь холодная.
+
+# --- вечер, ночь ---
+Am Abend bin ich zu Hause. | Вечером я дома.
+Was machst du am Abend? | Что ты делаешь вечером?
+Heute Abend gehen wir ins Kino. | Сегодня вечером мы идём в кино.
+
+# --- ждать, помогать, спрашивать ---
+Ich warte hier. | Я жду здесь.
+Wartest du auf mich? | Ты меня ждёшь?
+Ich helfe dir. | Я тебе помогу.
+Er hilft mir. | Он мне помогает.
+Wir helfen gern. | Мы с удовольствием поможем.
+Natürlich helfe ich dir. | Конечно, я тебе помогу.
+Er fragt viel. | Он много спрашивает.
+Was fragst du? | Что ты спрашиваешь?
+Ich habe eine Frage. | У меня есть вопрос.
+Das ist eine gute Frage. | Это хороший вопрос.
+Hast du Fragen? | У тебя есть вопросы?
+
+# --- люди ---
+Das Mädchen ist nett. | Девушка милая.
+Das Mädchen heißt Lena. | Девочку зовут Лена.
+Sie ist sehr nett. | Она очень милая.
+
+# --- правильно, медленно, быстро ---
+Das ist richtig. | Это правильно.
+Ist das richtig? | Это правильно?
+Das ist nicht richtig. | Это неправильно.
+
+# --- места ---
+Ich gehe ins Kino. | Я иду в кино.
+Gehen wir ins Kino? | Пойдём в кино?
+Das Kino ist rechts. | Кинотеатр справа.
+
+# --- оставаться, вместе, там ---
+Wir bleiben hier. | Мы остаёмся здесь.
+Ich bleibe zu Hause. | Я остаюсь дома.
+Er bleibt heute in Berlin. | Сегодня он остаётся в Берлине.
+Wir wohnen zusammen. | Мы живём вместе.
+Er wohnt dort. | Он живёт там.
+
+# --- почему, когда ---
+Warum bist du hier? | Почему ты здесь?
+Warum kommst du nicht? | Почему ты не приходишь?
+Wann kommst du? | Когда ты придёшь?
+
+# --- к сожалению, конечно, всё ---
+Leider habe ich keine Zeit. | К сожалению, у меня нет времени.
+Leider kann ich nicht kommen. | К сожалению, я не могу прийти.
+Kommst du? Natürlich! | Ты придёшь? Конечно!
+Das ist alles. | Это всё.
+Alles ist gut. | Всё хорошо.
+Ich habe nichts. | У меня ничего нет.
+
+# --- фильм, телефон ---
+Der Film ist gut. | Фильм хороший.
+Wir sehen heute einen Film. | Сегодня мы смотрим фильм.
+Der Bahnhof ist links. | Вокзал слева.
+Ist das links oder rechts? | Это слева или справа?
