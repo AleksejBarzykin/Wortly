@@ -22,11 +22,37 @@ export class LanguageData {
     this.name = meta.name;
     this.tts = meta.tts;
     this.ui = ui;
-    this.words = [...words].sort((a, b) => a.rank - b.rank);
-    this.rankedIds = this.words.map((w) => w.id);
-    this.byId = new Map(this.words.map((w) => [w.id, w]));
-    this.sentences = sentences;
+    this.levels = meta.levels && meta.levels.length ? meta.levels : ['A1'];
+    // Все слова и предложения языка. Для старых данных без поля level считаем их первым уровнем.
+    this.allWords = [...words].sort((a, b) => a.rank - b.rank);
+    for (const w of this.allWords) if (!w.level) w.level = this.levels[0];
+    for (const s of sentences) if (!s.level) s.level = this.levels[0];
+    this.allSentences = sentences;
+    this.byId = new Map(this.allWords.map((w) => [w.id, w]));
     this.sentenceById = new Map(sentences.map((s) => [s.id, s]));
+    this.applyLevel(this.levels[0]);
+  }
+
+  levelIndex(level) {
+    const i = this.levels.indexOf(level);
+    return i < 0 ? 0 : i;
+  }
+
+  /**
+   * Открытые уровни: words, rankedIds и sentences содержат только их.
+   * Поэтому урок, чтение и пазл сами берут материал только из открытых уровней.
+   */
+  applyLevel(openLevel) {
+    const max = this.levelIndex(openLevel);
+    this.openLevel = this.levels[max];
+    this.words = this.allWords.filter((w) => this.levelIndex(w.level) <= max);
+    this.rankedIds = this.words.map((w) => w.id);
+    this.sentences = this.allSentences.filter((s) => this.levelIndex(s.level) <= max);
+  }
+
+  /** Слова одного уровня. */
+  levelWords(level) {
+    return this.allWords.filter((w) => w.level === level);
   }
 
   word(id) {

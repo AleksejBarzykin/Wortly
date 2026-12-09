@@ -46,7 +46,7 @@ export function renderSettings(root, { data }) {
         <div class="setting">
           <div>
             <h2>Язык</h2>
-            <p>${esc(data.name)} · ${data.words.length} ${plural(data.words.length, 'слово', 'слова', 'слов')}, ${data.sentences.length} ${plural(data.sentences.length, 'предложение', 'предложения', 'предложений')}</p>
+            <p>${esc(data.name)} · ${data.allWords.length} ${plural(data.allWords.length, 'слово', 'слова', 'слов')}, ${data.allSentences.length} ${plural(data.allSentences.length, 'предложение', 'предложения', 'предложений')}. Открыт уровень ${esc(data.openLevel)}.</p>
           </div>
         </div>
 

@@ -5,7 +5,9 @@
 
 Исходники:
   content/<lang>/meta.json      — название, голос озвучки, слитные предлоги, имена собственные
-  content/<lang>/words.txt      — словарь по частотности (формат описан в начале файла)
+  content/<lang>/words.txt      — словарь по частотности (формат описан в начале файла);
+                                  строка «@level A2» задаёт уровень для следующих слов
+
   content/<lang>/sentences.txt  — «предложение | перевод», по одному на строку
 
 Скрипт сам находит базовую форму каждого слова в предложении (trinke → trinken)
@@ -44,12 +46,18 @@ def regular_present(inf):
     return {stem + "e", du, stem + e + "t", inf}
 
 
-def parse_words(path):
+def parse_words(path, levels):
     words = []
     seen = set()
+    level = levels[0]
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
+            continue
+        if line.startswith("@level"):
+            level = line.split()[1] if len(line.split()) > 1 else ""
+            if level not in levels:
+                raise BuildError(f"{path.name}:{lineno}: неизвестный уровень {level!r}, есть: {', '.join(levels)}")
             continue
         parts = [p.strip() for p in line.split("|")]
         if len(parts) < 3:
@@ -78,6 +86,7 @@ def parse_words(path):
             "lemma": lemma,
             "pos": pos.split(".")[0] if pos.startswith("n") else pos,
             "rank": len(words) + 1,
+            "level": level,
             "tr": {UI_LANG: ru},
         }
         if pos in ARTICLES:
@@ -146,7 +155,7 @@ def lemmatize(text, index, meta, ids, where):
     return clean, mapping
 
 
-def parse_sentences(path, index, meta, ids):
+def parse_sentences(path, index, meta, ids, word_level, levels):
     sentences = []
     seen = {}
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -168,12 +177,16 @@ def parse_sentences(path, index, meta, ids):
                 if l not in lemmas:
                     lemmas.append(l)
         sid = "s" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
-        sentences.append({"id": sid, "text": text, "tr": {UI_LANG: ru}, "lemmas": lemmas, "map": mapping})
+        # Уровень предложения — самый высокий уровень его слов.
+        level = max((word_level[l] for l in lemmas), key=levels.index, default=levels[0])
+        sentences.append({"id": sid, "text": text, "tr": {UI_LANG: ru}, "level": level,
+                          "lemmas": lemmas, "map": mapping})
     return sentences
 
 
-def pick_examples(words, sentences, per_word=2):
+def pick_examples(words, sentences, levels, per_word=2):
     rank = {w["id"]: w["rank"] for w in words}
+    lvl = levels.index
     by_lemma = defaultdict(list)
     for s in sentences:
         for l in s["lemmas"]:
@@ -181,7 +194,8 @@ def pick_examples(words, sentences, per_word=2):
     for w in words:
         def score(s):
             others = [rank[l] for l in s["lemmas"] if l != w["id"]]
-            return (max(others, default=0), len(s["text"]))
+            # Пример не сложнее уровня самого слова.
+            return (lvl(s["level"]) > lvl(w["level"]), max(others, default=0), len(s["text"]))
         cands = sorted(by_lemma[w["id"]], key=score)
         w["examples"] = [s["id"] for s in cands[:per_word]]
 
@@ -200,10 +214,12 @@ def coverage_report(words, sentences, lesson_size=5):
 def build(lang):
     src = CONTENT / lang
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
-    words = parse_words(src / "words.txt")
+    levels = meta.get("levels") or ["A1"]
+    words = parse_words(src / "words.txt", levels)
     ids = {w["id"] for w in words}
     index = build_form_index(words)
-    sentences = parse_sentences(src / "sentences.txt", index, meta, ids)
+    word_level = {w["id"]: w["level"] for w in words}
+    sentences = parse_sentences(src / "sentences.txt", index, meta, ids, word_level, levels)
 
     usage = Counter(l for s in sentences for l in s["lemmas"])
     missing = [w["id"] for w in words if usage[w["id"]] == 0]
@@ -211,7 +227,7 @@ def build(lang):
         raise BuildError(f"нет ни одного предложения со словами: {', '.join(missing)}")
     single = [w["id"] for w in words if usage[w["id"]] == 1]
 
-    pick_examples(words, sentences)
+    pick_examples(words, sentences, levels)
     for w in words:
         del w["_forms"]
 
@@ -224,13 +240,17 @@ def build(lang):
         dump({"lang": lang, "ui": UI_LANG, "sentences": sentences}) + "\n", encoding="utf-8")
 
     print(f"[{lang}] слов: {len(words)}, предложений: {len(sentences)}")
+    for lv in levels:
+        nw = sum(1 for w in words if w["level"] == lv)
+        ns = sum(1 for s in sentences if s["level"] == lv)
+        print(f"[{lang}]   {lv}: слов {nw}, предложений {ns}")
     if single:
         print(f"[{lang}] только одно предложение: {', '.join(single)}")
     print(f"[{lang}] доступно для чтения после N слов (N:предложений):")
     cov = coverage_report(words, sentences)
     for i in range(0, len(cov), 10):
         print("   " + " ".join(cov[i:i + 10]))
-    return {"code": lang, "name": meta["name"], "tts": meta["tts"],
+    return {"code": lang, "name": meta["name"], "tts": meta["tts"], "levels": levels,
             "words": f"data/{lang}/words.json", "sentences": f"data/{lang}/sentences.json"}
 
 

@@ -5,6 +5,11 @@
       "code": "de",
       "name": "Немецкий",
       "tts": "de-DE",
+      "levels": [
+        "A1",
+        "A2",
+        "B1"
+      ],
       "words": "data/de/words.json",
       "sentences": "data/de/sentences.json"
     }

@@ -2,13 +2,14 @@ import * as store from '../store.js';
 import { esc, icons, plural, tabbar } from '../ui.js';
 import { puzzleSentences } from './puzzle.js';
 import { articleNouns } from './articles.js';
+import { levelProgress, dayText } from '../levels.js';
 
 export function renderHome(root, { data }) {
+  const lp = levelProgress(data);
   const lesson = store.currentLesson(data.rankedIds);
   const learned = store.learnedIds();
-  const total = data.words.length;
   const learnedCount = learned.size;
-  const allLearned = learnedCount >= total;
+  const allLearned = data.rankedIds.every((id) => learned.has(id));
   const newToday = lesson.done ? 0 : lesson.ids.length;
   const due = store.dueIds().length;
   const streak = store.streakInfo();
@@ -19,7 +20,9 @@ export function renderHome(root, { data }) {
   let lessonSub;
   let lessonCta;
   if (allLearned) {
-    lessonSub = 'Все слова колоды изучены';
+    lessonSub = lp.next
+      ? `Все слова уровня ${lp.level} пройдены. Повторяйте их — после теста откроется ${lp.next}`
+      : 'Все слова пройдены';
     lessonCta = '';
   } else if (lesson.done) {
     lessonSub = 'Урок пройден — новые слова завтра';
@@ -68,7 +71,25 @@ export function renderHome(root, { data }) {
   const streakText = streak.count > 0
     ? `${streak.count} ${plural(streak.count, 'день', 'дня', 'дней')} подряд`
     : 'Начните серию';
-  const pct = Math.round((learnedCount / total) * 100);
+
+  // --- Уровень и тест ---
+  let levelSub;
+  if (lp.total === 0) levelSub = `Слова уровня ${lp.level} скоро появятся. Пока повторяйте пройденное.`;
+  else if (!lp.next) levelSub = `Прочно выучено ${lp.strong} из ${lp.total}. Это последний уровень.`;
+  else if (lp.retry) levelSub = `Пересдать тест можно с ${dayText(lp.retry)}. Пока повторите слабые слова.`;
+  else if (lp.ready) levelSub = `Можно сдавать тест на уровень ${lp.next}!`;
+  else levelSub = `Прочно выучено ${lp.strong} из ${lp.total}, для теста нужно ${lp.need}`;
+  const showPct = lp.total > 0 && lp.next;
+
+  const testTile = lp.canTest ? `
+      <article class="tile tile-test">
+        <div class="tile-icon">${icons.check}</div>
+        <div class="tile-body">
+          <h2>Тест на уровень ${lp.next}</h2>
+          <p>${store.TEST_SIZE} вопросов: слова, артикли, пазл и понимание предложений. Нужно ${Math.round(store.TEST_PASS * 100)}% верных ответов.</p>
+        </div>
+        <a class="tile-cta" href="#/test">Пройти тест</a>
+      </article>` : '';
 
   root.innerHTML = `
     <header class="home-top">
@@ -91,15 +112,21 @@ export function renderHome(root, { data }) {
       </div>
     </section>
 
-    <div class="deck-progress">
-      <div class="deck-progress-text">
-        <span>${esc(data.name)}: изучено ${learnedCount} из ${total}</span>
-        <span>${pct}%</span>
+    <a class="level-card" href="#/level">
+      <div class="level-head">
+        <span class="level-badge">${esc(lp.level)}</span>
+        <div class="level-title">
+          <span>Уровень ${esc(lp.level)}</span>
+          <small>${esc(data.name)} · изучено слов: ${lp.learned} из ${lp.total}</small>
+        </div>
+        ${showPct ? `<span class="level-pct">${lp.pct}%</span>` : ''}
       </div>
-      <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
-    </div>
+      ${showPct ? `<div class="progress"><div class="progress-bar" style="width:${lp.pct}%"></div></div>` : ''}
+      <p class="level-sub">${showPct ? 'Прогресс до теста. ' : ''}${levelSub}</p>
+    </a>
 
     <nav class="tiles">
+      ${testTile}
       <article class="tile tile-lesson">
         <div class="tile-icon">${icons.spark}</div>
         <div class="tile-body">

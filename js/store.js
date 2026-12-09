@@ -282,3 +282,75 @@ export function articleAnswer(id, ok) {
   else delete ls.art[id];
   save();
 }
+
+// ---------- Уровни и тест на переход ----------
+// level: { open: 'A1', tests: { A1: { last, score, total, passed, retry } } }
+// Старый прогресс без этого поля просто начинается с первого уровня — ничего не теряется.
+
+/** Слово выучено прочно: прошло повторение через 7 дней (и дальше) без ошибок. */
+export const STRONG_STAGE = INTERVALS.indexOf(7) + 1;
+export const isStrong = (r) => Boolean(r && r.stage >= STRONG_STAGE);
+
+/** Доля прочно выученных слов уровня, после которой предлагается тест. */
+export const TEST_READY = 0.8;
+/** Сколько нужно ответить верно, чтобы сдать тест. */
+export const TEST_PASS = 0.8;
+export const TEST_SIZE = 30;
+/** Через сколько дней можно пересдать тест после неудачи. */
+export const TEST_RETRY_DAYS = 3;
+
+function levelState(levels) {
+  const ls = langState();
+  if (!ls.level || !levels.includes(ls.level.open)) {
+    ls.level = { open: levels[0], tests: ls.level?.tests || {} };
+  }
+  if (!ls.level.tests) ls.level.tests = {};
+  return ls.level;
+}
+
+/** Самый высокий открытый уровень. */
+export function openLevel(levels) {
+  return levelState(levels).open;
+}
+
+export function testRecord(levels, level) {
+  return levelState(levels).tests[level] || null;
+}
+
+/** Сохраняет результат теста. Сдан — открывается следующий уровень. */
+export function recordTest(levels, level, { score, total, passed }) {
+  const st = levelState(levels);
+  const day = today();
+  st.tests[level] = {
+    last: day,
+    score,
+    total,
+    passed,
+    retry: passed ? null : addDays(day, TEST_RETRY_DAYS),
+    attempts: (st.tests[level]?.attempts || 0) + 1,
+  };
+  const next = levels[levels.indexOf(level) + 1];
+  if (passed && next && levels.indexOf(st.open) < levels.indexOf(next)) {
+    st.open = next;
+    // Урок дня, собранный до перехода, пересоберётся уже с новыми словами.
+    const lesson = langState().lesson;
+    if (lesson && !lesson.done) langState().lesson = null;
+  }
+  markActive();
+}
+
+/** Слабые слова после теста: повторить уже сегодня, расписание — сначала. */
+export function sendToReview(ids) {
+  const words = langState().words;
+  const day = today();
+  for (const id of ids) {
+    const r = words[id];
+    if (r) {
+      r.stage = 0;
+      r.due = day;
+    } else {
+      words[id] = { stage: 0, due: day, added: day, right: 0, wrong: 0 };
+    }
+  }
+  save();
+}

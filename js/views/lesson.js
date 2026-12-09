@@ -301,13 +301,14 @@ export function renderLesson(root, ctx) {
 }
 
 function renderNothingToLearn(root, { data }, lesson) {
-  const allLearned = store.learnedCount() >= data.words.length;
+  const learned = store.learnedIds();
+  const allLearned = data.rankedIds.every((id) => learned.has(id));
   root.innerHTML = `
     ${topbar('Урок дня')}
     <section class="empty">
       <div class="result-badge">${icons.check}</div>
-      <h2>${allLearned ? 'Все слова изучены' : 'Урок на сегодня пройден'}</h2>
-      <p>${allLearned ? 'Вы прошли всю колоду. Продолжайте повторять и читать.' : 'Новые слова будут завтра. Можно взять ещё один урок прямо сейчас.'}</p>
+      <h2>${allLearned ? `Все слова уровня ${esc(data.openLevel)} пройдены` : 'Урок на сегодня пройден'}</h2>
+      <p>${allLearned ? 'Повторяйте их каждый день. Когда 80% слов будут выучены прочно, откроется тест на следующий уровень.' : 'Новые слова будут завтра. Можно взять ещё один урок прямо сейчас.'}</p>
     </section>
     <div class="actions">
       <a class="btn btn-ghost" href="#/">На главную</a>

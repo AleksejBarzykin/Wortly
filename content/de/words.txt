@@ -10,9 +10,9 @@
 ich | pron | я | mich, mir
 du | pron | ты | dich, dir
 er | pron | он | ihn, ihm
-sie | pron | она; они; Вы (вежливо) | Sie, Ihnen
-sein | v | быть, являться | =bin, bist, ist, sind, seid, war, warst, waren
-haben | v | иметь (у меня есть) | =habe, hast, hat, habt, hatte, hatten
+sie | pron | она; они; Вы (вежливо) | Sie, Ihnen, ihnen
+sein | v | быть, являться | =bin, bist, ist, sind, seid, war, warst, waren, gewesen, wäre, sei
+haben | v | иметь (у меня есть) | =habe, hast, hat, habt, hatte, hatten, gehabt, hätte, hätten, hab
 und | conj | и
 nicht | part | не
 ja | part | да
@@ -24,7 +24,7 @@ wir | pron | мы | uns
 ihr | pron | вы (вы все) | euch
 hier | adv | здесь, тут
 da | adv | там, тут; вот
-gut | adj | хороший; хорошо
+gut | adj | хороший; хорошо | besser, bessere, besseren, beste, besten, bester, bestes
 sehr | adv | очень
 auch | adv | тоже, также
 was | pron | что
@@ -42,9 +42,9 @@ heute | adv | сегодня
 noch | adv | ещё
 schon | adv | уже
 so | adv | так, такой
-machen | v | делать
-gehen | v | идти, ходить
-kommen | v | приходить, приезжать
+machen | v | делать | gemacht, mach
+gehen | v | идти, ходить | ging, gingen, gegangen, geh
+kommen | v | приходить, приезжать | kam, kamen, gekommen, komm
 in | prep | в
 mit | prep | с
 zu | prep | к; (zu Hause — дома)
@@ -60,24 +60,24 @@ Mann | n.m | мужчина; муж | Männer
 Frau | n.f | женщина; жена | Frauen
 Kind | n.n | ребёнок | Kinder
 Haus | n.n | дом | Hause, Häuser
-heißen | v | называться (меня зовут)
-wohnen | v | жить, проживать
+heißen | v | называться (меня зовут) | hieß, geheißen
+wohnen | v | жить, проживать | gewohnt, wohnten
 Name | n.m | имя | Namen
-Tag | n.m | день | Tage
-groß | adj | большой; высокий
-klein | adj | маленький
+Tag | n.m | день | Tage, Tagen
+groß | adj | большой; высокий | größer, größere, größte
+klein | adj | маленький | kleiner
 viel | adv | много | viele, vielen
 danke | intj | спасибо
 bitte | intj | пожалуйста
 hallo | intj | привет
-können | v | мочь, уметь | =kann, kannst, können, könnt
-wollen | v | хотеть | =will, willst, wollen, wollt
-müssen | v | быть должным, нужно | =muss, musst, müssen, müsst
-mögen | v | нравиться | =mag, magst, mögen, mögt
-möchten | v | хотеть бы (вежливо)
-gern | adv | охотно, с удовольствием | gerne
-trinken | v | пить
-essen | v | есть, кушать | =esse, isst, essen, esst
+können | v | мочь, уметь | =kann, kannst, können, könnt, konnte, konnten, könnte, könnten
+wollen | v | хотеть | =will, willst, wollen, wollt, wollte, wollten
+müssen | v | быть должным, нужно | =muss, musst, müssen, müsst, musste, mussten
+mögen | v | нравиться | =mag, magst, mögen, mögt, mochte
+möchten | v | хотеть бы (вежливо) | möchte, möchtest, möchtet
+gern | adv | охотно, с удовольствием | gerne, lieber, liebsten
+trinken | v | пить | getrunken
+essen | v | есть, кушать | =esse, isst, essen, esst, aß, gegessen
 Wasser | n.n | вода
 Kaffee | n.m | кофе
 Tee | n.m | чай
@@ -93,33 +93,33 @@ Schwester | n.f | сестра
 Sohn | n.m | сын
 Tochter | n.f | дочь
 unser | det | наш
-sprechen | v | говорить (на языке), разговаривать | =spreche, sprichst, spricht, sprechen, sprecht
+sprechen | v | говорить (на языке), разговаривать | =spreche, sprichst, spricht, sprechen, sprecht, gesprochen, sprich
 Deutsch | n | немецкий язык
 Russisch | n | русский язык
-lernen | v | учить, изучать
-verstehen | v | понимать
-sagen | v | сказать, говорить
-sehen | v | видеть, смотреть | =sehe, siehst, sieht, sehen, seht
-wissen | v | знать (что-то) | =weiß, weißt, wissen, wisst
-kennen | v | знать (быть знакомым)
-finden | v | находить; считать
-geben | v | давать; es gibt — есть, имеется | =gebe, gibst, gibt, geben, gebt
-nehmen | v | брать | =nehme, nimmst, nimmt, nehmen, nehmt
-brauchen | v | нуждаться (мне нужно)
-kaufen | v | покупать
-arbeiten | v | работать
+lernen | v | учить, изучать | gelernt
+verstehen | v | понимать | verstanden
+sagen | v | сказать, говорить | gesagt
+sehen | v | видеть, смотреть | =sehe, siehst, sieht, sehen, seht, sah, gesehen, sieh
+wissen | v | знать (что-то) | =weiß, weißt, wissen, wisst, wusste, gewusst
+kennen | v | знать (быть знакомым) | gekannt
+finden | v | находить; считать | gefunden
+geben | v | давать; es gibt — есть, имеется | =gebe, gibst, gibt, geben, gebt, gegeben, gib
+nehmen | v | брать | =nehme, nimmst, nimmt, nehmen, nehmt, genommen, nimm
+brauchen | v | нуждаться (мне нужно) | gebraucht
+kaufen | v | покупать | gekauft
+arbeiten | v | работать | gearbeitet
 Arbeit | n.f | работа
 Schule | n.f | школа
 Stadt | n.f | город
-Straße | n.f | улица
+Straße | n.f | улица | Straßen
 Auto | n.n | машина, автомобиль
 Zug | n.m | поезд
 Bus | n.m | автобус
-fahren | v | ехать, ездить | =fahre, fährst, fährt, fahren, fahrt
+fahren | v | ехать, ездить | =fahre, fährst, fährt, fahren, fahrt, fuhr, gefahren
 Zeit | n.f | время
 Uhr | n.f | часы; час (о времени)
 Stunde | n.f | час (60 минут) | Stunden
-Jahr | n.n | год | Jahre
+Jahr | n.n | год | Jahre, Jahren
 Woche | n.f | неделя | Wochen
 morgen | adv | завтра
 gestern | adv | вчера
@@ -130,23 +130,23 @@ wieder | adv | снова
 nur | adv | только
 dann | adv | потом, тогда
 neu | adj | новый
-alt | adj | старый
+alt | adj | старый | älter, ältere, älteren, älteste
 schön | adj | красивый; прекрасно
 schwer | adj | трудный; тяжёлый
 leicht | adj | лёгкий
 Buch | n.n | книга | Bücher
-lesen | v | читать | =lese, liest, lesen, lest
-schreiben | v | писать
-hören | v | слушать; слышать
+lesen | v | читать | =lese, liest, lesen, lest, gelesen, lies
+schreiben | v | писать | geschrieben, schreib
+hören | v | слушать; слышать | hör
 Musik | n.f | музыка
-spielen | v | играть
-Hund | n.m | собака
+spielen | v | играть | gespielt
+Hund | n.m | собака | Hunden
 Katze | n.f | кошка | Katzen
-lieben | v | любить
-schlafen | v | спать | =schlafe, schläfst, schläft, schlafen, schlaft
+lieben | v | любить | geliebt
+schlafen | v | спать | =schlafe, schläfst, schläft, schlafen, schlaft, geschlafen
 müde | adj | усталый
 krank | adj | больной
-Apfel | n.m | яблоко
+Apfel | n.m | яблоко | Äpfel
 Geld | n.n | деньги
 Euro | n.m | евро
 teuer | adj | дорогой | teure, teuren, teurer, teures
@@ -157,7 +157,7 @@ Fenster | n.n | окно
 Zimmer | n.n | комната
 Wohnung | n.f | квартира
 Essen | n.n | еда
-kochen | v | готовить (еду), варить
+kochen | v | готовить (еду), варить | gekocht
 heiß | adj | горячий; жаркий | =heißer, heißes, heißem
 kalt | adj | холодный
 warm | adj | тёплый
@@ -165,9 +165,9 @@ Wetter | n.n | погода
 Sonne | n.f | солнце
 Abend | n.m | вечер
 Nacht | n.f | ночь
-warten | v | ждать
-helfen | v | помогать | =helfe, hilfst, hilft, helfen, helft
-fragen | v | спрашивать
+warten | v | ждать | gewartet
+helfen | v | помогать | =helfe, hilfst, hilft, helfen, helft, geholfen
+fragen | v | спрашивать | gefragt
 Frage | n.f | вопрос | Fragen
 zwei | num | два
 drei | num | три
@@ -177,7 +177,7 @@ Mädchen | n.n | девочка, девушка
 Lehrer | n.m | учитель
 Arzt | n.m | врач
 nett | adj | милый, приятный
-schnell | adj | быстрый; быстро
+schnell | adj | быстрый; быстро | schneller
 langsam | adj | медленный; медленно
 richtig | adj | правильный; правильно
 spät | adj | поздний; поздно
@@ -187,7 +187,7 @@ Deutschland | n | Германия
 Kino | n.n | кино, кинотеатр
 Bahnhof | n.m | вокзал
 Hunger | n.m | голод
-bleiben | v | оставаться
+bleiben | v | оставаться | blieb, geblieben
 zusammen | adv | вместе
 dort | adv | там
 links | adv | слева, налево
@@ -203,7 +203,575 @@ alles | pron | всё
 nichts | pron | ничего
 etwas | pron | что-то; немного
 Sport | n.m | спорт
-Film | n.m | фильм
+Film | n.m | фильм | Films
 Fisch | n.m | рыба
 Geburtstag | n.m | день рождения
 Urlaub | n.m | отпуск
+
+# ==================== Уровень A2 ====================
+@level A2
+
+# --- Числа, цвета ---
+vier | num | четыре
+fünf | num | пять
+sechs | num | шесть
+sieben | num | семь
+acht | num | восемь
+neun | num | девять
+elf | num | одиннадцать
+zwölf | num | двенадцать
+zwanzig | num | двадцать
+dreißig | num | тридцать
+hundert | num | сто
+erst | adj | первый; только (erst morgen)
+halb | adj | половина (halb drei — половина третьего)
+Viertel | n.n | четверть
+rot | adj | красный
+blau | adj | синий, голубой
+grün | adj | зелёный
+gelb | adj | жёлтый
+schwarz | adj | чёрный
+Farbe | n.f | цвет; краска | Farben
+
+# --- Время ---
+Montag | n.m | понедельник
+Dienstag | n.m | вторник
+Mittwoch | n.m | среда
+Donnerstag | n.m | четверг
+Freitag | n.m | пятница
+Samstag | n.m | суббота
+Sonntag | n.m | воскресенье
+Wochenende | n.n | выходные
+Monat | n.m | месяц | Monate, Monaten
+Minute | n.f | минута | Minuten
+Morgen | n.m | утро
+Mittag | n.m | полдень; обед
+Nachmittag | n.m | вторая половина дня
+Sommer | n.m | лето
+Winter | n.m | зима
+Frühling | n.m | весна
+Herbst | n.m | осень
+Termin | n.m | назначенная встреча; приём (у врача) | Termine
+Anfang | n.m | начало
+Ende | n.n | конец
+Mal | n.n | раз (das erste Mal)
+mal | part | -ка (Komm mal! — Иди-ка сюда!); раз
+später | adv | позже, потом
+gleich | adv | сейчас, сразу
+sofort | adv | сразу, немедленно
+manchmal | adv | иногда
+selten | adv | редко
+meistens | adv | обычно, чаще всего
+übermorgen | adv | послезавтра
+lange | adv | долго
+seit | prep | с (какого-то времени), уже (seit zwei Jahren)
+vor | prep | перед; назад (vor zwei Tagen)
+ab | prep | с (ab Montag — с понедельника)
+während | prep | во время
+pünktlich | adj | пунктуальный; вовремя
+
+# --- Люди и семья ---
+Eltern | n.pl | родители
+Großmutter | n.f | бабушка
+Großvater | n.m | дедушка
+Oma | n.f | бабушка (разг.)
+Opa | n.m | дедушка (разг.)
+Onkel | n.m | дядя
+Tante | n.f | тётя
+Geschwister | n.pl | братья и сёстры
+Baby | n.n | малыш, младенец
+Junge | n.m | мальчик | Jungen
+Mensch | n.m | человек | Menschen
+Leute | n.pl | люди | Leuten
+Nachbar | n.m | сосед | Nachbarn
+Nachbarin | n.f | соседка
+Kollege | n.m | коллега | Kollegen
+Kollegin | n.f | коллега (женщина)
+Chef | n.m | начальник, шеф
+Gast | n.m | гость | Gäste, Gästen
+Herr | n.m | господин (Herr Müller) | Herrn
+Leben | n.n | жизнь
+leben | v | жить | gelebt
+heiraten | v | жениться, выйти замуж | geheiratet
+verheiratet | adj | женатый, замужем
+ledig | adj | холостой, не замужем
+geboren | adj | родившийся (ich bin geboren — я родился)
+
+# --- Тело и здоровье ---
+Kopf | n.m | голова
+Auge | n.n | глаз | Augen
+Ohr | n.n | ухо | Ohren
+Nase | n.f | нос
+Mund | n.m | рот
+Zahn | n.m | зуб | Zähne
+Hand | n.f | рука (кисть) | Hände, Händen
+Arm | n.m | рука (от плеча) | Arme
+Bein | n.n | нога | Beine
+Fuß | n.m | ступня, нога (zu Fuß — пешком) | Füße, Füßen
+Bauch | n.m | живот
+Rücken | n.m | спина
+Haar | n.n | волос; волосы | Haare
+Kopfschmerzen | n.pl | головная боль
+Schmerz | n.m | боль | Schmerzen
+Fieber | n.n | температура, жар
+Erkältung | n.f | простуда
+Apotheke | n.f | аптека
+Tablette | n.f | таблетка | Tabletten
+Krankenhaus | n.n | больница
+gesund | adj | здоровый; полезный
+Gesundheit | n.f | здоровье
+wehtun | v | болеть (о части тела) | weh, wehgetan
+
+# --- Еда ---
+Frühstück | n.n | завтрак
+Mittagessen | n.n | обед
+Abendessen | n.n | ужин
+frühstücken | v | завтракать | gefrühstückt
+Fleisch | n.n | мясо
+Gemüse | n.n | овощи
+Obst | n.n | фрукты
+Kartoffel | n.f | картофель | Kartoffeln
+Tomate | n.f | помидор | Tomaten
+Salat | n.m | салат
+Suppe | n.f | суп
+Käse | n.m | сыр
+Wurst | n.f | колбаса
+Ei | n.n | яйцо | Eier
+Butter | n.f | сливочное масло
+Zucker | n.m | сахар
+Salz | n.n | соль
+Reis | n.m | рис
+Nudeln | n.pl | макароны, лапша
+Kuchen | n.m | пирог, торт
+Schokolade | n.f | шоколад
+Saft | n.m | сок
+Wein | n.m | вино
+Glas | n.n | стакан; стекло | Gläser
+Tasse | n.f | чашка | Tassen
+Flasche | n.f | бутылка | Flaschen
+Teller | n.m | тарелка
+Messer | n.n | нож
+Gabel | n.f | вилка
+Löffel | n.m | ложка
+Restaurant | n.n | ресторан
+Cafe | n.n | кафе
+Rechnung | n.f | счёт
+Kellner | n.m | официант
+Speisekarte | n.f | меню
+bestellen | v | заказывать | bestellt
+bezahlen | v | платить | bezahlt
+schmecken | v | быть на вкус (es schmeckt — вкусно) | geschmeckt
+lecker | adj | вкусный | =leckere, leckeren, leckerer, leckeres
+Durst | n.m | жажда (Durst haben — хотеть пить)
+satt | adj | сытый
+süß | adj | сладкий; милый
+frisch | adj | свежий
+
+# --- Покупки и одежда ---
+Supermarkt | n.m | супермаркет
+Bäckerei | n.f | пекарня, булочная
+Markt | n.m | рынок
+Geschäft | n.n | магазин; дело | Geschäfte
+einkaufen | v | делать покупки | eingekauft
+kosten | v | стоить | gekostet
+Preis | n.m | цена | Preise
+Kilo | n.n | килограмм
+Stück | n.n | кусок; штука
+Tüte | n.f | пакет
+Kasse | n.f | касса
+Angebot | n.n | предложение; скидка (im Angebot)
+günstig | adj | выгодный, недорогой
+Kleidung | n.f | одежда
+Hose | n.f | брюки
+Hemd | n.n | рубашка
+Kleid | n.n | платье
+Jacke | n.f | куртка
+Mantel | n.m | пальто
+Schuh | n.m | ботинок, туфля | Schuhe, Schuhen
+Pullover | n.m | свитер
+Mütze | n.f | шапка
+Größe | n.f | размер
+tragen | v | носить; нести | =trage, trägst, trägt, tragen, tragt, getragen
+anziehen | v | надевать; одеваться | angezogen
+passen | v | подходить (по размеру) | gepasst
+gefallen | v | нравиться | =gefalle, gefällst, gefällt, gefallen, gefallt
+hässlich | adj | некрасивый
+modern | adj | современный
+
+# --- Дом ---
+Küche | n.f | кухня
+Bad | n.n | ванная
+Schlafzimmer | n.n | спальня
+Wohnzimmer | n.n | гостиная
+Balkon | n.m | балкон
+Garten | n.m | сад
+Keller | n.m | подвал
+Treppe | n.f | лестница
+Stock | n.m | этаж (im ersten Stock)
+Aufzug | n.m | лифт
+Bett | n.n | кровать
+Stuhl | n.m | стул | Stühle
+Sofa | n.n | диван
+Schrank | n.m | шкаф
+Lampe | n.f | лампа
+Kühlschrank | n.m | холодильник
+Herd | n.m | плита
+Waschmaschine | n.f | стиральная машина
+Fernseher | n.m | телевизор
+Computer | n.m | компьютер
+Handy | n.n | мобильный телефон
+Telefon | n.n | телефон
+Schlüssel | n.m | ключ
+Miete | n.f | квартплата, аренда
+Möbel | n.pl | мебель
+Ecke | n.f | угол
+Platz | n.m | место; площадь
+umziehen | v | переезжать | umgezogen
+putzen | v | убирать, чистить | geputzt
+waschen | v | мыть, стирать | =wasche, wäschst, wäscht, waschen, wascht, gewaschen, wasch
+aufräumen | v | наводить порядок | aufgeräumt
+hell | adj | светлый
+dunkel | adj | тёмный | =dunkle, dunklen, dunkler, dunkles, dunklem
+ruhig | adj | тихий, спокойный
+laut | adj | громкий; шумный
+sauber | adj | чистый | =saubere, sauberen, sauberer, sauberes
+schmutzig | adj | грязный
+bequem | adj | удобный
+gemütlich | adj | уютный
+
+# --- Город и поездки ---
+Bank | n.f | банк; скамейка
+Post | n.f | почта
+Polizei | n.f | полиция
+Kirche | n.f | церковь
+Museum | n.n | музей
+Hotel | n.n | гостиница
+Park | n.m | парк
+Brücke | n.f | мост
+Zentrum | n.n | центр
+Haltestelle | n.f | остановка
+Straßenbahn | n.f | трамвай
+Flughafen | n.m | аэропорт
+Flugzeug | n.n | самолёт
+Fahrrad | n.n | велосипед
+Taxi | n.n | такси
+Fahrkarte | n.f | билет (на проезд)
+Gleis | n.n | путь (на вокзале)
+Reise | n.f | поездка, путешествие
+reisen | v | путешествовать | gereist
+Koffer | n.m | чемодан
+Pass | n.m | паспорт
+Gepäck | n.n | багаж
+Ausland | n.n | заграница (im Ausland — за границей)
+Meer | n.n | море
+See | n.m | озеро
+Berg | n.m | гора | Berge, Bergen
+Strand | n.m | пляж
+Fluss | n.m | река
+Wald | n.m | лес
+Weg | n.m | путь, дорога
+Karte | n.f | карта; открытка; билет
+Ampel | n.f | светофор
+Nähe | n.f | близость (in der Nähe — рядом)
+geradeaus | adv | прямо
+weit | adj | далёкий; далеко
+ankommen | v | прибывать | angekommen
+abfahren | v | отправляться, уезжать | abgefahren
+fliegen | v | летать, лететь | =fliege, fliegst, fliegt, fliegen, geflogen
+laufen | v | бежать; идти пешком | =laufe, läufst, läuft, laufen, lauft, gelaufen
+besuchen | v | навещать; посещать | besucht
+buchen | v | бронировать | gebucht
+verpassen | v | пропустить, опоздать (на поезд) | verpasst
+Verspätung | n.f | опоздание, задержка
+zurück | adv | назад, обратно
+Ferien | n.pl | каникулы
+Ausflug | n.m | поездка, экскурсия
+Foto | n.n | фотография | Fotos
+fotografieren | v | фотографировать | fotografiert
+
+# --- Работа и учёба ---
+Beruf | n.m | профессия
+Firma | n.f | фирма
+Büro | n.n | офис
+Kunde | n.m | клиент | Kunden
+Besprechung | n.f | совещание | Besprechungen
+Projekt | n.n | проект
+Erfahrung | n.f | опыт
+Ausbildung | n.f | профессиональное обучение
+Stelle | n.f | место (работы)
+Bewerbung | n.f | заявление о приёме на работу
+Pause | n.f | перерыв
+Feierabend | n.m | конец рабочего дня
+verdienen | v | зарабатывать | verdient
+sparen | v | копить, экономить | gespart
+suchen | v | искать | gesucht
+studieren | v | учиться (в вузе) | studiert
+Universität | n.f | университет
+Student | n.m | студент | Studenten
+Schüler | n.m | ученик, школьник
+Klasse | n.f | класс
+Prüfung | n.f | экзамен
+Kurs | n.m | курс
+Unterricht | n.m | урок, занятия
+Hausaufgabe | n.f | домашнее задание | Hausaufgaben
+Aufgabe | n.f | задание, задача
+Fehler | n.m | ошибка
+Antwort | n.f | ответ
+antworten | v | отвечать | geantwortet
+erklären | v | объяснять | erklärt
+wiederholen | v | повторять | wiederholt
+üben | v | упражняться, тренироваться | geübt
+Übung | n.f | упражнение
+Wort | n.n | слово | Wörter
+Satz | n.m | предложение, фраза | Sätze
+Sprache | n.f | язык | Sprachen
+Englisch | n | английский язык
+Bild | n.n | картина, изображение
+Seite | n.f | страница; сторона
+Brief | n.m | письмо | Briefe
+Nachricht | n.f | сообщение; новость | Nachrichten
+Zeitung | n.f | газета
+Papier | n.n | бумага
+Stift | n.m | ручка, карандаш
+Heft | n.n | тетрадь
+Tasche | n.f | сумка
+anfangen | v | начинать | =fange, fängst, fängt, anfangen, angefangen
+beginnen | v | начинать(ся) | =beginne, beginnst, beginnt, beginnen, begonnen
+aufhören | v | прекращать, переставать | aufgehört
+dauern | v | длиться | gedauert
+schaffen | v | успевать, справляться | geschafft
+
+# --- Свободное время и природа ---
+Freizeit | n.f | свободное время
+Hobby | n.n | хобби | Hobbys
+Fußball | n.m | футбол
+schwimmen | v | плавать | geschwommen
+tanzen | v | танцевать | getanzt
+singen | v | петь | gesungen
+Lied | n.n | песня
+Spiel | n.n | игра
+Konzert | n.n | концерт
+Theater | n.n | театр
+Party | n.f | вечеринка
+Fest | n.n | праздник
+feiern | v | праздновать | gefeiert
+Geschenk | n.n | подарок | Geschenke
+schenken | v | дарить | geschenkt
+einladen | v | приглашать | =lade, lädst, lädt, einladen, eingeladen
+Einladung | n.f | приглашение
+treffen | v | встречать(ся) | =treffe, triffst, trifft, treffen, trefft, getroffen
+Spaß | n.m | удовольствие, веселье (Spaß machen — нравиться)
+fernsehen | v | смотреть телевизор | =ferngesehen
+spazieren | v | гулять (spazieren gehen)
+wandern | v | ходить в походы | gewandert
+Gitarre | n.f | гитара
+Klavier | n.n | пианино
+malen | v | рисовать (красками) | gemalt
+Natur | n.f | природа
+Tier | n.n | животное | Tiere
+Vogel | n.m | птица | Vögel
+Pferd | n.n | лошадь
+Blume | n.f | цветок | Blumen
+Baum | n.m | дерево | Bäume
+
+# --- Погода ---
+Regen | n.m | дождь | Regens
+regnen | v | идти (о дожде): es regnet | regnet, geregnet
+Schnee | n.m | снег
+schneien | v | идти (о снеге): es schneit | geschneit
+Wind | n.m | ветер
+Wolke | n.f | облако | Wolken
+Grad | n.m | градус
+scheinen | v | светить; казаться | geschienen
+Himmel | n.m | небо
+nass | adj | мокрый
+trocken | adj | сухой
+
+# --- Какой? ---
+klug | adj | умный
+dumm | adj | глупый
+freundlich | adj | дружелюбный, приветливый
+glücklich | adj | счастливый
+traurig | adj | грустный
+froh | adj | радостный; рад
+zufrieden | adj | довольный
+wichtig | adj | важный
+interessant | adj | интересный
+langweilig | adj | скучный
+einfach | adj | простой; просто
+schwierig | adj | сложный
+fertig | adj | готовый
+falsch | adj | неправильный
+möglich | adj | возможный
+verschieden | adj | разный
+ganz | adj | целый; совсем
+voll | adj | полный
+leer | adj | пустой
+lang | adj | длинный | =langen, langer, langes, langem, länger
+kurz | adj | короткий | kürzer
+hoch | adj | высокий | =hohe, hohen, hoher, hohes, hohem, höher
+tief | adj | глубокий
+stark | adj | сильный
+schwach | adj | слабый
+jung | adj | молодой | jünger
+arm | adj | бедный
+reich | adj | богатый
+berühmt | adj | знаменитый
+bekannt | adj | известный; знакомый
+fremd | adj | чужой, незнакомый
+genau | adj | точный; точно
+sicher | adj | уверенный; безопасный; наверняка
+herzlich | adj | сердечный (herzlich willkommen)
+willkommen | adj | желанный (Willkommen! — Добро пожаловать!)
+
+# --- Как? Где? Почему? ---
+allein | adv | один, в одиночку
+besonders | adv | особенно
+genug | adv | достаточно
+fast | adv | почти
+ziemlich | adv | довольно
+wirklich | adv | действительно, правда
+ungefähr | adv | примерно
+zuerst | adv | сначала
+endlich | adv | наконец
+plötzlich | adv | вдруг
+überall | adv | везде
+draußen | adv | снаружи, на улице
+oben | adv | наверху
+unten | adv | внизу
+also | adv | итак, значит
+trotzdem | adv | всё равно, тем не менее
+deshalb | adv | поэтому
+sonst | adv | иначе; а то
+außerdem | adv | кроме того
+eigentlich | adv | вообще-то, собственно
+hoffentlich | adv | надеюсь
+schade | adv | жаль
+
+# --- Союзы и предлоги ---
+weil | conj | потому что
+dass | conj | что (союз)
+wenn | conj | если; когда
+ob | conj | ли (ich weiß nicht, ob…)
+als | conj | когда (в прошлом); чем (größer als)
+denn | conj | потому что; ведь
+sondern | conj | а (не …, а …)
+bei | prep | у, при
+über | prep | над; о, про; через
+unter | prep | под
+neben | prep | рядом с
+zwischen | prep | между
+hinter | prep | за, позади
+gegen | prep | против; около (о времени)
+ohne | prep | без
+durch | prep | через, сквозь
+gegenüber | prep | напротив
+wegen | prep | из-за
+
+# --- Местоимения ---
+sich | pron | себя, -ся
+man | pron | (безлично) man sagt — говорят; man kann — можно
+jemand | pron | кто-то | jemanden, jemandem
+niemand | pron | никто | niemanden, niemandem
+dieser | det | этот | =diese, dieses, diesen, diesem
+jeder | det | каждый | =jede, jedes, jeden, jedem
+alle | det | все | =allen, aller
+welcher | det | какой, который | =welche, welches, welchen, welchem
+euer | det | ваш (вас нескольких) | =eure, euren, eurem, eurer
+Ihr | det | Ваш (вежливо) | =Ihre, Ihren, Ihrem, Ihrer
+beide | det | оба | =beiden
+ander | adj | другой | =andere, anderen, anderer, anderes, anderem
+wenig | adj | мало, немного
+selbst | adv | сам
+
+# --- Глаголы ---
+werden | v | становиться; (будущее время) | =werde, wirst, wird, werden, werdet, wurde, wurden, geworden, würde, würdest, würden
+tun | v | делать | =tue, tust, tut, tun, getan
+dürfen | v | мочь (иметь разрешение) | =darf, darfst, dürfen, dürft, durfte
+sollen | v | быть должным (по чужому указанию) | =soll, sollst, sollen, sollt, sollte
+denken | v | думать | =denke, denkst, denkt, denken, dachte, gedacht
+glauben | v | верить; думать, полагать | geglaubt
+meinen | v | считать, иметь в виду | =meinst, meint, gemeint
+hoffen | v | надеяться | gehofft
+vergessen | v | забывать | =vergesse, vergisst, vergessen, vergesst, vergaß, vergiss
+erinnern | v | напоминать; sich erinnern — помнить | =erinnere, erinnerst, erinnert, erinnern
+bringen | v | приносить | =bringe, bringst, bringt, bringen, brachte, gebracht
+holen | v | забирать, приносить (сходить за) | geholt
+legen | v | класть | gelegt, leg
+stellen | v | ставить | gestellt, stell
+liegen | v | лежать | gelegen
+stehen | v | стоять | =stehe, stehst, steht, stehen, gestanden
+sitzen | v | сидеть | gesessen
+öffnen | v | открывать | =öffne, öffnest, öffnet, öffnen, geöffnet
+schließen | v | закрывать | =schließe, schließt, schließen, geschlossen
+aufmachen | v | открывать (разг.) | aufgemacht
+zumachen | v | закрывать (разг.) | zugemacht
+anrufen | v | звонить (по телефону) | angerufen
+telefonieren | v | разговаривать по телефону | telefoniert
+schicken | v | отправлять, посылать | geschickt
+bekommen | v | получать | =bekomme, bekommst, bekommt, bekommen, bekam
+zeigen | v | показывать | gezeigt, zeig
+erzählen | v | рассказывать | erzählt, erzähl
+benutzen | v | пользоваться | benutzt
+verlieren | v | терять | verloren
+gewinnen | v | выигрывать | gewonnen
+verkaufen | v | продавать | verkauft
+mitbringen | v | приносить с собой | mitgebracht
+mitkommen | v | пойти вместе | mitgekommen
+zurückkommen | v | возвращаться | zurückgekommen
+aufstehen | v | вставать | aufgestanden
+aussehen | v | выглядеть | ausgesehen
+vorstellen | v | представлять (sich vorstellen — представиться) | vorgestellt
+kennenlernen | v | знакомиться | kennengelernt
+gehören | v | принадлежать
+passieren | v | происходить, случаться | passiert
+ändern | v | менять | =ändere, änderst, ändert, ändern, geändert
+reparieren | v | ремонтировать | repariert
+funktionieren | v | работать (о технике) | funktioniert
+fehlen | v | не хватать; отсутствовать | gefehlt
+freuen | v | радоваться (sich freuen) | gefreut
+interessieren | v | интересовать (sich interessieren für) | interessiert
+fühlen | v | чувствовать | gefühlt
+lachen | v | смеяться | gelacht
+weinen | v | плакать | geweint
+rauchen | v | курить | geraucht
+unterschreiben | v | подписывать | unterschrieben
+
+# --- Разное ---
+Problem | n.n | проблема | Probleme
+Idee | n.f | идея
+Hilfe | n.f | помощь
+Grund | n.m | причина
+Glück | n.n | счастье; удача (zum Glück — к счастью)
+Angst | n.f | страх (Angst haben — бояться)
+Lust | n.f | желание (Lust haben — хотеть)
+Sorge | n.f | забота, беспокойство | Sorgen
+Meinung | n.f | мнение
+Wunsch | n.m | желание | Wünsche
+Geschichte | n.f | история; рассказ
+Information | n.f | информация | Informationen
+Ordnung | n.f | порядок (in Ordnung — в порядке)
+Ruhe | n.f | покой, тишина
+Sache | n.f | вещь, дело | Sachen
+Ding | n.n | вещь | Dinge
+Welt | n.f | мир
+Internet | n.n | интернет
+Adresse | n.f | адрес
+Nummer | n.f | номер
+Formular | n.n | бланк, анкета
+Ausweis | n.m | удостоверение личности
+Entschuldigung | n.f | извинение; Извините!
+Weihnachten | n | Рождество
+Ostern | n | Пасха
+tschüss | intj | пока
+kaputt | adj | сломанный
+frei | adj | свободный
+nächst | adj | следующий; ближайший
+weg | adv | прочь; нет на месте (weit weg — далеко)
+packen | v | паковать, собирать (чемодан) | gepackt
+breit | adj | широкий
+einmal | adv | один раз; однажды (schon einmal — уже когда-нибудь)
+toll | adj | классный, отличный
+Glückwunsch | n.m | поздравление (Herzlichen Glückwunsch! — Поздравляю!) | Glückwünsche
+leid | adv | (es tut mir leid — мне жаль)
+wohin | adv | куда

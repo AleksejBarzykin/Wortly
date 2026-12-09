@@ -8,14 +8,14 @@ Du bist hier. | Ты здесь.
 Er ist hier. | Он здесь.
 Sie ist hier. | Она здесь.
 Wir sind hier. | Мы здесь.
-Ihr seid hier. | Вы здесь.
+Ihr{ihr} seid hier. | Вы здесь.
 Sie sind hier. | Они здесь.
 Ich bin da. | Я тут.
 Er ist da. | Он там.
 Ist er da? | Он там?
 Bist du da? | Ты тут?
 Seid ihr da? | Вы тут?
-Ihr seid da. | Вы тут.
+Ihr{ihr} seid da. | Вы тут.
 Ja, ich bin da. | Да, я тут.
 Ja, wir sind hier. | Да, мы здесь.
 Nein, er ist nicht da. | Нет, его нет.
@@ -499,7 +499,7 @@ Die Kinder sind in der Schule. | Дети в школе.
 Die Schule ist links. | Школа слева.
 Er ist Lehrer. | Он учитель.
 Mein Lehrer ist sehr nett. | Мой учитель очень приятный.
-Ich frage meinen Lehrer. | Я спрашиваю своего учителя.
+Ich frage meinen{mein} Lehrer. | Я спрашиваю своего учителя.
 Der Lehrer spricht langsam. | Учитель говорит медленно.
 
 # --- город и транспорт ---
@@ -563,7 +563,7 @@ Der Tag ist schön. | День прекрасный.
 # --- день рождения, отпуск ---
 Heute ist mein Geburtstag. | Сегодня мой день рождения.
 Wann ist dein Geburtstag? | Когда твой день рождения?
-Morgen ist mein Geburtstag. | Завтра мой день рождения.
+Morgen{morgen} ist mein Geburtstag. | Завтра мой день рождения.
 Alles Gute zum Geburtstag! | С днём рождения!
 Ich habe morgen Geburtstag. | У меня завтра день рождения.
 Hast du heute Geburtstag? | У тебя сегодня день рождения?
@@ -575,9 +575,9 @@ Wo machst du Urlaub? | Где ты проводишь отпуск?
 Ich mache Urlaub in Wien. | Я провожу отпуск в Вене.
 
 # --- завтра, вчера, всегда, часто ---
-Morgen komme ich. | Завтра я приду.
+Morgen{morgen} komme ich. | Завтра я приду.
 Kommst du morgen? | Ты придёшь завтра?
-Morgen habe ich keine Zeit. | Завтра у меня нет времени.
+Morgen{morgen} habe ich keine Zeit. | Завтра у меня нет времени.
 Vielleicht komme ich morgen. | Может быть, я приду завтра.
 Gestern war ich krank. | Вчера я болел.
 Gestern war das Wetter schön. | Вчера была хорошая погода.
@@ -764,3 +764,1080 @@ Der Film ist gut. | Фильм хороший.
 Wir sehen heute einen Film. | Сегодня мы смотрим фильм.
 Der Bahnhof ist links. | Вокзал слева.
 Ist das links oder rechts? | Это слева или справа?
+
+# ==================== Уровень A2 ====================
+# Уровень предложения сборка определяет сама: по самому сложному слову в нём.
+
+# --- Числа и цвета ---
+Ich habe vier Kinder. | У меня четверо детей.
+Wir sind vier Freunde. | Нас четверо друзей.
+Das Kind ist fünf Jahre alt. | Ребёнку пять лет.
+Ich arbeite fünf Tage in der Woche. | Я работаю пять дней в неделю.
+Der Kurs dauert sechs Wochen. | Курс длится шесть недель.
+Wir haben sechs Stühle in der Küche. | У нас на кухне шесть стульев.
+Die Woche hat sieben Tage. | В неделе семь дней.
+Ich stehe{aufstehen} um sieben Uhr auf{aufstehen}. | Я встаю в семь часов.
+Die Schule beginnt um acht Uhr. | Школа начинается в восемь часов.
+Ich schlafe acht Stunden. | Я сплю восемь часов.
+Der Zug kommt um neun Uhr. | Поезд приходит в девять часов.
+Mein Sohn ist neun Jahre alt. | Моему сыну девять лет.
+Um elf Uhr habe ich eine Pause. | В одиннадцать у меня перерыв.
+Das Jahr hat zwölf Monate. | В году двенадцать месяцев.
+Wir essen um zwölf Uhr zu Mittag. | Мы обедаем в двенадцать часов.
+Sie ist zwanzig Jahre alt. | Ей двадцать лет.
+Das kostet zwanzig Euro. | Это стоит двадцать евро.
+Der Monat hat dreißig Tage. | В месяце тридцать дней.
+Mein Bruder ist dreißig. | Моему брату тридцать.
+Das Fahrrad kostet hundert Euro. | Велосипед стоит сто евро.
+Hier wohnen hundert Menschen. | Здесь живут сто человек.
+Das ist mein erster Tag hier. | Это мой первый день здесь.
+Der Kurs beginnt erst morgen. | Курс начинается только завтра.
+Es ist halb drei. | Сейчас половина третьего.
+Wir treffen uns um halb acht. | Мы встречаемся в половине восьмого.
+Es ist Viertel nach zehn. | Сейчас четверть одиннадцатого.
+Der Bus kommt um Viertel vor neun. | Автобус приходит без четверти девять.
+Das Auto ist rot. | Машина красная.
+Ich möchte den roten Pullover. | Я хотел бы красный свитер.
+Der Himmel ist blau. | Небо голубое.
+Sie trägt ein blaues Kleid. | Она в синем платье.
+Der Baum ist grün. | Дерево зелёное.
+Die Ampel ist grün. | На светофоре зелёный.
+Die Sonne ist gelb. | Солнце жёлтое.
+Ich habe eine gelbe Jacke. | У меня жёлтая куртка.
+Ich trinke den Kaffee schwarz. | Я пью кофе чёрным.
+Er hat schwarze Haare. | У него чёрные волосы.
+Welche Farbe hat dein Auto? | Какого цвета твоя машина?
+Rot ist meine Farbe. | Красный — мой цвет.
+
+# --- Время ---
+Am Montag arbeite ich. | В понедельник я работаю.
+Der Kurs beginnt am Montag. | Курс начинается в понедельник.
+Am Dienstag habe ich einen Termin. | Во вторник у меня приём.
+Am Mittwoch gehe ich schwimmen. | В среду я иду плавать.
+Am Donnerstag kommt meine Mutter. | В четверг приезжает моя мама.
+Am Freitag gehen wir ins Kino. | В пятницу мы идём в кино.
+Am Samstag schlafe ich lange. | В субботу я долго сплю.
+Am Sonntag besuchen wir die Oma. | В воскресенье мы навещаем бабушку.
+Was machst du am Wochenende? | Что ты делаешь на выходных?
+Am Wochenende arbeite ich nicht. | На выходных я не работаю.
+Ich wohne seit drei Monaten in Berlin. | Я живу в Берлине три месяца.
+Der Urlaub ist zu Ende. | Отпуск закончился.
+Ich komme in zehn Minuten. | Я приду через десять минут.
+Warte bitte eine Minute! | Подожди, пожалуйста, минутку!
+Am Morgen trinke ich Kaffee. | Утром я пью кофе.
+Guten Morgen! | Доброе утро!
+Am Mittag essen wir zusammen. | В обед мы едим вместе.
+Am Nachmittag gehe ich in den Park. | Во второй половине дня я иду в парк.
+Im Sommer ist es heiß. | Летом жарко.
+Im Sommer fahren wir ans Meer. | Летом мы едем на море.
+Im Winter ist es kalt. | Зимой холодно.
+Im Winter schneit es oft. | Зимой часто идёт снег.
+Im Frühling kommen die Vögel zurück. | Весной птицы возвращаются.
+Der Frühling ist schön. | Весна прекрасна.
+Im Herbst regnet es viel. | Осенью много дождей.
+Ich habe morgen einen Termin beim Arzt. | Завтра у меня приём у врача.
+Der Termin ist um zehn Uhr. | Приём в десять часов.
+Am Anfang war alles schwer. | Сначала всё было трудно.
+Am Ende war alles gut. | В конце всё было хорошо.
+Der Film hat ein gutes Ende. | У фильма хороший конец.
+Ich bin zum ersten Mal in Deutschland. | Я впервые в Германии.
+Das erste Mal war schwer. | В первый раз было трудно.
+Hör mal! | Послушай-ка!
+Sieh mal! | Посмотри-ка!
+Bis später! | До скорого!
+Ich rufe{anrufen} dich später an{anrufen}. | Я позвоню тебе позже.
+Ich komme gleich. | Я сейчас приду.
+Das Essen ist gleich fertig. | Еда сейчас будет готова.
+Komm sofort nach Hause! | Сейчас же иди домой!
+Ich mache das sofort. | Я сделаю это сразу.
+Manchmal trinke ich Tee. | Иногда я пью чай.
+Manchmal ist er müde. | Иногда он устаёт.
+Er kommt selten pünktlich. | Он редко приходит вовремя.
+Wir gehen selten ins Theater. | Мы редко ходим в театр.
+Meistens fahre ich mit dem Bus. | Обычно я езжу на автобусе.
+Am Abend bin ich meistens müde. | Вечером я обычно устаю.
+Übermorgen ist Sonntag. | Послезавтра воскресенье.
+Wir fahren übermorgen in den Urlaub. | Послезавтра мы уезжаем в отпуск.
+Ich warte schon lange. | Я жду уже давно.
+Wie lange dauert der Kurs? | Сколько длится курс?
+Ich lerne seit einem Jahr Deutsch. | Я учу немецкий уже год.
+Seit gestern bin ich krank. | Со вчерашнего дня я болею.
+Ich war vor zwei Tagen in Berlin. | Я был в Берлине два дня назад.
+Wir treffen uns vor dem Kino. | Мы встречаемся перед кинотеатром.
+Ab Montag arbeite ich wieder. | С понедельника я снова работаю.
+Die Bank ist ab neun Uhr geöffnet. | Банк открыт с девяти часов.
+Während der Arbeit trinke ich viel Kaffee. | Во время работы я пью много кофе.
+Bitte nicht sprechen während des Films! | Пожалуйста, не разговаривайте во время фильма!
+Sei bitte pünktlich! | Будь, пожалуйста, вовремя!
+Der Zug ist pünktlich. | Поезд приходит по расписанию.
+
+# --- Люди и семья ---
+Meine Eltern wohnen in München. | Мои родители живут в Мюнхене.
+Ich besuche meine Eltern am Sonntag. | В воскресенье я навещаю родителей.
+Meine Großmutter ist alt, aber sehr froh. | Моя бабушка старенькая, но очень жизнерадостная.
+Meine Großmutter kocht sehr gut. | Моя бабушка очень хорошо готовит.
+Mein Großvater liest jeden Tag die Zeitung. | Мой дедушка каждый день читает газету.
+Der Großvater erzählt eine Geschichte. | Дедушка рассказывает историю.
+Die Oma macht einen Kuchen. | Бабушка делает пирог.
+Wir fahren zu Oma und Opa. | Мы едем к бабушке и дедушке.
+Opa ist schon alt, aber sehr stark. | Дедушка уже старый, но очень сильный.
+Mein Onkel wohnt in Wien. | Мой дядя живёт в Вене.
+Mein Onkel hat ein großes Haus. | У моего дяди большой дом.
+Meine Tante arbeitet in einer Schule. | Моя тётя работает в школе.
+Die Tante bringt ein Geschenk mit{mitbringen}. | Тётя приносит с собой подарок.
+Hast du Geschwister? | У тебя есть братья и сёстры?
+Ich habe keine Geschwister. | У меня нет братьев и сестёр.
+Das Baby schläft. | Малыш спит.
+Das Baby ist sehr süß. | Малыш очень милый.
+Der Junge spielt Fußball. | Мальчик играет в футбол.
+Die Jungen spielen im Park. | Мальчики играют в парке.
+Er ist ein netter Mensch. | Он приятный человек.
+In der Stadt leben viele Menschen. | В городе живёт много людей.
+Die Leute hier sind sehr freundlich. | Люди здесь очень дружелюбные.
+Viele Leute fahren mit dem Fahrrad. | Многие люди ездят на велосипеде.
+Mein Nachbar hat einen Hund. | У моего соседа есть собака.
+Unsere Nachbarn sind sehr laut. | Наши соседи очень шумные.
+Die Nachbarin hilft mir oft. | Соседка часто мне помогает.
+Mein Kollege kommt aus Hamburg. | Мой коллега из Гамбурга.
+Ich gehe mit meinen Kollegen essen. | Я иду обедать с коллегами.
+Meine Kollegin ist heute krank. | Моя коллега сегодня болеет.
+Der Chef ist heute nicht im Büro. | Начальника сегодня нет в офисе.
+Ich spreche mit dem Chef. | Я поговорю с начальником.
+Wir haben heute Gäste. | Сегодня у нас гости.
+Der Gast möchte einen Tee. | Гость хочет чаю.
+Das ist Herr Müller. | Это господин Мюллер.
+Guten Tag, Herr Schmidt! | Добрый день, господин Шмидт!
+Ich spreche mit Herrn Müller. | Я говорю с господином Мюллером.
+Das Leben ist schön. | Жизнь прекрасна.
+Ich lebe seit fünf Jahren in Deutschland. | Я живу в Германии пять лет.
+Wir leben in einer kleinen Stadt. | Мы живём в маленьком городе.
+Anna und Tom heiraten im Sommer. | Анна и Том женятся летом.
+Wir haben vor zehn Jahren geheiratet. | Мы поженились десять лет назад.
+Ich bin verheiratet und habe zwei Kinder. | Я женат, и у меня двое детей.
+Ist sie verheiratet? | Она замужем?
+Nein, ich bin ledig. | Нет, я не женат.
+Ich bin in Moskau geboren. | Я родился в Москве.
+Wann bist du geboren? | Когда ты родился?
+
+# --- Тело и здоровье ---
+Mein Kopf tut{wehtun} weh{wehtun}. | У меня болит голова.
+Ich habe Kopfschmerzen. | У меня болит голова.
+Hast du oft Kopfschmerzen? | У тебя часто болит голова?
+Mir tut{wehtun} der Bauch weh{wehtun}. | У меня болит живот.
+Wo tut{wehtun} es weh{wehtun}? | Где болит?
+Sie hat blaue Augen. | У неё голубые глаза.
+Mach{zumachen} die Augen zu{zumachen}! | Закрой глаза!
+Ich höre auf einem Ohr nicht gut. | Я плохо слышу на одно ухо.
+Das Kind hat kalte Ohren. | У ребёнка замёрзли уши.
+Meine Nase ist kalt. | У меня замёрз нос.
+Mach{aufmachen} den Mund auf{aufmachen}! | Открой рот!
+Ich putze mir die Zähne. | Я чищу зубы.
+Mein Zahn tut{wehtun} weh{wehtun}. | У меня болит зуб.
+Wasch dir die Hände! | Помой руки!
+Gib mir deine Hand! | Дай мне руку!
+Mein Arm tut{wehtun} weh{wehtun}. | У меня болит рука.
+Er hat starke Arme. | У него сильные руки.
+Ich habe Schmerzen im Bein. | У меня болит нога.
+Meine Beine sind müde. | Мои ноги устали.
+Wir gehen zu Fuß. | Мы идём пешком.
+Meine Füße sind kalt. | У меня замёрзли ноги.
+Ich habe Schmerzen im Rücken. | У меня болит спина.
+Der Rücken tut{wehtun} mir weh{wehtun}. | У меня болит спина.
+Sie hat lange{lang} Haare. | У неё длинные волосы.
+Ich wasche mir die Haare. | Я мою голову.
+Hast du Schmerzen? | Тебе больно?
+Ich habe starke Schmerzen. | У меня сильные боли.
+Das Kind hat Fieber. | У ребёнка температура.
+Ich habe hohes Fieber. | У меня высокая температура.
+Ich habe eine Erkältung. | Я простудился.
+Bei einer Erkältung trinke ich viel Tee. | При простуде я пью много чая.
+Wo ist die Apotheke? | Где аптека?
+Die Apotheke ist neben der Bank. | Аптека рядом с банком.
+Nimm eine Tablette! | Прими таблетку!
+Ich nehme die Tabletten am Morgen. | Я принимаю таблетки утром.
+Mein Vater ist im Krankenhaus. | Мой отец в больнице.
+Das Krankenhaus ist in der Nähe. | Больница рядом.
+Obst ist gesund. | Фрукты полезны.
+Ich bin wieder gesund. | Я снова здоров.
+Gesundheit ist wichtig. | Здоровье важно.
+Gesundheit! | Будь здоров!
+
+# --- Еда ---
+Das Frühstück ist fertig. | Завтрак готов.
+Zum Frühstück esse ich Brot mit Käse. | На завтрак я ем хлеб с сыром.
+Was gibt es zum Mittagessen? | Что на обед?
+Das Mittagessen schmeckt sehr gut. | Обед очень вкусный.
+Das Abendessen ist um sieben Uhr. | Ужин в семь часов.
+Wir kochen zusammen das Abendessen. | Мы вместе готовим ужин.
+Ich frühstücke um sieben Uhr. | Я завтракаю в семь часов.
+Hast du schon gefrühstückt? | Ты уже позавтракал?
+Ich esse kein Fleisch. | Я не ем мясо.
+Das Fleisch ist sehr lecker. | Мясо очень вкусное.
+Gemüse ist gesund. | Овощи полезны.
+Ich kaufe Obst und Gemüse auf dem Markt. | Я покупаю фрукты и овощи на рынке.
+Kinder essen gern Obst. | Дети любят фрукты.
+Ich brauche ein Kilo Kartoffeln. | Мне нужен килограмм картошки.
+Die Kartoffeln sind noch nicht fertig. | Картошка ещё не готова.
+Die Tomaten sind rot und frisch. | Помидоры красные и свежие.
+Ich esse gern Salat mit Tomaten. | Я люблю салат с помидорами.
+Ich nehme einen Salat. | Я возьму салат.
+Die Suppe ist zu heiß. | Суп слишком горячий.
+Meine Mutter kocht eine Suppe. | Моя мама варит суп.
+Der Käse ist aus Deutschland. | Сыр из Германии.
+Möchtest du Brot mit Wurst? | Хочешь хлеба с колбасой?
+Ich esse keine Wurst. | Я не ем колбасу.
+Ich esse zum Frühstück zwei Eier. | На завтрак я ем два яйца.
+Wir brauchen Eier und Milch. | Нам нужны яйца и молоко.
+Die Butter ist im Kühlschrank. | Масло в холодильнике.
+Trinkst du den Kaffee mit Zucker? | Ты пьёшь кофе с сахаром?
+Ich trinke Tee ohne Zucker. | Я пью чай без сахара.
+Die Suppe braucht mehr Salz. | В суп нужно больше соли.
+Gib mir bitte das Salz! | Передай мне, пожалуйста, соль!
+Heute gibt es Fisch mit Reis. | Сегодня рыба с рисом.
+Kinder essen gern Nudeln. | Дети любят макароны.
+Die Nudeln sind fertig. | Макароны готовы.
+Der Kuchen ist sehr lecker. | Пирог очень вкусный.
+Möchtest du ein Stück Kuchen? | Хочешь кусочек пирога?
+Ich esse gern Schokolade. | Я люблю шоколад.
+Ein Glas Saft, bitte. | Стакан сока, пожалуйста.
+Ich trinke jeden Morgen Saft. | Я каждое утро пью сок.
+Trinkst du Wein oder Bier? | Ты пьёшь вино или пиво?
+Ein Glas Wein, bitte. | Бокал вина, пожалуйста.
+Die Gläser sind im Schrank. | Стаканы в шкафу.
+Möchtest du eine Tasse Tee? | Хочешь чашку чая?
+Ich trinke drei Tassen Kaffee am Tag. | Я пью три чашки кофе в день.
+Eine Flasche Wasser, bitte. | Бутылку воды, пожалуйста.
+Die Flasche ist leer. | Бутылка пустая.
+Der Teller ist voll. | Тарелка полная.
+Stell die Teller auf den Tisch! | Поставь тарелки на стол!
+Das Messer ist neben dem Teller. | Нож лежит рядом с тарелкой.
+Ich brauche eine Gabel. | Мне нужна вилка.
+Kinder essen die Suppe mit dem Löffel. | Дети едят суп ложкой.
+Wir gehen heute ins Restaurant. | Сегодня мы идём в ресторан.
+Das Restaurant ist sehr teuer. | Ресторан очень дорогой.
+Wir treffen uns im Cafe. | Мы встречаемся в кафе.
+Das Cafe ist gegenüber vom Bahnhof. | Кафе напротив вокзала.
+Die Rechnung, bitte! | Счёт, пожалуйста!
+Ich bezahle die Rechnung. | Я оплачу счёт.
+Der Kellner bringt die Speisekarte. | Официант приносит меню.
+Haben Sie eine Speisekarte auf Englisch? | У Вас есть меню на английском?
+Ich möchte bestellen. | Я хотел бы заказать.
+Wir haben Fisch bestellt. | Мы заказали рыбу.
+Kann ich mit Karte bezahlen? | Можно заплатить картой?
+Ich bezahle heute. | Сегодня я плачу.
+Wie schmeckt die Suppe? | Как суп на вкус?
+Das schmeckt sehr gut! | Это очень вкусно!
+Hat es dir geschmeckt? | Тебе понравилось?
+Das Essen ist lecker. | Еда вкусная.
+Ich habe Durst. | Я хочу пить.
+Hast du Hunger oder Durst? | Ты голоден или хочешь пить?
+Danke, ich bin satt. | Спасибо, я сыт.
+Der Kuchen ist zu süß. | Пирог слишком сладкий.
+Das Brot ist frisch. | Хлеб свежий.
+Ich kaufe frisches Obst. | Я покупаю свежие фрукты.
+
+# --- Покупки и одежда ---
+Ich gehe in den Supermarkt. | Я иду в супермаркет.
+Der Supermarkt ist am Sonntag geschlossen. | В воскресенье супермаркет закрыт.
+Ich kaufe Brot in der Bäckerei. | Я покупаю хлеб в пекарне.
+Die Bäckerei ist neben der Post. | Пекарня рядом с почтой.
+Am Samstag gehen wir auf den Markt. | В субботу мы идём на рынок.
+Auf dem Markt ist das Gemüse frisch. | На рынке свежие овощи.
+Das Geschäft ist ab neun Uhr geöffnet. | Магазин открыт с девяти часов.
+In der Stadt gibt es viele Geschäfte. | В городе много магазинов.
+Ich kaufe{einkaufen} heute ein{einkaufen}. | Сегодня я иду за покупками.
+Wir gehen zusammen einkaufen. | Мы идём вместе за покупками.
+Hast du schon eingekauft? | Ты уже сделал покупки?
+Was kostet das? | Сколько это стоит?
+Die Jacke kostet hundert Euro. | Куртка стоит сто евро.
+Der Preis ist gut. | Цена хорошая.
+Die Preise sind hier sehr hoch. | Цены здесь очень высокие.
+Ein Kilo Äpfel, bitte. | Килограмм яблок, пожалуйста.
+Ich nehme zwei Stück Kuchen. | Я возьму два куска пирога.
+Brauchen Sie eine Tüte? | Вам нужен пакет?
+Wo ist die Kasse? | Где касса?
+Bitte bezahlen Sie an der Kasse. | Пожалуйста, оплатите на кассе.
+Die Schuhe sind im Angebot. | На ботинки скидка.
+Heute ist Käse im Angebot. | Сегодня сыр по акции.
+Das Hotel ist sehr günstig. | Гостиница очень недорогая.
+Hier ist das Obst günstig. | Здесь фрукты недорогие.
+Ich brauche neue Kleidung. | Мне нужна новая одежда.
+Die Kleidung ist hier teuer. | Одежда здесь дорогая.
+Die Hose ist zu lang. | Брюки слишком длинные.
+Ich kaufe eine schwarze Hose. | Я покупаю чёрные брюки.
+Er trägt ein blaues Hemd. | На нём голубая рубашка.
+Das Hemd ist zu klein. | Рубашка слишком маленькая.
+Das Kleid ist sehr schön. | Платье очень красивое.
+Sie trägt heute ein rotes Kleid. | Сегодня на ней красное платье.
+Nimm eine Jacke mit, es ist kalt! | Возьми куртку, холодно!
+Die Jacke ist warm. | Куртка тёплая.
+Im Winter trage ich einen Mantel. | Зимой я ношу пальто.
+Der Mantel ist zu teuer. | Пальто слишком дорогое.
+Ich brauche neue Schuhe. | Мне нужны новые ботинки.
+Die Schuhe sind bequem. | Ботинки удобные.
+Der Pullover ist warm. | Свитер тёплый.
+Ich trage einen grünen Pullover. | Я в зелёном свитере.
+Im Winter trägt das Kind eine Mütze. | Зимой ребёнок носит шапку.
+Wo ist meine Mütze? | Где моя шапка?
+Welche Größe haben Sie? | Какой у Вас размер?
+Haben Sie die Hose auch in Schwarz? | У Вас есть эти брюки в чёрном цвете?
+Er trägt einen schwarzen Mantel. | На нём чёрное пальто.
+Kannst du die Tasche tragen? | Можешь понести сумку?
+Ich ziehe{anziehen} die Jacke an{anziehen}. | Я надеваю куртку.
+Zieh{anziehen} dich warm an{anziehen}! | Оденься тепло!
+Das Kind hat sich schon angezogen. | Ребёнок уже оделся.
+Der Pullover passt mir nicht. | Свитер мне не подходит.
+Die Schuhe passen gut. | Ботинки хорошо сидят.
+Das Kleid gefällt mir. | Мне нравится это платье.
+Gefällt dir die Stadt? | Тебе нравится город?
+Die Wohnung hat uns sehr gefallen. | Квартира нам очень понравилась.
+Die Farbe ist hässlich. | Цвет некрасивый.
+Ich finde das Bild hässlich. | По-моему, картина некрасивая.
+Die Küche ist sehr modern. | Кухня очень современная.
+Er trägt moderne Kleidung. | Он носит современную одежду.
+
+# --- Дом ---
+Die Küche ist klein, aber gemütlich. | Кухня маленькая, но уютная.
+Mutter ist in der Küche. | Мама на кухне.
+Das Bad ist oben. | Ванная наверху.
+Ich bin im Bad. | Я в ванной.
+Das Schlafzimmer ist sehr hell. | Спальня очень светлая.
+Im Schlafzimmer steht ein großes Bett. | В спальне стоит большая кровать.
+Wir sitzen im Wohnzimmer. | Мы сидим в гостиной.
+Das Wohnzimmer ist groß und hell. | Гостиная большая и светлая.
+Die Wohnung hat einen Balkon. | В квартире есть балкон.
+Ich trinke Kaffee auf dem Balkon. | Я пью кофе на балконе.
+Die Kinder spielen im Garten. | Дети играют в саду.
+Wir haben einen kleinen Garten. | У нас маленький сад.
+Die Flaschen sind im Keller. | Бутылки в подвале.
+Der Keller ist dunkel. | В подвале темно.
+Die Treppe ist dunkel. | На лестнице темно.
+Er wartet unten an der Treppe. | Он ждёт внизу у лестницы.
+Wir wohnen ganz oben. | Мы живём на самом верху.
+Das Büro ist im ersten Stock. | Офис на втором этаже.
+Gibt es hier einen Aufzug? | Здесь есть лифт?
+Der Aufzug funktioniert nicht. | Лифт не работает.
+Das Kind ist schon im Bett. | Ребёнок уже в кровати.
+Das Bett ist sehr bequem. | Кровать очень удобная.
+Der Stuhl ist kaputt. | Стул сломан.
+Wir brauchen vier Stühle. | Нам нужно четыре стула.
+Das Sofa ist neu. | Диван новый.
+Der Hund schläft auf dem Sofa. | Собака спит на диване.
+Die Kleidung ist im Schrank. | Одежда в шкафу.
+Der Schrank ist zu groß für das Zimmer. | Шкаф слишком большой для комнаты.
+Die Lampe steht auf dem Tisch. | Лампа стоит на столе.
+Mach{aufmachen} bitte die Tür auf{aufmachen}! | Открой, пожалуйста, дверь!
+Die Milch ist im Kühlschrank. | Молоко в холодильнике.
+Der Kühlschrank ist leer. | Холодильник пустой.
+Die Suppe steht auf dem Herd. | Суп стоит на плите.
+Die Waschmaschine ist im Bad. | Стиральная машина в ванной.
+Die Waschmaschine ist kaputt. | Стиральная машина сломалась.
+Der Fernseher ist zu laut. | Телевизор слишком громкий.
+Wir haben keinen Fernseher. | У нас нет телевизора.
+Mein Computer ist sehr alt. | Мой компьютер очень старый.
+Ich arbeite am Computer. | Я работаю за компьютером.
+Wo ist mein Handy? | Где мой телефон?
+Ich habe ein neues Handy. | У меня новый телефон.
+Ich telefoniere mit meiner Mutter. | Я разговариваю по телефону с мамой.
+Kann ich dein Telefon benutzen? | Можно воспользоваться твоим телефоном?
+Ich finde meinen Schlüssel nicht. | Я не могу найти свой ключ.
+Der Schlüssel liegt auf dem Tisch. | Ключ лежит на столе.
+Die Miete ist sehr hoch. | Квартплата очень высокая.
+Wie hoch ist die Miete? | Сколько стоит аренда?
+Wir brauchen neue Möbel. | Нам нужна новая мебель.
+Die Möbel sind sehr modern. | Мебель очень современная.
+Der Stuhl steht in der Ecke. | Стул стоит в углу.
+Die Post ist gleich um die Ecke. | Почта прямо за углом.
+Ist hier noch ein Platz frei? | Здесь свободно?
+Der Platz vor der Kirche ist sehr schön. | Площадь перед церковью очень красивая.
+Wir ziehen{umziehen} nächste Woche um{umziehen}. | На следующей неделе мы переезжаем.
+Sie sind nach Berlin umgezogen. | Они переехали в Берлин.
+Ich putze heute die Wohnung. | Сегодня я убираю квартиру.
+Hast du die Küche geputzt? | Ты убрал на кухне?
+Ich wasche das Auto. | Я мою машину.
+Er wäscht die Teller. | Он моет тарелки.
+Räum{aufräumen} bitte dein Zimmer auf{aufräumen}! | Убери, пожалуйста, свою комнату!
+Ich habe den Keller aufgeräumt. | Я навёл порядок в подвале.
+Das Zimmer ist hell. | Комната светлая.
+Im Winter ist es früh dunkel. | Зимой рано темнеет.
+Die Straße ist sehr ruhig. | Улица очень тихая.
+Sei bitte ruhig! | Пожалуйста, тише!
+Die Musik ist zu laut. | Музыка слишком громкая.
+Sprich bitte lauter! | Говори, пожалуйста, громче!
+Die Küche ist sauber. | Кухня чистая.
+Die Schuhe sind schmutzig. | Ботинки грязные.
+Der Stuhl ist nicht bequem. | Стул неудобный.
+Unsere Wohnung ist klein, aber gemütlich. | Наша квартира маленькая, но уютная.
+
+# --- Город и поездки ---
+Ich muss zur Bank. | Мне нужно в банк.
+Wir sitzen im Park auf einer Bank. | Мы сидим в парке на скамейке.
+Ich bringe den Brief zur Post. | Я отношу письмо на почту.
+Die Post ist heute geschlossen. | Почта сегодня закрыта.
+Ruf{anrufen} sofort die Polizei an{anrufen}! | Немедленно позвони в полицию!
+Die Polizei ist schon da. | Полиция уже здесь.
+Die Kirche ist sehr alt. | Церковь очень старая.
+Am Sonntag gehen sie in die Kirche. | В воскресенье они ходят в церковь.
+Das Museum ist am Montag geschlossen. | В понедельник музей закрыт.
+Wir besuchen heute ein Museum. | Сегодня мы идём в музей.
+Das Hotel ist im Zentrum. | Гостиница в центре.
+Wir haben ein Zimmer im Hotel gebucht. | Мы забронировали номер в гостинице.
+Wir gehen im Park spazieren. | Мы гуляем в парке.
+Der Park ist sehr schön. | Парк очень красивый.
+Die Brücke ist sehr alt. | Мост очень старый.
+Wir gehen über die Brücke. | Мы идём по мосту.
+Wie komme ich ins Zentrum? | Как мне добраться до центра?
+Im Zentrum gibt es viele Geschäfte. | В центре много магазинов.
+Wo ist die Haltestelle? | Где остановка?
+Ich warte an der Haltestelle. | Я жду на остановке.
+Ich fahre mit der Straßenbahn. | Я еду на трамвае.
+Die Straßenbahn kommt gleich. | Трамвай сейчас придёт.
+Wie komme ich zum Flughafen? | Как мне добраться до аэропорта?
+Der Flughafen ist weit weg. | Аэропорт далеко.
+Das Flugzeug ist pünktlich. | Самолёт прибыл вовремя.
+Ich fliege nicht gern mit dem Flugzeug. | Я не люблю летать на самолёте.
+Ich fahre jeden Tag mit dem Fahrrad. | Я каждый день езжу на велосипеде.
+Mein Fahrrad ist kaputt. | Мой велосипед сломан.
+Wir nehmen ein Taxi. | Мы возьмём такси.
+Das Taxi wartet schon. | Такси уже ждёт.
+Wo kann ich eine Fahrkarte kaufen? | Где можно купить билет?
+Hast du schon eine Fahrkarte? | У тебя уже есть билет?
+Der Zug fährt{abfahren} von Gleis drei ab{abfahren}. | Поезд отправляется с третьего пути.
+Auf welchem Gleis kommt der Zug? | На какой путь прибывает поезд?
+Die Reise war sehr schön. | Поездка была очень хорошей.
+Gute Reise! | Счастливого пути!
+Ich reise gern. | Я люблю путешествовать.
+Wir sind viel gereist. | Мы много путешествовали.
+Mein Koffer ist sehr schwer. | Мой чемодан очень тяжёлый.
+Ich habe den Koffer schon gepackt. | Я уже собрал чемодан.
+Hast du deinen Pass? | У тебя есть паспорт?
+Ich habe meinen Pass verloren. | Я потерял паспорт.
+Wo ist das Gepäck? | Где багаж?
+Wir haben nicht viel Gepäck. | У нас немного багажа.
+Mein Bruder arbeitet im Ausland. | Мой брат работает за границей.
+Wir machen Urlaub im Ausland. | Мы проводим отпуск за границей.
+Das Meer ist heute ruhig. | Море сегодня спокойное.
+Wir schwimmen im See. | Мы плаваем в озере.
+Der See ist sehr tief. | Озеро очень глубокое.
+Wir fahren in die Berge. | Мы едем в горы.
+Der Berg ist sehr hoch. | Гора очень высокая.
+Die Kinder spielen am Strand. | Дети играют на пляже.
+Der Strand ist voll. | Пляж переполнен.
+Der Fluss ist breit. | Река широкая.
+Die Stadt liegt an einem Fluss. | Город стоит на реке.
+Wir gehen im Wald spazieren. | Мы гуляем в лесу.
+Im Wald ist es ruhig. | В лесу тихо.
+Kennen Sie den Weg zum Bahnhof? | Вы знаете дорогу к вокзалу?
+Ich bin auf dem Weg nach Hause. | Я на пути домой.
+Hast du eine Karte von der Stadt? | У тебя есть карта города?
+Ich schreibe dir eine Karte aus dem Urlaub. | Я напишу тебе открытку из отпуска.
+Bei Rot muss man warten. | На красный свет нужно ждать.
+Gehen Sie an der Ampel links. | У светофора поверните налево.
+Gibt es hier in der Nähe eine Apotheke? | Здесь рядом есть аптека?
+Wir wohnen in der Nähe vom Bahnhof. | Мы живём недалеко от вокзала.
+Gehen Sie immer geradeaus. | Идите всё время прямо.
+Das Hotel ist geradeaus, dann rechts. | Гостиница прямо, потом направо.
+Ist es weit bis zum Bahnhof? | До вокзала далеко?
+Der Weg ist sehr weit. | Дорога очень дальняя.
+Wann kommt der Zug in Berlin an{ankommen}? | Когда поезд прибывает в Берлин?
+Wir sind spät in der Nacht angekommen. | Мы приехали поздно ночью.
+Wann fährt{abfahren} der Bus ab{abfahren}? | Когда отправляется автобус?
+Der Zug ist schon abgefahren. | Поезд уже ушёл.
+Wir fliegen morgen nach Moskau. | Завтра мы летим в Москву.
+Bist du schon einmal geflogen? | Ты уже летал на самолёте?
+Ich laufe jeden Morgen im Park. | Я каждое утро бегаю в парке.
+Wir sind zum Bahnhof gelaufen. | Мы дошли до вокзала пешком.
+Am Wochenende besuche ich meine Eltern. | На выходных я навещаю родителей.
+Wir haben das Museum besucht. | Мы посетили музей.
+Ich möchte ein Zimmer buchen. | Я хотел бы забронировать номер.
+Hast du die Reise schon gebucht? | Ты уже забронировал поездку?
+Ich habe den Bus verpasst. | Я опоздал на автобус.
+Schnell, sonst verpassen wir den Zug! | Быстрее, а то опоздаем на поезд!
+Der Zug hat zwanzig Minuten Verspätung. | Поезд опаздывает на двадцать минут.
+Entschuldigung für die Verspätung! | Простите за опоздание!
+Wann kommst du zurück? | Когда ты вернёшься?
+Ich bin um sieben Uhr zurück. | Я вернусь в семь часов.
+Die Kinder haben jetzt Ferien. | У детей сейчас каникулы.
+In den Ferien fahren wir zu Oma. | На каникулах мы поедем к бабушке.
+Am Sonntag machen wir einen Ausflug. | В воскресенье мы едем на экскурсию.
+Der Ausflug war toll. | Поездка была отличной.
+Zeig mir die Fotos aus dem Urlaub! | Покажи мне фото из отпуска!
+Das Foto ist sehr schön. | Фотография очень красивая.
+Darf man hier fotografieren? | Здесь можно фотографировать?
+Ich habe den Strand fotografiert. | Я сфотографировал пляж.
+
+# --- Работа и учёба ---
+Was sind Sie von Beruf? | Кем Вы работаете?
+Mein Beruf ist interessant. | У меня интересная профессия.
+Ich arbeite bei einer großen Firma. | Я работаю в большой фирме.
+Die Firma ist in Hamburg. | Фирма находится в Гамбурге.
+Ich bin heute lange im Büro. | Сегодня я долго в офисе.
+Das Büro ist im Zentrum. | Офис в центре.
+Der Kunde wartet schon. | Клиент уже ждёт.
+Wir haben heute viele Kunden. | Сегодня у нас много клиентов.
+Die Besprechung beginnt um zehn Uhr. | Совещание начинается в десять часов.
+Ich habe heute zwei Besprechungen. | Сегодня у меня два совещания.
+Das Projekt ist sehr wichtig. | Проект очень важный.
+Wir arbeiten zusammen an einem Projekt. | Мы вместе работаем над проектом.
+Haben Sie Erfahrung? | У Вас есть опыт?
+Er hat viel Erfahrung. | У него большой опыт.
+Meine Tochter macht eine Ausbildung. | Моя дочь учится профессии.
+Die Ausbildung dauert drei Jahre. | Обучение длится три года.
+Ich suche eine neue Stelle. | Я ищу новое место работы.
+Die Stelle ist noch frei. | Место ещё свободно.
+Ich schreibe eine Bewerbung. | Я пишу заявление о приёме на работу.
+Hast du die Bewerbung schon geschickt? | Ты уже отправил заявление?
+Wir machen eine Pause. | Давайте сделаем перерыв.
+Um zwölf Uhr ist Pause. | В двенадцать часов перерыв.
+Um fünf Uhr habe ich Feierabend. | В пять часов у меня заканчивается рабочий день.
+Schönen Feierabend! | Хорошего вечера! (после работы)
+Er verdient viel Geld. | Он много зарабатывает.
+Wie viel verdienst du? | Сколько ты зарабатываешь?
+Wir sparen für ein Auto. | Мы копим на машину.
+Ich spare jeden Monat Geld. | Я каждый месяц откладываю деньги.
+Ich suche meinen Schlüssel. | Я ищу свой ключ.
+Was suchst du? | Что ты ищешь?
+Meine Tochter studiert in München. | Моя дочь учится в Мюнхене.
+Was hast du studiert? | Что ты изучал в университете?
+Die Universität ist sehr alt. | Университет очень старый.
+Er studiert an der Universität. | Он учится в университете.
+Die Studenten haben heute eine Prüfung. | У студентов сегодня экзамен.
+Ich bin Student. | Я студент.
+Die Schüler lernen Englisch. | Ученики учат английский.
+Er ist ein guter Schüler. | Он хороший ученик.
+Mein Sohn geht in die erste Klasse. | Мой сын ходит в первый класс.
+Die Klasse ist sehr laut. | Класс очень шумный.
+Morgen{morgen} habe ich eine Prüfung. | Завтра у меня экзамен.
+Die Prüfung war nicht schwer. | Экзамен был несложным.
+Ich mache einen Kurs an der Universität. | Я прохожу курс в университете.
+Der Kurs beginnt im Herbst. | Курс начинается осенью.
+Der Unterricht beginnt um acht Uhr. | Занятия начинаются в восемь часов.
+Heute ist kein Unterricht. | Сегодня занятий нет.
+Hast du deine Hausaufgaben gemacht? | Ты сделал домашнее задание?
+Die Hausaufgabe ist leicht. | Домашнее задание лёгкое.
+Die Aufgabe ist schwierig. | Задача сложная.
+Das ist deine Aufgabe. | Это твоё задание.
+Das war ein Fehler. | Это была ошибка.
+Ich mache viele Fehler. | Я делаю много ошибок.
+Ich weiß die Antwort nicht. | Я не знаю ответа.
+Die Antwort ist richtig. | Ответ правильный.
+Bitte antworten Sie schnell. | Пожалуйста, ответьте быстро.
+Er hat mir nicht geantwortet. | Он мне не ответил.
+Kannst du mir das erklären? | Можешь мне это объяснить?
+Der Lehrer erklärt die Aufgabe. | Учитель объясняет задание.
+Können Sie das bitte wiederholen? | Не могли бы Вы это повторить?
+Ich wiederhole die Wörter jeden Tag. | Я каждый день повторяю слова.
+Ich übe jeden Tag Deutsch. | Я каждый день занимаюсь немецким.
+Er übt Klavier. | Он упражняется на пианино.
+Die Übung ist leicht. | Упражнение лёгкое.
+Wir machen eine Übung zusammen. | Мы делаем упражнение вместе.
+Wie heißt das Wort auf Deutsch? | Как это слово по-немецки?
+Ich lerne jeden Tag zehn neue Wörter. | Я каждый день учу десять новых слов.
+Der Satz ist zu lang. | Предложение слишком длинное.
+Lies bitte den Satz! | Прочитай, пожалуйста, предложение!
+Ich spreche zwei Sprachen. | Я говорю на двух языках.
+Deutsch ist eine schöne Sprache. | Немецкий — красивый язык.
+Sprichst du Englisch? | Ты говоришь по-английски?
+Mein Englisch ist nicht sehr gut. | Мой английский не очень хорош.
+Das Bild ist sehr schön. | Картина очень красивая.
+Das Kind malt ein Bild. | Ребёнок рисует картину.
+Lies bitte die Seite zehn. | Прочитай, пожалуйста, десятую страницу.
+Die Bank ist auf der anderen Seite. | Банк на другой стороне.
+Ich schreibe einen Brief an meine Oma. | Я пишу письмо бабушке.
+Der Brief ist schon da. | Письмо уже пришло.
+Ich habe deine Nachricht bekommen. | Я получил твоё сообщение.
+Hast du die Nachrichten gehört{hören}? | Ты слышал новости?
+Mein Vater liest jeden Morgen die Zeitung. | Мой отец каждое утро читает газету.
+Steht das in der Zeitung? | Это есть в газете?
+Ich brauche Papier und einen Stift. | Мне нужны бумага и ручка.
+Hast du einen Stift? | У тебя есть ручка?
+Schreib die Wörter ins Heft! | Запиши слова в тетрадь!
+Das Heft ist in der Tasche. | Тетрадь в сумке.
+Meine Tasche ist sehr schwer. | Моя сумка очень тяжёлая.
+Wann fängt{anfangen} der Film an{anfangen}? | Когда начинается фильм?
+Ich fange morgen mit dem Kurs an{anfangen}. | Завтра я начинаю курс.
+Der Unterricht hat schon angefangen. | Занятия уже начались.
+Wann beginnt das Konzert? | Когда начинается концерт?
+Der Kurs hat gestern begonnen. | Курс начался вчера.
+Hör{aufhören} bitte auf{aufhören}! | Перестань, пожалуйста!
+Es hat aufgehört zu regnen. | Дождь перестал.
+Wie lange dauert die Reise? | Сколько длится поездка?
+Der Film dauert zwei Stunden. | Фильм длится два часа.
+Ich schaffe das! | Я справлюсь!
+Hast du die Prüfung geschafft? | Ты сдал экзамен?
+
+# --- Свободное время и природа ---
+Was machst du in deiner Freizeit? | Что ты делаешь в свободное время?
+Ich habe wenig Freizeit. | У меня мало свободного времени.
+Mein Hobby ist Musik. | Моё хобби — музыка.
+Hast du ein Hobby? | У тебя есть хобби?
+Mein Sohn spielt gern Fußball. | Мой сын любит играть в футбол.
+Wir sehen Fußball im Fernsehen. | Мы смотрим футбол по телевизору.
+Ich schwimme gern im Meer. | Я люблю плавать в море.
+Kannst du schwimmen? | Ты умеешь плавать?
+Wir sind im See geschwommen. | Мы плавали в озере.
+Tanzt du gern? | Ты любишь танцевать?
+Wir haben die ganze Nacht getanzt. | Мы танцевали всю ночь.
+Sie singt sehr schön. | Она очень красиво поёт.
+Die Kinder singen ein Lied. | Дети поют песню.
+Das Lied ist sehr bekannt. | Эта песня очень известная.
+Das Spiel beginnt um acht Uhr. | Игра начинается в восемь часов.
+Wir haben das Spiel gewonnen. | Мы выиграли игру.
+Gehen wir heute ins Konzert? | Пойдём сегодня на концерт?
+Das Konzert war toll. | Концерт был отличный.
+Wir gehen am Samstag ins Theater. | В субботу мы идём в театр.
+Das Theater ist gegenüber vom Park. | Театр напротив парка.
+Am Freitag gibt es eine Party. | В пятницу будет вечеринка.
+Kommst{mitkommen} du mit{mitkommen} zur Party? | Пойдёшь со мной на вечеринку?
+Das Fest beginnt am Abend. | Праздник начинается вечером.
+Wir feiern heute meinen Geburtstag. | Сегодня мы празднуем мой день рождения.
+Wo feiert ihr Weihnachten? | Где вы празднуете Рождество?
+Das ist ein Geschenk für dich. | Это подарок для тебя.
+Danke für das Geschenk! | Спасибо за подарок!
+Was schenkst du deiner Mutter? | Что ты подаришь маме?
+Ich schenke ihr Blumen. | Я подарю ей цветы.
+Ich lade{einladen} dich zum Essen ein{einladen}. | Я приглашаю тебя на обед.
+Wir haben viele Gäste eingeladen. | Мы пригласили много гостей.
+Danke für die Einladung! | Спасибо за приглашение!
+Ich treffe heute meine Freunde. | Сегодня я встречаюсь с друзьями.
+Wo treffen wir uns? | Где мы встретимся?
+Ich habe gestern Anna getroffen. | Вчера я встретил Анну.
+Das macht Spaß! | Это весело!
+Viel Spaß! | Желаю хорошо провести время!
+Am Abend sehe{fernsehen} ich fern{fernsehen}. | Вечером я смотрю телевизор.
+Die Kinder sehen{fernsehen} zu viel fern{fernsehen}. | Дети слишком много смотрят телевизор.
+Wir gehen am Sonntag spazieren. | В воскресенье мы идём гулять.
+Ich gehe gern im Wald spazieren. | Я люблю гулять в лесу.
+Am Wochenende wandern wir in den Bergen. | На выходных мы ходим в походы в горы.
+Wir sind sechs Stunden gewandert. | Мы шли пешком шесть часов.
+Spielst du Gitarre? | Ты играешь на гитаре?
+Mein Bruder spielt sehr gut Gitarre. | Мой брат очень хорошо играет на гитаре.
+Meine Tochter lernt Klavier. | Моя дочь учится играть на пианино.
+Das Kind malt gern. | Ребёнок любит рисовать.
+Ich liebe die Natur. | Я люблю природу.
+Am Wochenende sind wir in der Natur. | На выходных мы на природе.
+Hast du ein Tier? | У тебя есть животное?
+Kinder lieben Tiere. | Дети любят животных.
+Der Vogel singt. | Птица поёт.
+Im Garten sind viele Vögel. | В саду много птиц.
+Meine Tochter hat ein Pferd. | У моей дочери есть лошадь.
+Das Pferd ist sehr schön. | Лошадь очень красивая.
+Die Blumen sind für dich. | Цветы для тебя.
+Im Frühling gibt es viele Blumen. | Весной много цветов.
+Der Baum ist sehr alt. | Дерево очень старое.
+Im Garten stehen zwei Bäume. | В саду растут два дерева.
+
+# --- Погода ---
+Wie ist das Wetter heute? | Какая сегодня погода?
+Morgen{morgen} gibt es Regen. | Завтра будет дождь.
+Ich mag den Regen nicht. | Я не люблю дождь.
+Es regnet schon den ganzen Tag. | Дождь идёт уже весь день.
+Gestern hat es geregnet. | Вчера шёл дождь.
+Die Kinder spielen im Schnee. | Дети играют в снегу.
+Gibt es hier im Winter Schnee? | Здесь зимой бывает снег?
+Es schneit! | Идёт снег!
+Hat es in der Nacht geschneit? | Ночью шёл снег?
+Der Wind ist heute sehr stark. | Ветер сегодня очень сильный.
+Am Meer gibt es oft Wind. | На море часто бывает ветер.
+Am Himmel sind viele Wolken. | На небе много облаков.
+Heute gibt es keine Wolken. | Сегодня безоблачно.
+Es sind zwanzig Grad. | Двадцать градусов.
+Heute ist es dreißig Grad warm. | Сегодня тридцать градусов тепла.
+Die Sonne scheint. | Светит солнце.
+Heute scheint die Sonne den ganzen Tag. | Сегодня солнце светит весь день.
+Der Himmel ist dunkel. | Небо тёмное.
+Der Himmel ist blau und die Sonne scheint. | Небо голубое, и светит солнце.
+Meine Schuhe sind nass. | Мои ботинки мокрые.
+Die Straße ist nass. | Улица мокрая.
+Das Wetter ist warm und trocken. | Погода тёплая и сухая.
+Die Hose ist schon trocken. | Брюки уже высохли.
+
+# --- Какой? ---
+Deine Schwester ist sehr klug. | Твоя сестра очень умная.
+Das ist eine kluge Idee. | Это умная идея.
+Das war dumm von mir. | Это было глупо с моей стороны.
+Das ist keine dumme Frage. | Это не глупый вопрос.
+Der Kellner ist sehr freundlich. | Официант очень приветливый.
+Die Leute hier sind freundlich. | Люди здесь приветливые.
+Ich bin sehr glücklich. | Я очень счастлив.
+Wir sind eine glückliche Familie. | Мы счастливая семья.
+Warum bist du traurig? | Почему ты грустишь?
+Der Film ist sehr traurig. | Фильм очень грустный.
+Ich bin froh, dass du hier bist. | Я рад, что ты здесь.
+Bist du mit der Wohnung zufrieden? | Ты доволен квартирой?
+Der Chef ist mit mir zufrieden. | Начальник мной доволен.
+Das ist sehr wichtig für mich. | Это очень важно для меня.
+Ich habe einen wichtigen Termin. | У меня важная встреча.
+Das Buch ist sehr interessant. | Книга очень интересная.
+Das ist eine interessante Frage. | Это интересный вопрос.
+Der Film war langweilig. | Фильм был скучный.
+Mir ist langweilig. | Мне скучно.
+Die Aufgabe ist ganz einfach. | Задание совсем простое.
+Das ist nicht so einfach. | Это не так просто.
+Deutsch ist eine schwierige Sprache. | Немецкий — сложный язык.
+Die Prüfung war sehr schwierig. | Экзамен был очень сложным.
+Bist du fertig? | Ты готов?
+Das Essen ist fertig. | Еда готова.
+Die Antwort ist falsch. | Ответ неправильный.
+Ich habe die falsche Nummer. | Я ошибся номером.
+Ist das möglich? | Это возможно?
+Das ist leider nicht möglich. | К сожалению, это невозможно.
+Wir sind sehr verschieden. | Мы очень разные.
+Die Kinder haben verschiedene Hobbys. | У детей разные хобби.
+Ich habe den ganzen Tag gearbeitet. | Я работал весь день.
+Das ist ganz richtig. | Это совершенно верно.
+Der Bus ist voll. | Автобус переполнен.
+Das Glas ist halb voll. | Стакан наполовину полон.
+Die Straßen sind leer. | Улицы пустые.
+Die Wohnung ist noch leer. | Квартира ещё пустая.
+Die Hose ist mir zu lang. | Брюки мне длинны.
+Der Weg ist kurz. | Дорога короткая.
+Ich habe kurze Haare. | У меня короткие волосы.
+Das Haus ist sehr hoch. | Дом очень высокий.
+Die Berge sind hoch. | Горы высокие.
+Der Kaffee ist sehr stark. | Кофе очень крепкий.
+Er ist sehr stark. | Он очень сильный.
+Ich fühle mich schwach. | Я чувствую слабость.
+Sie ist jung und schön. | Она молодая и красивая.
+Mein Bruder ist jünger als ich. | Мой брат младше меня.
+Die Familie ist sehr arm. | Семья очень бедная.
+Er ist reich, aber nicht glücklich. | Он богат, но не счастлив.
+Das Museum ist sehr berühmt. | Музей очень знаменитый.
+Er ist ein berühmter Arzt. | Он известный врач.
+Berlin ist sehr bekannt. | Берлин очень известен.
+Ich bin hier fremd. | Я здесь не местный.
+Ich spreche nicht gern mit fremden Leuten. | Я не люблю разговаривать с незнакомыми людьми.
+Weißt du die genaue Zeit? | Ты знаешь точное время?
+Ja, genau! | Да, точно!
+Bist du sicher? | Ты уверен?
+Hier ist es sicher. | Здесь безопасно.
+Herzlichen Glückwunsch! | Поздравляю!
+Herzlich willkommen! | Добро пожаловать!
+Du bist hier immer willkommen. | Тебе здесь всегда рады.
+
+# --- Как? Где? Почему? ---
+Ich wohne allein. | Я живу один.
+Das Kind spielt allein. | Ребёнок играет один.
+Heute ist es besonders kalt. | Сегодня особенно холодно.
+Ich mag besonders Obst. | Я особенно люблю фрукты.
+Hast du genug Geld? | У тебя достаточно денег?
+Ich habe nicht genug Zeit. | У меня недостаточно времени.
+Ich bin fast fertig. | Я почти готов.
+Es ist fast acht Uhr. | Уже почти восемь часов.
+Das ist ziemlich teuer. | Это довольно дорого.
+Es ist ziemlich spät. | Уже довольно поздно.
+Das ist wirklich schön. | Это действительно красиво.
+Wirklich? | Правда?
+Der Weg dauert ungefähr zwanzig Minuten. | Дорога занимает примерно двадцать минут.
+Es kostet ungefähr hundert Euro. | Это стоит примерно сто евро.
+Zuerst trinke ich einen Kaffee. | Сначала я выпью кофе.
+Zuerst lernen wir die Wörter. | Сначала мы учим слова.
+Endlich ist Wochenende! | Наконец-то выходные!
+Da bist du ja endlich! | Ну наконец-то ты пришёл!
+Plötzlich war es dunkel. | Вдруг стало темно.
+Plötzlich hat es geregnet. | Вдруг пошёл дождь.
+Ich habe überall gesucht. | Я везде искал.
+Überall sind Leute. | Везде люди.
+Die Kinder spielen draußen. | Дети играют на улице.
+Draußen ist es kalt. | На улице холодно.
+Die Kinder sind oben. | Дети наверху.
+Ich warte unten. | Я жду внизу.
+Also, was machen wir jetzt? | Итак, что будем делать?
+Also gut, ich komme mit{mitkommen}. | Ну ладно, я пойду с тобой.
+Ich bin müde, aber ich arbeite trotzdem. | Я устал, но всё равно работаю.
+Es regnet, trotzdem gehen wir spazieren. | Идёт дождь, но мы всё равно идём гулять.
+Ich bin krank, deshalb bleibe ich zu Hause. | Я болен, поэтому остаюсь дома.
+Es ist spät, deshalb nehmen wir ein Taxi. | Уже поздно, поэтому мы возьмём такси.
+Zieh{anziehen} eine Jacke an{anziehen}, sonst wirst du krank. | Надень куртку, а то заболеешь.
+Brauchen Sie sonst noch etwas? | Вам нужно что-нибудь ещё?
+Die Wohnung ist schön, außerdem ist sie billig. | Квартира красивая, к тому же дешёвая.
+Außerdem habe ich keine Zeit. | Кроме того, у меня нет времени.
+Eigentlich habe ich keine Lust. | Вообще-то у меня нет желания.
+Was machst du eigentlich hier? | А что ты вообще здесь делаешь?
+Hoffentlich regnet es morgen nicht. | Надеюсь, завтра не будет дождя.
+Hoffentlich kommt der Bus bald. | Надеюсь, автобус скоро придёт.
+Schade, dass du nicht kommst. | Жаль, что ты не придёшь.
+Das ist wirklich schade. | Это действительно жаль.
+
+# --- Союзы и предлоги ---
+Ich bleibe zu Hause, weil ich krank bin. | Я остаюсь дома, потому что болен.
+Ich lerne Deutsch, weil ich in Deutschland arbeite. | Я учу немецкий, потому что работаю в Германии.
+Ich weiß, dass du müde bist. | Я знаю, что ты устал.
+Er sagt, dass er keine Zeit hat. | Он говорит, что у него нет времени.
+Wenn es regnet, bleiben wir zu Hause. | Если пойдёт дождь, мы останемся дома.
+Ruf{anrufen} mich an{anrufen}, wenn du Zeit hast. | Позвони мне, когда будет время.
+Ich weiß nicht, ob er kommt. | Я не знаю, придёт ли он.
+Kannst du mir sagen, ob der Zug pünktlich ist? | Можешь сказать, придёт ли поезд вовремя?
+Als ich Kind war, wohnten wir in Moskau. | Когда я был ребёнком, мы жили в Москве.
+Mein Bruder ist älter als ich. | Мой брат старше меня.
+Ich komme nicht, denn ich bin krank. | Я не приду, потому что болен.
+Wie geht es denn deinen Eltern? | А как дела у твоих родителей?
+Er ist nicht Lehrer, sondern Arzt. | Он не учитель, а врач.
+Ich trinke keinen Kaffee, sondern Tee. | Я пью не кофе, а чай.
+Ich wohne bei meinen Eltern. | Я живу у родителей.
+Ich bin beim Arzt. | Я у врача.
+Über dem Tisch ist eine Lampe. | Над столом лампа.
+Wir sprechen über das Wetter. | Мы говорим о погоде.
+Die Katze schläft unter dem Tisch. | Кошка спит под столом.
+Der Schlüssel liegt unter der Zeitung. | Ключ лежит под газетой.
+Die Apotheke ist neben dem Supermarkt. | Аптека рядом с супермаркетом.
+Er sitzt neben mir. | Он сидит рядом со мной.
+Das Cafe ist zwischen der Bank und der Post. | Кафе между банком и почтой.
+Der Garten ist hinter dem Haus. | Сад за домом.
+Ich habe nichts gegen dich. | Я ничего против тебя не имею.
+Ich komme gegen sieben Uhr. | Я приду около семи часов.
+Ich trinke Kaffee ohne Milch. | Я пью кофе без молока.
+Ohne dich gehe ich nicht. | Без тебя я не пойду.
+Wir gehen durch den Park. | Мы идём через парк.
+Das Hotel ist gegenüber vom Bahnhof. | Гостиница напротив вокзала.
+Wegen des Regens bleiben wir zu Hause. | Из-за дождя мы остаёмся дома.
+Wegen der Arbeit habe ich keine Zeit. | Из-за работы у меня нет времени.
+
+# --- Местоимения ---
+Ich freue mich auf das Wochenende. | Я жду не дождусь выходных.
+Er wäscht sich die Hände. | Он моет руки.
+Hier spricht man Deutsch. | Здесь говорят по-немецки.
+Wie sagt man das auf Deutsch? | Как это сказать по-немецки?
+Man darf hier nicht rauchen. | Здесь нельзя курить.
+Ist hier jemand? | Здесь кто-нибудь есть?
+Kennst du hier jemanden? | Ты кого-нибудь здесь знаешь?
+Niemand ist zu Hause. | Никого нет дома.
+Ich kenne hier niemanden. | Я никого здесь не знаю.
+Dieser Film ist sehr gut. | Этот фильм очень хороший.
+Ich nehme diese Jacke. | Я возьму эту куртку.
+Diese Woche habe ich viel Arbeit. | На этой неделе у меня много работы.
+Ich laufe jeden Morgen. | Я бегаю каждое утро.
+Jedes Kind bekommt ein Geschenk. | Каждый ребёнок получит подарок.
+Er kommt jede Woche. | Он приходит каждую неделю.
+Alle sind hier. | Все здесь.
+Ich habe alle Wörter gelernt. | Я выучил все слова.
+Welcher Bus fährt zum Bahnhof? | Какой автобус идёт на вокзал?
+Welche Farbe magst du? | Какой цвет тебе нравится?
+Ist das euer Auto? | Это ваша машина?
+Wo wohnen eure Eltern? | Где живут ваши родители?
+Ist das Ihr Koffer? | Это Ваш чемодан?
+Wie ist Ihre Adresse? | Какой у Вас адрес?
+Wie ist Ihr Name? | Как Вас зовут?
+Wir gehen beide ins Kino. | Мы оба идём в кино.
+Beide Kinder sind krank. | Оба ребёнка болеют.
+Ich möchte eine andere Farbe. | Я хотел бы другой цвет.
+Die anderen sind schon da. | Остальные уже пришли.
+Ich habe wenig Zeit. | У меня мало времени.
+Er isst sehr wenig. | Он очень мало ест.
+Das mache ich selbst. | Я сделаю это сам.
+Hast du den Kuchen selbst gemacht? | Ты сам испёк этот пирог?
+
+# --- Глаголы ---
+Ich werde Arzt. | Я стану врачом.
+Es wird kalt. | Становится холодно.
+Morgen{morgen} wird es regnen. | Завтра будет дождь.
+Was willst du werden? | Кем ты хочешь стать?
+Ich würde gern nach Wien fahren. | Я бы с удовольствием поехал в Вену.
+Was tust du da? | Что ты там делаешь?
+Das tut mir leid. | Мне очень жаль.
+Darf ich hier sitzen? | Можно здесь сесть?
+Hier darf man nicht schwimmen. | Здесь нельзя купаться.
+Kinder dürfen hier nicht spielen. | Детям здесь нельзя играть.
+Soll ich dir helfen? | Тебе помочь?
+Der Arzt sagt, ich soll viel trinken. | Врач говорит, что мне нужно много пить.
+Was denkst du? | Что ты думаешь?
+Ich denke oft an dich. | Я часто думаю о тебе.
+Ich glaube, er ist krank. | Мне кажется, он болен.
+Das glaube ich nicht. | Я в это не верю.
+Was meinst du? | Что ты имеешь в виду?
+Meinst du das wirklich? | Ты правда так думаешь?
+Ich hoffe, du kommst bald. | Надеюсь, ты скоро придёшь.
+Wir hoffen auf gutes Wetter. | Мы надеемся на хорошую погоду.
+Ich habe meinen Schlüssel vergessen. | Я забыл свой ключ.
+Vergiss nicht die Milch! | Не забудь молоко!
+Erinnerst du dich an mich? | Ты меня помнишь?
+Ich erinnere mich gut an den Urlaub. | Я хорошо помню отпуск.
+Kannst du mir ein Glas Wasser bringen? | Можешь принести мне стакан воды?
+Der Kellner bringt den Kaffee. | Официант приносит кофе.
+Kannst du mich vom Bahnhof holen? | Можешь забрать меня с вокзала?
+Ich hole schnell das Brot. | Я быстро схожу за хлебом.
+Leg das Buch auf den Tisch! | Положи книгу на стол!
+Wohin hast du den Schlüssel gelegt? | Куда ты положил ключ?
+Ich stelle die Flasche in den Kühlschrank. | Я ставлю бутылку в холодильник.
+Wer hat die Blumen auf den Tisch gestellt? | Кто поставил цветы на стол?
+Das Buch liegt auf dem Tisch. | Книга лежит на столе.
+München liegt in Deutschland. | Мюнхен находится в Германии.
+Das Auto steht vor dem Haus. | Машина стоит перед домом.
+Was steht in dem Brief? | Что написано в письме?
+Wir sitzen im Garten. | Мы сидим в саду.
+Ich sitze den ganzen Tag am Computer. | Я весь день сижу за компьютером.
+Darf ich das Fenster öffnen? | Можно открыть окно?
+Die Bank öffnet um neun Uhr. | Банк открывается в девять часов.
+Bitte schließen Sie die Tür. | Пожалуйста, закройте дверь.
+Das Geschäft schließt um acht Uhr. | Магазин закрывается в восемь часов.
+Mach{aufmachen} bitte das Fenster auf{aufmachen}! | Открой, пожалуйста, окно!
+Mach{zumachen} bitte das Fenster zu{zumachen}, es ist kalt. | Закрой, пожалуйста, окно, холодно.
+Ich rufe{anrufen} meine Mutter an{anrufen}. | Я звоню маме.
+Hat jemand angerufen? | Кто-нибудь звонил?
+Er telefoniert schon eine Stunde. | Он уже час разговаривает по телефону.
+Ich schicke dir eine Nachricht. | Я отправлю тебе сообщение.
+Ich habe dir einen Brief geschickt. | Я отправил тебе письмо.
+Was hast du zum Geburtstag bekommen? | Что тебе подарили на день рождения?
+Ich bekomme viele Briefe. | Я получаю много писем.
+Kannst du mir den Weg zeigen? | Можешь показать мне дорогу?
+Ich zeige dir meine Wohnung. | Я покажу тебе свою квартиру.
+Erzähl mir von deiner Reise! | Расскажи мне о своей поездке!
+Die Oma erzählt eine Geschichte. | Бабушка рассказывает историю.
+Darf ich dein Handy benutzen? | Можно воспользоваться твоим телефоном?
+Ich benutze das Fahrrad jeden Tag. | Я каждый день езжу на велосипеде.
+Ich habe meine Tasche verloren. | Я потерял сумку.
+Wir haben das Spiel verloren. | Мы проиграли игру.
+Wer hat gewonnen? | Кто выиграл?
+Er gewinnt immer. | Он всегда выигрывает.
+Wir verkaufen unser Auto. | Мы продаём нашу машину.
+Er hat sein Fahrrad verkauft. | Он продал свой велосипед.
+Ich bringe einen Kuchen mit{mitbringen}. | Я принесу пирог.
+Was soll ich mitbringen? | Что мне принести с собой?
+Kommst{mitkommen} du mit{mitkommen} ins Kino? | Пойдёшь со мной в кино?
+Möchtest du mitkommen? | Хочешь пойти с нами?
+Er ist gestern zurückgekommen. | Он вернулся вчера.
+Wann stehst{aufstehen} du auf{aufstehen}? | Когда ты встаёшь?
+Ich bin heute spät aufgestanden. | Сегодня я поздно встал.
+Du siehst{aussehen} müde aus{aussehen}. | Ты выглядишь усталым.
+Wie sieht{aussehen} er aus{aussehen}? | Как он выглядит?
+Darf ich mich vorstellen? | Разрешите представиться?
+Ich stelle{vorstellen} dir meine Frau vor{vorstellen}. | Познакомься, это моя жена.
+Wo habt ihr euch kennengelernt? | Где вы познакомились?
+Ich möchte deine Eltern kennenlernen. | Я хотел бы познакомиться с твоими родителями.
+Wem gehört{gehören} das Auto? | Чья это машина?
+Das Buch gehört{gehören} mir. | Это моя книга.
+Was ist passiert? | Что случилось?
+Das passiert jeden Tag. | Это происходит каждый день.
+Wir können das nicht ändern. | Мы не можем это изменить.
+Ich habe meine Meinung geändert. | Я передумал.
+Kannst du mein Fahrrad reparieren? | Можешь починить мой велосипед?
+Der Computer ist repariert. | Компьютер отремонтирован.
+Das Telefon funktioniert nicht. | Телефон не работает.
+Wie funktioniert das? | Как это работает?
+Was fehlt dir? | Что с тобой? (Что у тебя болит?)
+Du fehlst mir. | Мне тебя не хватает.
+Ich freue mich, dich zu sehen. | Я рад тебя видеть.
+Wir haben uns sehr gefreut. | Мы очень обрадовались.
+Ich interessiere mich für Musik. | Я интересуюсь музыкой.
+Das interessiert mich nicht. | Меня это не интересует.
+Wie fühlst du dich? | Как ты себя чувствуешь?
+Ich fühle mich heute gut. | Сегодня я чувствую себя хорошо.
+Warum lachst du? | Почему ты смеёшься?
+Wir haben viel gelacht. | Мы много смеялись.
+Das Baby weint. | Малыш плачет.
+Warum weinst du? | Почему ты плачешь?
+Rauchen Sie? | Вы курите?
+Ich rauche nicht mehr. | Я больше не курю.
+Bitte unterschreiben Sie hier. | Пожалуйста, подпишите здесь.
+Hast du den Brief unterschrieben? | Ты подписал письмо?
+
+# --- Разное ---
+Das ist kein Problem. | Это не проблема.
+Wir haben ein großes Problem. | У нас большая проблема.
+Das ist eine gute Idee! | Это хорошая идея!
+Hast du eine Idee? | У тебя есть идея?
+Danke für deine Hilfe! | Спасибо за помощь!
+Brauchst du Hilfe? | Тебе нужна помощь?
+Hilfe! | Помогите!
+Aus welchem Grund? | По какой причине?
+Es gibt keinen Grund zur Angst. | Нет причин бояться.
+Zum Glück ist nichts passiert. | К счастью, ничего не случилось.
+Viel Glück bei der Prüfung! | Удачи на экзамене!
+Ich habe Angst vor Hunden. | Я боюсь собак.
+Hab keine Angst! | Не бойся!
+Hast du Lust auf Kino? | Хочешь в кино?
+Ich habe keine Lust zu arbeiten. | Мне не хочется работать.
+Mach dir keine Sorgen! | Не волнуйся!
+Ich mache mir Sorgen um dich. | Я беспокоюсь о тебе.
+Was ist deine Meinung? | Каково твоё мнение?
+Meiner Meinung nach ist das richtig. | По-моему, это правильно.
+Hast du einen Wunsch? | У тебя есть желание?
+Ich habe einen Wunsch. | У меня есть одно желание.
+Erzähl mir eine Geschichte! | Расскажи мне историю!
+Ich interessiere mich für Geschichte. | Я интересуюсь историей.
+Ich brauche mehr Informationen. | Мне нужно больше информации.
+Wo bekomme ich Informationen? | Где можно получить информацию?
+Alles in Ordnung? | Всё в порядке?
+Das ist in Ordnung. | Это нормально.
+Ich brauche Ruhe. | Мне нужен покой.
+Ruhe, bitte! | Тише, пожалуйста!
+Das ist meine Sache. | Это моё дело.
+Wo sind meine Sachen? | Где мои вещи?
+Ich habe viele Dinge zu tun. | У меня много дел.
+Das ist ein schönes Ding. | Это красивая вещь.
+Ich möchte die Welt sehen. | Я хочу увидеть мир.
+Das ist die beste Stadt der Welt. | Это лучший город в мире.
+Ich suche das im Internet. | Я поищу это в интернете.
+Wir haben kein Internet. | У нас нет интернета.
+Wie ist deine Adresse? | Какой у тебя адрес?
+Ich schicke dir die Adresse. | Я пришлю тебе адрес.
+Wie ist deine Nummer? | Какой у тебя номер?
+Ich habe deine Nummer nicht. | У меня нет твоего номера.
+Bitte schreiben Sie Ihren Namen in das Formular. | Пожалуйста, впишите своё имя в анкету.
+Das Formular ist sehr lang. | Анкета очень длинная.
+Haben Sie einen Ausweis? | У Вас есть удостоверение личности?
+Ich habe meinen Ausweis vergessen. | Я забыл удостоверение личности.
+Entschuldigung, wo ist der Bahnhof? | Извините, где вокзал?
+Entschuldigung, das war ein Fehler. | Извините, это была ошибка.
+Frohe Weihnachten! | Счастливого Рождества!
+An Weihnachten ist die ganze Familie zusammen. | На Рождество вся семья вместе.
+Frohe Ostern! | С Пасхой!
+An Ostern fahren wir zu meinen Eltern. | На Пасху мы едем к моим родителям.
+Tschüss, bis morgen! | Пока, до завтра!
+Tschüss und gute Reise! | Пока, счастливого пути!
+Der Fernseher ist kaputt. | Телевизор сломан.
+Ist der Platz frei? | Это место свободно?
+Am Wochenende habe ich frei. | На выходных я свободен.
+Nächste Woche fahren wir in den Urlaub. | На следующей неделе мы едем в отпуск.
+Wo ist die nächste Haltestelle? | Где ближайшая остановка?
+Geh weg! | Уходи!
+Mein Schlüssel ist weg. | Мой ключ пропал.
+Ich packe meinen Koffer. | Я собираю чемодан.
+Die Straße ist sehr breit. | Улица очень широкая.
+Ich war einmal in Wien. | Я однажды был в Вене.
+Das Konzert war toll! | Концерт был потрясающий!
+
+# --- Ещё примеры ---
+Das Spiel beginnt um elf Uhr. | Игра начинается в одиннадцать часов.
+Am Dienstag und am Mittwoch habe ich Unterricht. | Во вторник и в среду у меня занятия.
+Am Donnerstag gehen wir schwimmen. | В четверг мы идём плавать.
+Am Mittwoch ist die Bank geschlossen. | В среду банк закрыт.
+Am Nachmittag habe ich frei. | Во второй половине дня я свободен.
+Der Anfang ist immer schwer. | Начало всегда трудное.
+Die Nachbarin hat eine Katze. | У соседки есть кошка.
+Meine Kollegin spricht sehr gut Englisch. | Моя коллега очень хорошо говорит по-английски.
+So ist das Leben. | Такова жизнь.
+Er ist noch ledig. | Он ещё не женат.
+Der Kopf tut{wehtun} mir weh{wehtun}, ich bleibe im Bett. | У меня болит голова, я останусь в постели.
+Mein Kopf ist schwer. | У меня тяжёлая голова.
+Meine Nase ist rot. | У меня красный нос.
+Das Kind hat Schokolade am Mund. | У ребёнка шоколад на губах.
+Ich habe Schmerzen im Bauch. | У меня болит живот.
+Ich esse Brot mit Butter. | Я ем хлеб с маслом.
+Zum Fisch gibt es Reis. | К рыбе подают рис.
+Die Schokolade ist zu süß. | Шоколад слишком сладкий.
+Das Messer liegt in der Küche. | Нож лежит на кухне.
+Kinder essen gern mit der Gabel. | Дети любят есть вилкой.
+Ich brauche einen Löffel für die Suppe. | Мне нужна ложка для супа.
+Bist du schon satt? | Ты уже наелся?
+Ich brauche keine Tüte. | Мне не нужен пакет.
+Die Schuhe haben die richtige Größe. | Ботинки нужного размера.
+Er wohnt im ersten Stock. | Он живёт на втором этаже.
+Der Herd ist neu. | Плита новая.
+Die Wohnung ist sauber und hell. | Квартира чистая и светлая.
+Das Wasser ist schmutzig. | Вода грязная.
+Das Papier liegt auf dem Tisch. | Бумага лежит на столе.
+Das war ein schönes Fest. | Это был прекрасный праздник.
+Ich habe eine Einladung zur Party bekommen. | Я получил приглашение на вечеринку.
+Das Wasser ist hier nicht tief. | Здесь неглубоко.
+Die Musik ist zu schwach. | Музыка слишком тихая.
+Wir sind nicht arm, aber auch nicht reich. | Мы не бедные, но и не богатые.
+Reiche Leute wohnen hier. | Здесь живут богатые люди.
+Ich sitze zwischen Anna und Tom. | Я сижу между Анной и Томом.
+Hinter dem Bahnhof ist ein Park. | За вокзалом есть парк.
+Wir fahren durch die Stadt. | Мы едем через город.
+Sie kommt{zurückkommen} um acht Uhr zurück{zurückkommen}. | Она вернётся в восемь часов.
+Danke für die Glückwünsche! | Спасибо за поздравления!
+Es tut mir leid, ich habe keine Zeit. | Мне жаль, у меня нет времени.
+Wohin fährst du im Urlaub? | Куда ты едешь в отпуск?
+Wohin gehst du? | Куда ты идёшь?

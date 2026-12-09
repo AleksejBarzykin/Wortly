@@ -1458,3 +1458,131 @@ body:has(.tabbar) .toast { bottom: calc(env(safe-area-inset-bottom) + 88px); }
   .stage { min-height: 280px; }
   .btn-yes, .btn-no { min-height: 60px; }
 }
+
+/* ---------- Уровни и тест ---------- */
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+a.level-card:active { transform: scale(.99); }
+
+.level-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.level-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.level-title small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.level-pct {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.level-sub {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tile-test { box-shadow: 0 0 0 2px var(--accent), var(--shadow-sm); }
+.tile-test .tile-icon { background: var(--accent-soft); color: var(--accent); }
+.tile-test .tile-icon svg { stroke-width: 2.5; }
+
+.level-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lv-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+}
+
+.lv-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.lv-row.locked { opacity: .55; }
+.lv-row.locked .level-badge { background: var(--surface-2); color: var(--muted); }
+.lv-row.now { box-shadow: 0 0 0 2px var(--accent); }
+
+.lv-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.lv-text small { color: var(--muted); font-size: 13px; }
+.lv-check { color: var(--accent); }
+.lv-check svg { width: 24px; height: 24px; stroke-width: 2.5; }
+
+.lv-help h2 { font-size: 17px; margin-bottom: 6px; }
+.lv-help ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.lv-help b { color: var(--ink); }
+
+.test-prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.test-prompt .quiz-ru,
+.test-prompt .test-sentence { flex: 1; }
+
+.test-sentence {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.option.option-sm { font-size: 17px; min-height: 54px; }

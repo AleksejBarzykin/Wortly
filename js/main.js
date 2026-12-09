@@ -10,6 +10,7 @@ import { renderSettings } from './views/settings.js';
 import { renderDictionary } from './views/dictionary.js';
 import { renderPuzzle } from './views/puzzle.js';
 import { renderArticles } from './views/articles.js';
+import { renderTest, renderLevel } from './views/test.js';
 
 const root = document.getElementById('view');
 
@@ -23,6 +24,8 @@ const routes = {
   dict: renderDictionary,
   puzzle: renderPuzzle,
   articles: renderArticles,
+  test: renderTest,
+  level: renderLevel,
 };
 
 let ctx = null;
@@ -40,6 +43,8 @@ function route() {
   root.innerHTML = '';
   root.dataset.view = name || 'home';
   window.scrollTo(0, 0);
+  // Материал — только из открытых уровней (уровень мог открыться после теста).
+  ctx.data.applyLevel(store.openLevel(ctx.data.levels));
   cleanup = view(root, ctx);
 }
 
