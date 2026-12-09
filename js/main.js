@@ -11,6 +11,9 @@ import { renderDictionary } from './views/dictionary.js';
 import { renderPuzzle } from './views/puzzle.js';
 import { renderArticles } from './views/articles.js';
 import { renderTest, renderLevel } from './views/test.js';
+import { renderDialogues, renderDialogue } from './views/dialogues.js';
+import { renderSpeaking } from './views/speaking.js';
+import { stopListening } from './listen.js';
 
 const root = document.getElementById('view');
 
@@ -26,6 +29,9 @@ const routes = {
   articles: renderArticles,
   test: renderTest,
   level: renderLevel,
+  dialogues: renderDialogues,
+  dialogue: renderDialogue,
+  speak: renderSpeaking,
 };
 
 let ctx = null;
@@ -37,6 +43,7 @@ function route() {
   cleanup = null;
   closeSheet();
   stopSpeaking();
+  stopListening();
   document.getElementById('toast').hidden = true;
   const name = location.hash.replace(/^#\/?/, '').split('?')[0];
   const view = routes[name] || routes[''];

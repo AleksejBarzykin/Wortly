@@ -1,0 +1,203 @@
+// «Говорим»: немецкое предложение из изученных слов — послушать и сказать вслух.
+// Распознанные слова зелёные, пропущенные и неверные — красные, плюс процент совпадения.
+// Если распознавание недоступно — режим выбора: послушать и выбрать, что прозвучало.
+import * as store from '../store.js';
+import { speak, stopSpeaking } from '../speech.js';
+import { esc, plural, topbar, icons } from '../ui.js';
+import { shuffle } from './lesson.js';
+import { listen, listenProblem, stopListening, bestMatch, markedHtml } from '../listen.js';
+
+const SESSION = 10;
+const MIN_WORDS = 2;
+const MAX_WORDS = 10;
+const GOOD = 80; // процент, с которым предложение считается сказанным
+
+/** Предложения, где все слова уже изучены. */
+export function speakingSentences(data, learned = store.learnedIds()) {
+  return data.sentences.filter((s) => {
+    if (!s.lemmas.length || !s.lemmas.every((l) => learned.has(l))) return false;
+    const n = data.tokens(s).filter((t) => t.isWord).length;
+    return n >= MIN_WORDS && n <= MAX_WORDS;
+  });
+}
+
+export function renderSpeaking(root, ctx) {
+  const { data } = ctx;
+  const lang = data.tts;
+  const pool = speakingSentences(data);
+
+  if (pool.length === 0) {
+    root.innerHTML = `
+      ${topbar('Говорим')}
+      <section class="empty">
+        <div class="result-badge muted-badge">${icons.mic}</div>
+        <h2>Пока нечего говорить</h2>
+        <p>Тренажёр берёт предложения, в которых все слова уже изучены. Пройдите пару уроков — и они появятся.</p>
+      </section>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#/">На главную</a>
+        <a class="btn btn-primary" href="#/lesson">К уроку дня</a>
+      </div>`;
+    return;
+  }
+
+  const items = shuffle(pool).slice(0, SESSION).map((s) => ({ s, best: null, choice: null }));
+  let index = 0;
+  let listening = false;
+  let liveText = '';
+  let result = null; // последняя попытка: { words, pct, heard }
+  let note = ''; // сообщение об ошибке
+  let options = null; // режим выбора: три предложения
+  let picked = null;
+  let stopMic = () => {};
+  let alive = true;
+
+  function choiceOptions(s) {
+    const others = shuffle(pool.filter((x) => x.id !== s.id && x.text !== s.text))
+      .sort((a, b) => Math.abs(a.text.length - s.text.length) - Math.abs(b.text.length - s.text.length))
+      .slice(0, 6);
+    return shuffle([s, ...shuffle(others).slice(0, 2)]);
+  }
+
+  function render() {
+    const item = items[index];
+    const s = item.s;
+    const problem = listenProblem();
+    if (problem && !options) options = choiceOptions(s);
+    const last = index === items.length - 1;
+    const done = problem ? picked !== null : result !== null;
+
+    root.innerHTML = `
+      ${topbar('Говорим', `<span class="step-count">${index + 1} / ${items.length}</span>`)}
+      <div class="progress"><div class="progress-bar" style="width:${(index / items.length) * 100}%"></div></div>
+
+      ${problem ? `
+        <p class="voice-off">${icons.mic}<span>${esc(problem)}</span></p>
+        <section class="read-card">
+          <p class="quiz-ask">Послушайте и выберите, что прозвучало</p>
+          <div class="read-tools">
+            <button class="chip" type="button" id="say">${icons.speaker}<span>Послушать</span></button>
+          </div>
+          <div class="options">
+            ${options.map((o, i) => {
+              const cls = picked === null ? '' : o === s ? 'correct' : i === picked ? 'wrong' : '';
+              return `<button class="option option-sm ${cls}" type="button" data-o="${i}" lang="de" ${picked !== null ? 'disabled' : ''}>${esc(o.text)}</button>`;
+            }).join('')}
+          </div>
+          ${picked !== null ? `<p class="sentence-tr">${esc(data.tr(s))}</p>` : ''}
+        </section>` : `
+        <section class="read-card speak-card">
+          <p class="sentence" lang="de">${result ? markedHtml(s.text, result, esc) : esc(s.text)}</p>
+          <p class="sentence-tr">${esc(data.tr(s))}</p>
+          ${result ? `
+            <div class="speak-score ${result.pct >= GOOD ? 'good' : 'weak'}">
+              <span class="speak-pct">${result.pct}%</span>
+              <span>${result.pct >= GOOD ? 'Отлично сказано!' : result.pct >= 50 ? 'Почти! Красные слова не распознаны.' : 'Попробуйте ещё раз, медленнее и чётче.'}</span>
+            </div>
+            <p class="voice-heard">Распознано: «<span lang="de">${esc(result.heard)}</span>»</p>` : ''}
+          ${listening && liveText ? `<p class="voice-live" lang="de">${esc(liveText)}</p>` : ''}
+          ${note ? `<p class="fb bad">${esc(note)}</p>` : ''}
+          <div class="speak-tools">
+            <button class="chip" type="button" id="say">${icons.speaker}<span>Послушать</span></button>
+            <button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic">${icons.mic}<span>${listening ? 'Слушаю… нажмите, когда закончите' : result ? 'Сказать ещё раз' : 'Сказать'}</span></button>
+          </div>
+        </section>`}
+
+      <div class="actions">
+        <button class="btn ${done ? 'btn-primary' : 'btn-ghost'}" type="button" id="next">${last ? 'Готово' : done ? 'Дальше' : 'Пропустить'}</button>
+      </div>`;
+
+    root.querySelector('#say').addEventListener('click', (e) => speak(s.text, lang, e.currentTarget));
+    root.querySelector('#mic')?.addEventListener('click', toggleMic);
+    root.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => {
+      picked = Number(b.dataset.o);
+      item.choice = options[picked] === s;
+      if (navigator.vibrate) navigator.vibrate(item.choice ? 12 : [10, 40, 10]);
+      render();
+      speak(s.text, lang, root.querySelector('#say'));
+    }));
+    root.querySelector('#next').addEventListener('click', next);
+  }
+
+  function next() {
+    stopListening();
+    listening = false;
+    if (index === items.length - 1) { finish(); return; }
+    index += 1;
+    result = null;
+    note = '';
+    liveText = '';
+    options = null;
+    picked = null;
+    render();
+  }
+
+  function toggleMic() {
+    if (listening) { stopMic(); return; }
+    const item = items[index];
+    listening = true;
+    note = '';
+    liveText = '';
+    render();
+    stopMic = listen(lang, {
+      onInterim(text) {
+        liveText = text;
+        const live = root.querySelector('.voice-live');
+        if (live) live.textContent = text;
+        else render();
+      },
+      onDone(alts) {
+        listening = false;
+        if (!alive) return;
+        if (!alts.length) {
+          note = 'Ничего не услышал. Нажмите «Сказать» и говорите чуть громче.';
+        } else {
+          result = bestMatch(item.s.text, alts);
+          item.best = Math.max(item.best ?? 0, result.pct);
+          if (navigator.vibrate) navigator.vibrate(result.pct >= GOOD ? 12 : [10, 40, 10]);
+        }
+        render();
+      },
+      onError(message, fatal) {
+        listening = false;
+        if (!alive) return;
+        // Фатальная ошибка: дальше этот экран работает в режиме выбора (listenProblem() это покажет).
+        note = fatal ? '' : message;
+        render();
+      },
+    });
+  }
+
+  function finish() {
+    const spoken = items.filter((i) => i.best !== null);
+    const chosen = items.filter((i) => i.choice !== null);
+    const avg = spoken.length ? Math.round(spoken.reduce((a, i) => a + i.best, 0) / spoken.length) : 0;
+    const good = spoken.filter((i) => i.best >= GOOD).length;
+    store.recordSpeaking(spoken.length + chosen.length, avg);
+    root.innerHTML = `
+      ${topbar('Готово')}
+      <section class="result">
+        <div class="result-badge">${icons.mic}</div>
+        ${spoken.length ? `
+          <h2>Средний результат: ${avg}%</h2>
+          <p>Сказано ${spoken.length} ${plural(spoken.length, 'предложение', 'предложения', 'предложений')}, из них на ${GOOD}% и выше: ${good}.</p>` : ''}
+        ${chosen.length ? `
+          <h2>${chosen.filter((i) => i.choice).length} из ${chosen.length}</h2>
+          <p>Столько предложений вы узнали на слух.</p>` : ''}
+        ${!spoken.length && !chosen.length ? '<h2>Занятие закончено</h2><p>В следующий раз попробуйте сказать хотя бы пару предложений.</p>' : ''}
+      </section>
+      <div class="actions">
+        <a class="btn btn-ghost" href="#/">На главную</a>
+        <button class="btn btn-primary" type="button" id="again">Ещё раз</button>
+      </div>`;
+    root.querySelector('#again').addEventListener('click', () => ctx.go('speak'));
+  }
+
+  render();
+
+  return () => {
+    alive = false;
+    stopListening();
+    stopSpeaking();
+  };
+}

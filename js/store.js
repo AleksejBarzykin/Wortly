@@ -364,3 +364,32 @@ export function sendToReview(ids) {
   }
   save();
 }
+
+// ---------- Диалоги и разговорный тренажёр ----------
+// Новые поля в langs.<код>: dialogues, speaking. В старых данных их нет — создаются при первой записи.
+
+export function dialogueRecord(id) {
+  return langState().dialogues?.[id] || null;
+}
+
+/** Результат сценки: score — ответов с первой попытки из total. Храним лучший. */
+export function recordDialogue(id, score, total) {
+  const ls = langState();
+  if (!ls.dialogues) ls.dialogues = {};
+  const prev = ls.dialogues[id];
+  ls.dialogues[id] = {
+    best: Math.max(prev?.best ?? 0, score),
+    total,
+    times: (prev?.times || 0) + 1,
+    last: today(),
+  };
+  markActive();
+}
+
+/** Итог занятия «Говорим»: сколько предложений и средний процент. */
+export function recordSpeaking(count, avgPct) {
+  const ls = langState();
+  const prev = ls.speaking || { sessions: 0, sentences: 0 };
+  ls.speaking = { sessions: prev.sessions + 1, sentences: prev.sentences + count, lastPct: avgPct, last: today() };
+  markActive();
+}

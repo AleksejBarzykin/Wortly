@@ -1,0 +1,526 @@
+# Диалоги-сценки. Собирает tools/build_data.py → data/de/dialogues.json.
+#
+# === id | уровень | название | задача (что нужно сделать в сценке)
+# > реплика собеседника | перевод
+# + правильный ответ | перевод
+# - неверный ответ (не подходит по смыслу) | перевод
+# ~ слово = перевод        — перевод слова по нажатию, если его нет в словаре
+#                            (или в словаре другое значение). Строки «~» до первой
+#                            сценки действуют во всех сценках.
+# Последняя реплика собеседника без ответов — завершающая.
+
+~ möchten = хотеть бы (вежливо: «хотел бы»)
+~ möchte = хочу бы (вежливо: «я хотел бы»)
+~ hätte = имел бы (ich hätte gern — мне бы…, я бы хотел)
+~ würde = (ich würde gern — я бы хотел)
+~ bitte = пожалуйста
+~ danke = спасибо
+~ entschuldigung = извините
+~ gern = охотно; с удовольствием
+~ euro = евро
+~ kein = никакой; не (отрицание при существительном)
+~ keine = никакая; не (отрицание при существительном)
+~ keinen = никакой; не (отрицание при существительном)
+~ seit = с (какого-то времени); уже (о длительности)
+~ fieber = температура, жар
+~ kopfschmerzen = головная боль
+~ halsschmerzen = боль в горле
+~ husten = кашель
+~ fahrkarte = билет (на поезд, автобус)
+~ fahrkarten = билеты (на поезд, автобус)
+~ gleis = путь (на вокзале), платформа
+~ verheiratet = женат; замужем
+~ zahlen = платить
+~ freut = (freut mich — очень приятно)
+~ mich = меня; (freut mich — очень приятно)
+~ schon = уже
+~ dank = благодарность (vielen Dank — большое спасибо)
+~ schlecht = плохой, плохо
+~ reservieren = бронировать
+
+=== intro-a1 | A1 | Знакомство | Познакомьтесь с Леной на курсах немецкого
+> Hallo! Ich bin Lena. Wie heißt du? | Привет! Я Лена. Как тебя зовут?
++ Hallo, ich heiße Max. | Привет, меня зовут Макс.
+- Danke, mir geht es gut. | Спасибо, у меня всё хорошо.
+- Ich trinke gern Tee. | Я люблю пить чай.
+> Freut mich, Max! Woher kommst du? | Очень приятно, Макс! Откуда ты?
++ Ich komme aus Russland. | Я из России.
+- Ich bin zu Hause. | Я дома.
+- Nein, danke. | Нет, спасибо.
+> Und warum lernst du Deutsch? | А почему ты учишь немецкий?
++ Ich arbeite bald in Deutschland. | Скоро я буду работать в Германии.
+- Es ist zehn Uhr. | Сейчас десять часов.
+- Ich habe einen Hund. | У меня есть собака.
+> Toll! Viel Erfolg und bis morgen! | Здорово! Удачи и до завтра!
+~ russland = Россия
+~ deutschland = Германия
+~ deutsch = немецкий язык
+~ woher = откуда
+~ warum = почему
+~ bald = скоро
+~ toll = здорово, классно
+~ viel = много; (viel Erfolg — удачи)
+~ erfolg = успех; (viel Erfolg — удачи)
+~ geht = (mir geht es gut — у меня всё хорошо)
+
+=== cafe-a1 | A1 | В кафе | Закажите кофе и заплатите
+> Guten Tag! Was möchten Sie? | Добрый день! Что вы желаете?
++ Einen Kaffee, bitte. | Кофе, пожалуйста.
+- Ich heiße Anna. | Меня зовут Анна.
+- Der Bahnhof ist dort. | Вокзал вон там.
+> Mit Milch und Zucker? | С молоком и сахаром?
++ Nur mit Milch, bitte. | Только с молоком, пожалуйста.
+- Ich komme aus Wien. | Я из Вены.
+- Morgen um acht. | Завтра в восемь.
+> Möchten Sie auch ein Stück Kuchen? | Хотите ещё кусочек пирога?
++ Nein, danke. Was kostet das? | Нет, спасибо. Сколько это стоит?
+- Ja, zwei Fahrkarten, bitte. | Да, два билета, пожалуйста.
+- Gute Nacht! | Спокойной ночи!
+> Das macht drei Euro zwanzig. | С вас три евро двадцать.
++ Hier, bitte. Stimmt so. | Вот, пожалуйста. Сдачи не надо.
+- Ich habe Kopfschmerzen. | У меня болит голова.
+- Ich wohne in Hamburg. | Я живу в Гамбурге.
+~ zucker = сахар
+~ morgen = завтра
+~ stück = кусок, кусочек
+~ kuchen = пирог, торт
+~ kostet = стоит (о цене)
+~ macht = (das macht… — с вас…, итого…)
+~ stimmt = (stimmt so — сдачи не надо)
+~ so = так; (stimmt so — сдачи не надо)
+~ auch = тоже; ещё
+
+=== shop-a1 | A1 | В магазине | Купите хлеб и яблоки
+> Guten Morgen! Kann ich Ihnen helfen? | Доброе утро! Могу я вам помочь?
++ Ja, ich brauche Brot. | Да, мне нужен хлеб.
+- Ich bin Lehrer. | Я учитель.
+- Bis morgen! | До завтра!
+> Das Brot hier ist ganz frisch. Sonst noch etwas? | Этот хлеб совсем свежий. Что-нибудь ещё?
++ Ja, ein Kilo Äpfel, bitte. | Да, килограмм яблок, пожалуйста.
+- Nein, das Wetter ist schlecht. | Нет, погода плохая.
+- Ich komme aus Moskau. | Я из Москвы.
+> Gern. Das sind zusammen fünf Euro. | Пожалуйста. Всего пять евро.
++ Kann ich mit Karte zahlen? | Можно заплатить картой?
+- Ich möchte einen Tee. | Я хочу чай.
+- Wie heißen Sie? | Как вас зовут?
+> Ja, natürlich. Schönen Tag noch! | Да, конечно. Хорошего дня!
+~ helfen = помогать
+~ brauche = нужно (ich brauche — мне нужно), от brauchen
+~ lehrer = учитель
+~ frisch = свежий
+~ ganz = совсем, вполне
+~ sonst = иначе; (sonst noch etwas? — что-нибудь ещё?)
+~ noch = ещё
+~ etwas = что-то, что-нибудь
+~ kilo = килограмм
+~ äpfel = яблоки
+~ zusammen = вместе; всего (о сумме)
+~ karte = карта (банковская)
+~ natürlich = конечно
+~ schönen = хороший, прекрасный (schönen Tag noch — хорошего дня)
+~ wetter = погода
+
+=== way-a1 | A1 | Спросить дорогу | Узнайте, как пройти к вокзалу
+> Entschuldigung, suchen Sie etwas? | Извините, вы что-то ищете?
++ Ja. Wo ist der Bahnhof, bitte? | Да. Где вокзал, подскажите?
+- Ja, ich trinke Kaffee. | Да, я пью кофе.
+- Nein, ich bin Ärztin. | Нет, я врач.
+> Gehen Sie hier geradeaus und dann links. | Идите здесь прямо, а потом налево.
++ Ist das weit? | Это далеко?
+- Ich möchte zahlen. | Я хочу заплатить.
+- Ich bin dreißig Jahre alt. | Мне тридцать лет.
+> Nein, nur fünf Minuten zu Fuß. | Нет, всего пять минут пешком.
++ Vielen Dank! | Большое спасибо!
+- Guten Appetit! | Приятного аппетита!
+- Ich heiße Paul. | Меня зовут Пауль.
+> Gern geschehen. Gute Reise! | Не за что. Счастливого пути!
+~ suchen = искать
+~ etwas = что-то
+~ ärztin = врач (женщина)
+~ geradeaus = прямо
+~ links = налево, слева
+~ weit = далеко
+~ dreißig = тридцать
+~ minuten = минуты
+~ fuß = нога (стопа); (zu Fuß — пешком)
+~ vielen = большое (vielen Dank — большое спасибо)
+~ appetit = аппетит
+~ geschehen = (gern geschehen — не за что)
+~ reise = поездка, путешествие
+
+=== station-a2 | A2 | На вокзале | Купите билет на поезд до Мюнхена
+> Guten Tag! Wohin möchten Sie fahren? | Добрый день! Куда вы хотите поехать?
++ Nach München, bitte. Einfach. | В Мюнхен, пожалуйста. В одну сторону.
+- Mit Milch, bitte. | С молоком, пожалуйста.
+- Seit zwei Jahren. | Уже два года.
+> Der nächste Zug fährt um fünfzehn Uhr zehn. Sie müssen nicht umsteigen. | Следующий поезд отправляется в 15:10. Пересадка не нужна.
++ Super. Was kostet die Fahrkarte? | Отлично. Сколько стоит билет?
+- Wie heißt du? | Как тебя зовут?
+- Ich habe Fieber. | У меня температура.
+> Neunundachtzig Euro. Möchten Sie einen Sitzplatz reservieren? | Восемьдесят девять евро. Хотите забронировать место?
++ Ja, gern, am Fenster bitte. | Да, с удовольствием, у окна, пожалуйста.
+- Nein, ich spreche kein Englisch. | Нет, я не говорю по-английски.
+- Ich habe zwei Kinder. | У меня двое детей.
+> Gut. Der Zug fährt von Gleis sieben. Gute Fahrt! | Хорошо. Поезд отправляется с седьмого пути. Счастливого пути!
+~ wohin = куда
+~ einfach = в одну сторону (о билете); просто
+~ nächste = следующий
+~ fünfzehn = пятнадцать
+~ umsteigen = делать пересадку
+~ super = отлично, супер
+~ neunundachtzig = восемьдесят девять
+~ sitzplatz = сидячее место
+~ reservieren = бронировать
+~ fenster = окно
+~ englisch = английский язык
+~ fahrt = поездка (gute Fahrt — счастливого пути)
+
+=== pharmacy-a2 | A2 | В аптеке | Купите лекарство от простуды
+> Guten Tag! Was kann ich für Sie tun? | Добрый день! Чем могу помочь?
++ Ich habe Halsschmerzen und Schnupfen. | У меня болит горло и насморк.
+- Ich möchte ein Zimmer reservieren. | Я хочу забронировать номер.
+- Zweimal nach Hamburg, bitte. | Два билета до Гамбурга, пожалуйста.
+> Seit wann haben Sie das? | Как давно это у вас?
++ Seit gestern Abend. | Со вчерашнего вечера.
+- Mit Karte, bitte. | Картой, пожалуйста.
+- Ins Kino. | В кино.
+> Haben Sie auch Fieber? | А температура у вас есть?
++ Nein, Fieber habe ich nicht. | Нет, температуры нет.
+- Ja, ich habe zwei Kinder. | Да, у меня двое детей.
+- Nein, ich bin nicht verheiratet. | Нет, я не женат.
+> Dann empfehle ich Ihnen diese Lutschtabletten und ein Nasenspray. | Тогда советую вам эти таблетки для рассасывания и спрей для носа.
++ Danke. Wie oft muss ich die Tabletten nehmen? | Спасибо. Как часто нужно принимать таблетки?
+- Wo ist hier die Post? | Где здесь почта?
+- Ich hätte gern ein Bier. | Мне бы пива.
+~ tun = делать (was kann ich für Sie tun? — чем могу помочь?)
+~ schnupfen = насморк
+~ zimmer = комната; номер (в гостинице)
+~ zweimal = два раза; (о билетах) два
+~ kino = кино, кинотеатр
+~ auch = ещё; тоже
+~ empfehle = советую, рекомендую (от empfehlen)
+~ lutschtabletten = таблетки для рассасывания
+~ nasenspray = спрей для носа
+~ oft = часто
+~ tabletten = таблетки
+~ nehmen = брать; принимать (лекарство)
+~ post = почта
+~ bier = пиво
+
+=== intro-a2 | A2 | Знакомство на вечеринке | Расскажите о себе: работа и хобби
+> Hallo, ich bin Jonas, ein Freund von Maria. Und du? | Привет, я Йонас, друг Марии. А ты?
++ Ich bin Anna. Ich arbeite mit Maria zusammen. | Я Анна. Я работаю вместе с Марией.
+- Ich nehme die Suppe, bitte. | Я возьму суп, пожалуйста.
+- Um acht Uhr morgens. | В восемь утра.
+> Ach so! Und was machst du beruflich? | А, понятно! А кем ты работаешь?
++ Ich bin Programmiererin. | Я программистка.
+- Ich fahre mit dem Bus. | Я езжу на автобусе.
+- Das Wetter ist heute schön. | Сегодня хорошая погода.
+> Interessant! Was machst du gern in deiner Freizeit? | Интересно! Что ты любишь делать в свободное время?
++ Ich lese viel und gehe gern wandern. | Я много читаю и люблю ходить в походы.
+- Ich habe Kopfschmerzen. | У меня болит голова.
+- Nein, das ist zu teuer. | Нет, это слишком дорого.
+> Ich auch! Wollen wir am Sonntag zusammen wandern gehen? | Я тоже! Давай в воскресенье вместе сходим в поход?
++ Gern! Gib mir deine Nummer. | С удовольствием! Дай мне свой номер.
+- Ich wohne seit drei Jahren hier. | Я живу здесь уже три года.
+- Entschuldigung, wo ist der Ausgang? | Извините, где выход?
+~ jonas = Йонас (имя)
+~ zusammen = вместе
+~ suppe = суп
+~ morgens = утром
+~ ach = ах; (ach so — а, понятно)
+~ so = так; (ach so — а, понятно)
+~ beruflich = по профессии (was machst du beruflich? — кем ты работаешь?)
+~ programmiererin = программистка
+~ wetter = погода
+~ interessant = интересно
+~ freizeit = свободное время
+~ viel = много
+~ wandern = ходить в поход, гулять пешком (за городом)
+~ teuer = дорогой, дорого
+~ wollen = хотеть (wollen wir…? — давай…?)
+~ nummer = номер (телефона)
+~ ausgang = выход
+
+=== way-a2 | A2 | Как доехать | Узнайте, как доехать до музея
+> Entschuldigung, kann ich Ihnen helfen? Sie sehen ein bisschen verloren aus. | Извините, вам помочь? Вы выглядите немного растерянно.
++ Ja, gern. Wie komme ich zum Stadtmuseum? | Да, пожалуйста. Как мне добраться до городского музея?
+- Ja, ich hätte gern ein Kilo Tomaten. | Да, мне бы килограмм помидоров.
+- Nein, ich bin nicht verheiratet. | Нет, я не женат.
+> Am besten nehmen Sie die Straßenbahn, die Linie vier. | Лучше всего сядьте на трамвай, четвёртый маршрут.
++ Und wo ist die Haltestelle? | А где остановка?
+- Und wie viel kostet das Zimmer? | А сколько стоит номер?
+- Ich esse kein Fleisch. | Я не ем мясо.
+> Gleich da vorne, an der Ampel. Sie fahren drei Stationen. | Прямо вон там, у светофора. Вам ехать три остановки.
++ Und wo kaufe ich eine Fahrkarte? | А где купить билет?
+- Ich spiele gern Fußball. | Я люблю играть в футбол.
+- Mit Milch und Zucker, bitte. | С молоком и сахаром, пожалуйста.
+> Am Automaten an der Haltestelle. Viel Spaß im Museum! | В автомате на остановке. Хорошо провести время в музее!
+~ helfen = помогать
+~ sehen = видеть; (sehen … aus — выглядите)
+~ aus = из; (aussehen — выглядеть)
+~ bisschen = немного (ein bisschen — чуть-чуть)
+~ verloren = потерянный, растерянный
+~ komme = (wie komme ich…? — как мне добраться…?)
+~ stadtmuseum = городской музей
+~ kilo = килограмм
+~ tomaten = помидоры
+~ besten = (am besten — лучше всего)
+~ nehmen = брать; (о транспорте) сесть на
+~ straßenbahn = трамвай
+~ linie = линия, маршрут
+~ haltestelle = остановка
+~ viel = много; (wie viel — сколько; viel Spaß — хорошо провести время)
+~ zimmer = комната; номер (в гостинице)
+~ fleisch = мясо
+~ gleich = сразу, прямо (о месте)
+~ vorne = впереди
+~ ampel = светофор
+~ stationen = остановки, станции
+~ fußball = футбол
+~ zucker = сахар
+~ automaten = автомат (für Fahrkarten — билетный)
+~ spaß = удовольствие, веселье
+~ museum = музей
+
+=== station-b1 | B1 | Поезд опаздывает | Поезд задерживается: узнайте, как успеть дальше
+> Guten Tag! Sie sehen besorgt aus. Kann ich Ihnen helfen? | Добрый день! Вы выглядите обеспокоенно. Могу я вам помочь?
++ Ja, mein Zug nach Hamburg hat Verspätung, und ich muss in Hannover umsteigen. | Да, мой поезд в Гамбург опаздывает, а мне нужно пересесть в Ганновере.
+- Ja, ich suche ein günstiges Hotel am Meer. | Да, я ищу недорогой отель у моря.
+- Ja, ich hätte gern einen Tisch für zwei Personen. | Да, мне бы столик на двоих.
+> Lassen Sie mich mal sehen. Den Anschluss um vierzehn Uhr vierzig erreichen Sie leider nicht mehr. | Дайте-ка посмотрю. На пересадку в 14:40 вы, к сожалению, уже не успеете.
++ Und was soll ich jetzt machen? Gibt es eine andere Verbindung? | И что мне теперь делать? Есть другой вариант?
+- Das ist mir egal, ich fahre gern Fahrrad. | Мне всё равно, я люблю кататься на велосипеде.
+- Können Sie mir bitte die Speisekarte bringen? | Принесите мне, пожалуйста, меню.
+> Ja, Sie können den nächsten Zug um fünfzehn Uhr zehn nehmen. Ihre Fahrkarte bleibt gültig. | Да, вы можете сесть на следующий поезд в 15:10. Ваш билет остаётся действительным.
++ Und was ist mit meiner Sitzplatzreservierung? | А что с бронью моего места?
+- Wie lange dauert die Behandlung? | Сколько длится лечение?
+- Ich möchte das Hemd umtauschen. | Я хочу обменять рубашку.
+> Die verfällt leider. Aber bei mehr als einer Stunde Verspätung bekommen Sie einen Teil des Fahrpreises zurück. | Она, к сожалению, пропадает. Но при опоздании больше чем на час вам вернут часть стоимости билета.
++ Gut zu wissen. Vielen Dank für Ihre Hilfe! | Полезно знать. Большое спасибо за помощь!
+- Dann nehme ich lieber das Steak. | Тогда я лучше возьму стейк.
+- Schade, dass Sie keine Zeit haben. | Жаль, что у вас нет времени.
+~ sehen = видеть; (sehen … aus — выглядите)
+~ aus = из; (aussehen — выглядеть)
+~ besorgt = обеспокоенный
+~ helfen = помогать
+~ verspätung = опоздание, задержка
+~ hannover = Ганновер (город)
+~ umsteigen = делать пересадку
+~ suche = ищу (от suchen)
+~ günstiges = недорогой, выгодный
+~ hotel = гостиница, отель
+~ meer = море
+~ tisch = стол, столик
+~ personen = человека, персоны
+~ lassen = позволять; (lassen Sie mich mal sehen — дайте-ка посмотрю)
+~ mal = (разговорное смягчение) -ка
+~ anschluss = пересадка, стыковка (поезда)
+~ vierzehn = четырнадцать
+~ vierzig = сорок
+~ erreichen = успеть на, достичь
+~ leider = к сожалению
+~ mehr = больше; (nicht mehr — уже не)
+~ soll = должен (was soll ich machen? — что мне делать?)
+~ gibt = (es gibt — есть, имеется)
+~ verbindung = сообщение, маршрут (поезд с пересадками)
+~ egal = всё равно
+~ fahrrad = велосипед
+~ speisekarte = меню
+~ bringen = приносить
+~ nächsten = следующий
+~ fünfzehn = пятнадцать
+~ nehmen = брать; (о транспорте) сесть на
+~ bleibt = остаётся (от bleiben)
+~ gültig = действительный
+~ sitzplatzreservierung = бронирование места
+~ lange = долго
+~ dauert = длится
+~ behandlung = лечение
+~ hemd = рубашка
+~ umtauschen = обменять (покупку)
+~ verfällt = пропадает, теряет силу
+~ bei = у, при
+~ als = чем (mehr als — больше чем)
+~ stunde = час
+~ bekommen = получать
+~ teil = часть
+~ fahrpreises = стоимости проезда (Fahrpreis)
+~ zurück = назад, обратно
+~ wissen = знать
+~ vielen = большое (vielen Dank — большое спасибо)
+~ hilfe = помощь
+~ lieber = лучше, охотнее
+~ steak = стейк
+~ schade = жаль
+~ dass = что (союз)
+
+=== pharmacy-b1 | B1 | Рецепт в аптеке | Получите лекарство по рецепту и узнайте, как его принимать
+> Guten Tag! Haben Sie ein Rezept? | Добрый день! У вас есть рецепт?
++ Ja, hier, bitte. Mein Arzt hat mir ein Antibiotikum verschrieben. | Да, вот, пожалуйста. Врач выписал мне антибиотик.
+- Nein, ich koche lieber ohne Rezept. | Нет, я лучше готовлю без рецепта.
+- Ja, ich bin seit zwei Jahren verheiratet. | Да, я женат уже два года.
+> Einen Moment. So, bitte schön. Nehmen Sie dreimal täglich eine Tablette nach dem Essen. | Минутку. Вот, пожалуйста. Принимайте по одной таблетке три раза в день после еды.
++ Wie lange muss ich das Medikament nehmen? | Как долго нужно принимать лекарство?
+- Kann ich hier in der Nähe parken? | Можно здесь поблизости припарковаться?
+- Haben Sie das auch in Blau? | А у вас есть такое же синего цвета?
+> Eine Woche lang, auch wenn es Ihnen früher besser geht. | Неделю, даже если вам станет лучше раньше.
++ Darf ich dabei Alkohol trinken? | Можно ли при этом пить алкоголь?
+- Wann ist das Konzert zu Ende? | Когда закончится концерт?
+- Ich würde gern ein Konto eröffnen. | Я бы хотел открыть счёт.
+> Nein, darauf sollten Sie lieber verzichten. Die Zuzahlung beträgt fünf Euro. | Нет, от этого лучше отказаться. Доплата составляет пять евро.
++ Kann ich mit Karte zahlen? | Можно заплатить картой?
+- Dann gehe ich lieber zu Fuß. | Тогда я лучше пойду пешком.
+- Das Zimmer ist leider zu klein. | Номер, к сожалению, слишком маленький.
+~ rezept = рецепт (от врача; и кулинарный)
+~ arzt = врач
+~ antibiotikum = антибиотик
+~ verschrieben = выписал (лекарство), от verschreiben
+~ koche = готовлю (от kochen)
+~ lieber = лучше, охотнее
+~ ohne = без
+~ moment = момент (einen Moment — минутку)
+~ so = так; (so, bitte schön — вот, пожалуйста)
+~ schön = (bitte schön — пожалуйста, прошу)
+~ dreimal = три раза
+~ täglich = ежедневно, в день
+~ tablette = таблетка
+~ nach = после
+~ essen = еда; есть
+~ lange = долго
+~ medikament = лекарство
+~ nehmen = брать; принимать (лекарство)
+~ nähe = близость (in der Nähe — поблизости)
+~ parken = парковаться
+~ blau = синий
+~ lang = (eine Woche lang — в течение недели)
+~ wenn = если; когда
+~ früher = раньше
+~ besser = лучше
+~ geht = (es geht Ihnen besser — вам лучше)
+~ darf = можно (ich darf — мне можно), от dürfen
+~ dabei = при этом
+~ alkohol = алкоголь
+~ konzert = концерт
+~ ende = конец (zu Ende — закончен)
+~ konto = счёт (в банке)
+~ eröffnen = открыть
+~ darauf = на это; (verzichten auf — отказаться от)
+~ sollten = следовало бы
+~ verzichten = отказаться
+~ zuzahlung = доплата
+~ beträgt = составляет
+~ karte = карта (банковская)
+~ fuß = нога (стопа); (zu Fuß — пешком)
+~ zimmer = комната; номер (в гостинице)
+~ leider = к сожалению
+
+=== shop-b1 | B1 | Обмен покупки | Обменяйте куртку, которая не подошла
+> Guten Tag! Wie kann ich Ihnen helfen? | Добрый день! Чем могу помочь?
++ Ich habe letzte Woche diese Jacke gekauft, aber sie passt mir leider nicht. | На прошлой неделе я купил эту куртку, но она мне, к сожалению, не подходит.
+- Ich hätte gern eine Fahrkarte nach Köln. | Мне бы билет до Кёльна.
+- Ich habe seit drei Tagen Husten. | У меня уже три дня кашель.
+> Das tut mir leid. Haben Sie den Kassenbon dabei? | Мне жаль. У вас с собой чек?
++ Ja, hier ist er. | Да, вот он.
+- Nein, ich habe heute keinen Hunger. | Нет, я сегодня не голоден.
+- Ja, ich fahre lieber mit dem Zug. | Да, я лучше поеду на поезде.
+> Möchten Sie die Jacke umtauschen oder lieber das Geld zurück? | Хотите обменять куртку или лучше вернуть деньги?
++ Ich würde sie gern gegen eine Nummer größer umtauschen. | Я бы хотел обменять её на размер побольше.
+- Ich würde gern einen Termin beim Zahnarzt machen. | Я бы хотел записаться к стоматологу.
+- Am liebsten mit Sahne. | Лучше всего со сливками.
+> Kein Problem, die Jacke haben wir noch in L. Probieren Sie sie gern an. | Без проблем, эта куртка есть у нас и в размере L. Примерьте её.
++ Danke, wo sind die Umkleidekabinen? | Спасибо, где примерочные?
+- Danke, wann fährt der nächste Bus? | Спасибо, когда следующий автобус?
+- Danke, ich nehme die Suppe. | Спасибо, я возьму суп.
+~ helfen = помогать
+~ letzte = прошлый, последний
+~ jacke = куртка
+~ passt = подходит (по размеру), от passen
+~ leider = к сожалению
+~ köln = Кёльн (город)
+~ tut = (das tut mir leid — мне жаль)
+~ leid = (das tut mir leid — мне жаль)
+~ kassenbon = кассовый чек
+~ dabei = с собой
+~ hunger = голод (Hunger haben — быть голодным)
+~ lieber = лучше, охотнее
+~ umtauschen = обменять (покупку)
+~ zurück = назад, обратно
+~ gegen = на (обменять на), против
+~ nummer = номер; размер (одежды)
+~ größer = больше (по размеру)
+~ termin = запись, назначенная встреча
+~ zahnarzt = зубной врач, стоматолог
+~ liebsten = (am liebsten — лучше всего, охотнее всего)
+~ sahne = сливки
+~ problem = проблема
+~ l = размер L
+~ probieren = пробовать; (anprobieren — примерять)
+~ an = (anprobieren — примерять)
+~ umkleidekabinen = примерочные
+~ nächste = следующий
+~ suppe = суп
+
+=== cafe-b1 | B1 | Жалоба в ресторане | Вежливо пожалуйтесь официанту на холодный суп
+> Hat es Ihnen geschmeckt? | Вам понравилось?
++ Leider nicht so gut. Die Suppe war ziemlich kalt. | К сожалению, не очень. Суп был довольно холодным.
+- Ja, ich nehme den Zug um acht. | Да, я поеду на поезде в восемь.
+- Nein, ich habe kein Rezept dabei. | Нет, у меня нет с собой рецепта.
+> Oh, das tut mir wirklich leid! Warum haben Sie denn nichts gesagt? | Ой, мне правда очень жаль! Почему же вы ничего не сказали?
++ Ich wollte nicht stören, Sie hatten so viel zu tun. | Я не хотел мешать, у вас было так много работы.
+- Weil ich morgen nach Wien fliege. | Потому что завтра я лечу в Вену.
+- Weil mein Handy kaputt ist. | Потому что мой телефон сломался.
+> Das verstehe ich. Darf ich Ihnen als Entschuldigung einen Nachtisch anbieten? | Понимаю. Можно предложить вам десерт в качестве извинения?
++ Das ist sehr nett, gern. | Это очень мило, с удовольствием.
+- Nein, die Haltestelle ist gleich um die Ecke. | Нет, остановка сразу за углом.
+- Doch, ich habe schon zwei Kinder. | Да нет же, у меня уже двое детей.
+> Und die Suppe streiche ich natürlich von der Rechnung. | А суп я, конечно, уберу из счёта.
++ Vielen Dank, das ist wirklich freundlich von Ihnen. | Большое спасибо, это очень любезно с вашей стороны.
+- Gute Besserung und bis bald! | Выздоравливайте и до скорого!
+- Wie viele Stationen sind es noch? | Сколько ещё остановок?
+~ geschmeckt = понравилось (на вкус), от schmecken
+~ leider = к сожалению
+~ so = так
+~ suppe = суп
+~ ziemlich = довольно
+~ kalt = холодный
+~ rezept = рецепт (от врача; и кулинарный)
+~ dabei = с собой
+~ oh = ой, о
+~ tut = (das tut mir leid — мне жаль)
+~ leid = (das tut mir leid — мне жаль)
+~ wirklich = правда, действительно
+~ warum = почему
+~ denn = же (в вопросе)
+~ nichts = ничего
+~ gesagt = сказали (от sagen)
+~ wollte = хотел (от wollen)
+~ stören = мешать, беспокоить
+~ viel = много
+~ tun = делать (viel zu tun haben — быть очень занятым)
+~ weil = потому что
+~ fliege = лечу (от fliegen)
+~ handy = мобильный телефон
+~ kaputt = сломанный
+~ verstehe = понимаю (от verstehen)
+~ darf = можно (darf ich…? — можно мне…?)
+~ als = как, в качестве
+~ entschuldigung = извинение
+~ nachtisch = десерт
+~ anbieten = предложить
+~ nett = милый, любезный
+~ haltestelle = остановка
+~ gleich = сразу, прямо
+~ ecke = угол (um die Ecke — за углом)
+~ doch = да нет же (возражение на отрицание); всё же
+~ schon = уже
+~ streiche = вычёркиваю (от streichen)
+~ natürlich = конечно
+~ rechnung = счёт (в кафе)
+~ vielen = большое (vielen Dank — большое спасибо)
+~ freundlich = любезный, дружелюбный
+~ besserung = выздоровление (gute Besserung — выздоравливайте)
+~ bald = скоро (bis bald — до скорого)
+~ viele = много, многие (wie viele — сколько)
+~ stationen = остановки, станции
+~ noch = ещё

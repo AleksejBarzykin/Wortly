@@ -1620,3 +1620,178 @@ a.level-card:active { transform: scale(.99); }
 }
 
 .option.option-sm { font-size: 17px; min-height: 54px; }
+
+/* ---------- Главная: диалоги и «Говорим» ---------- */
+
+.tile-dialogues .tile-icon { background: color-mix(in srgb, var(--der) 16%, transparent); color: var(--der); }
+.tile-speak .tile-icon { background: color-mix(in srgb, var(--die) 14%, transparent); color: var(--die); }
+
+/* ---------- Диалоги: список ---------- */
+
+.level-badge.small { width: 36px; height: 30px; border-radius: 10px; font-size: 14px; }
+.topbar-right .level-badge.small { margin-left: auto; }
+
+.dl-intro { color: var(--muted); font-size: 15px; line-height: 1.4; }
+
+.dl-group { display: flex; flex-direction: column; gap: 10px; }
+
+.dl-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dl-level svg { width: 18px; height: 18px; }
+
+.dl-list { display: grid; gap: 10px; }
+
+.dl-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.dl-item:active { transform: scale(.98); }
+.dl-item.off { opacity: .55; box-shadow: none; background: var(--surface-2); }
+.dl-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
+.dl-goal { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+.dl-score {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dl-score.full { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Диалоги: чат ---------- */
+
+.chat { display: flex; flex-direction: column; gap: 12px; }
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.bubble.npc { align-self: flex-start; border-bottom-left-radius: 6px; }
+.bubble.me { align-self: flex-end; border-bottom-right-radius: 6px; background: var(--accent-soft); box-shadow: none; }
+
+.bubble-text {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.bubble-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.mini-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mini-chip svg { width: 18px; height: 18px; }
+.mini-chip.say { padding: 0 10px; }
+.mini-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mini-chip.speaking { border-color: var(--der); color: var(--der); }
+
+.bubble-tr { color: var(--muted); font-size: 16px; line-height: 1.4; }
+
+.bubble-voice { display: flex; gap: 6px; align-items: flex-start; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.bubble-voice svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+
+.dl-answer { display: flex; flex-direction: column; gap: 10px; }
+.dl-answer .quiz-ask { margin-top: 6px; }
+
+.option .opt-tr { display: block; margin-top: 4px; color: var(--warn); font-size: 14px; font-weight: 500; }
+
+.dl-result { padding-top: 8px; }
+
+/* ---------- Распознавание речи ---------- */
+
+.mic-btn {
+  width: 100%;
+  background: color-mix(in srgb, var(--die) 12%, var(--surface));
+  color: var(--die);
+}
+
+.mic-btn svg { width: 24px; height: 24px; }
+.mic-btn.on { background: var(--die); color: #fff; animation: mic-pulse 1.2s ease-in-out infinite; }
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--die) 40%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--die) 0%, transparent); }
+}
+
+.voice-off {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.voice-off svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+
+.voice-live { color: var(--muted); font-size: 18px; font-style: italic; }
+.voice-heard { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.voice-note { display: flex; flex-direction: column; gap: 8px; }
+.marked { font-size: 18px; font-weight: 650; line-height: 1.45; }
+
+.hit { color: var(--accent); }
+.miss { color: var(--warn); text-decoration: underline wavy currentColor 1px; text-underline-offset: 4px; }
+
+/* ---------- «Говорим» ---------- */
+
+.speak-tools { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.speak-tools .chip { justify-content: center; min-height: 52px; border-radius: 18px; }
+
+.speak-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.speak-score.good { background: var(--accent-soft); color: var(--accent); }
+.speak-score.weak { background: var(--warn-soft); color: var(--warn); }
+.speak-pct { font-family: var(--font-display); font-size: 30px; font-weight: 800; }

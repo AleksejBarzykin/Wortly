@@ -9,6 +9,7 @@
                                   строка «@level A2» задаёт уровень для следующих слов
 
   content/<lang>/sentences.txt  — «предложение | перевод», по одному на строку
+  content/<lang>/dialogues.txt  — диалоги-сценки (необязательно, формат в начале файла)
 
 Скрипт сам находит базовую форму каждого слова в предложении (trinke → trinken)
 и падает с ошибкой, если слово не найдено в словаре или его можно понять двояко.
@@ -184,6 +185,106 @@ def parse_sentences(path, index, meta, ids, word_level, levels):
     return sentences
 
 
+def gloss_word(tok, gloss, index, meta, initial):
+    """Перевод слова в диалоге: своя подсказка «~», имя, слитный предлог или слово из словаря."""
+    low = tok.lower()
+    if low in gloss:
+        return {UI_LANG: gloss[low]}
+    if tok in set(meta.get("names", [])):
+        return None
+    contractions = meta.get("contractions", {})
+    if low in contractions:
+        return list(contractions[low])
+    cands = set(index.get(tok, ()))
+    if initial or not cands:
+        cands |= index.get(low, set())
+    if len(cands) > 1:
+        exact = {c for c in cands if c in (tok, low)}
+        if exact:
+            cands = exact
+    if not cands:
+        return False
+    return next(iter(cands)) if len(cands) == 1 else sorted(cands)
+
+
+def dialogue_line(text, ru, gloss, index, meta, where, missing):
+    mapping = []
+    for m in WORD_RE.finditer(text):
+        before = text[: m.start()].rstrip()
+        initial = before == "" or before[-1] in ".!?"
+        g = gloss_word(m.group(0), gloss, index, meta, initial)
+        if g is False:
+            missing.append(f"{where}: {m.group(0)}")
+            g = None
+        mapping.append(g)
+    return {"text": text, "tr": {UI_LANG: ru}, "map": mapping}
+
+
+def parse_dialogues(path, index, meta, levels):
+    """Сценки: === id | уровень | название | задача; > собеседник; + верно; - неверно; ~ слово = перевод."""
+    common = {}
+    scenes = []
+    raw_lines = []
+    current = None
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        where = f"{path.name}:{lineno}"
+        kind, body = line[0], line[1:].strip()
+        if line.startswith("==="):
+            parts = [p.strip() for p in line[3:].split("|")]
+            if len(parts) != 4:
+                raise BuildError(f"{where}: нужно «=== id | уровень | название | задача»")
+            sid, level, title, goal = parts
+            if level not in levels:
+                raise BuildError(f"{where}: неизвестный уровень {level!r}")
+            if any(s["id"] == sid for s in scenes):
+                raise BuildError(f"{where}: повтор id {sid!r}")
+            current = {"id": sid, "level": level, "title": title, "goal": goal, "gloss": {}, "raw": []}
+            scenes.append(current)
+        elif kind == "~":
+            if "=" not in body:
+                raise BuildError(f"{where}: нужно «~ слово = перевод»")
+            word, ru = (p.strip() for p in body.split("=", 1))
+            (current["gloss"] if current else common)[word.lower()] = ru
+        elif kind in "><+-" and current:
+            if body.count("|") != 1:
+                raise BuildError(f"{where}: нужно «текст | перевод»")
+            de, ru = (p.strip() for p in body.split("|"))
+            current["raw"].append((kind, de, ru, where))
+        else:
+            raise BuildError(f"{where}: непонятная строка")
+
+    missing = []
+    out = []
+    for sc in scenes:
+        gloss = {**common, **sc["gloss"]}
+        turns = []
+        for kind, de, ru, where in sc["raw"]:
+            line = dialogue_line(de, ru, gloss, index, meta, where, missing)
+            if kind == ">":
+                if turns and not turns[-1]["answers"]:
+                    raise BuildError(f"{where}: две реплики собеседника подряд")
+                turns.append({"npc": line, "answers": []})
+            else:
+                if not turns:
+                    raise BuildError(f"{where}: ответ раньше реплики собеседника")
+                line["ok"] = kind == "+"
+                turns[-1]["answers"].append(line)
+        for t in turns[:-1] + [t for t in turns[-1:] if t["answers"]]:
+            ok = sum(a["ok"] for a in t["answers"])
+            if ok != 1 or len(t["answers"]) != 3:
+                raise BuildError(f"сценка {sc['id']}: у реплики «{t['npc']['text']}» нужно 3 ответа, из них 1 верный")
+        replicas = sum(1 + bool(t["answers"]) for t in turns)
+        if not 5 <= replicas <= 8:
+            raise BuildError(f"сценка {sc['id']}: {replicas} реплик, нужно 5–8")
+        out.append({"id": sc["id"], "level": sc["level"], "title": sc["title"], "goal": sc["goal"], "turns": turns})
+    if missing:
+        raise BuildError("нет перевода для слов в диалогах (добавьте «~ слово = перевод»):\n  " + "\n  ".join(missing))
+    return out
+
+
 def pick_examples(words, sentences, levels, per_word=2):
     rank = {w["id"]: w["rank"] for w in words}
     lvl = levels.index
@@ -239,6 +340,16 @@ def build(lang):
     (out / "sentences.json").write_text(
         dump({"lang": lang, "ui": UI_LANG, "sentences": sentences}) + "\n", encoding="utf-8")
 
+    entry = {"code": lang, "name": meta["name"], "tts": meta["tts"], "levels": levels,
+             "words": f"data/{lang}/words.json", "sentences": f"data/{lang}/sentences.json"}
+    if (src / "dialogues.txt").exists():
+        dialogues = parse_dialogues(src / "dialogues.txt", index, meta, levels)
+        (out / "dialogues.json").write_text(
+            dump({"lang": lang, "ui": UI_LANG, "dialogues": dialogues}) + "\n", encoding="utf-8")
+        entry["dialogues"] = f"data/{lang}/dialogues.json"
+        print(f"[{lang}] сценок: {len(dialogues)} — " + ", ".join(
+            f"{lv}: {sum(1 for d in dialogues if d['level'] == lv)}" for lv in levels))
+
     print(f"[{lang}] слов: {len(words)}, предложений: {len(sentences)}")
     for lv in levels:
         nw = sum(1 for w in words if w["level"] == lv)
@@ -250,8 +361,7 @@ def build(lang):
     cov = coverage_report(words, sentences)
     for i in range(0, len(cov), 10):
         print("   " + " ".join(cov[i:i + 10]))
-    return {"code": lang, "name": meta["name"], "tts": meta["tts"], "levels": levels,
-            "words": f"data/{lang}/words.json", "sentences": f"data/{lang}/sentences.json"}
+    return entry
 
 
 def main(argv):

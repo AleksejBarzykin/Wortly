@@ -31,6 +31,9 @@ export const icons = {
   article: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="6" cy="12" r="3.2" style="color:var(--der)"/><circle class="fill" cx="12" cy="12" r="3.2" style="color:var(--die)"/><circle class="fill" cx="18" cy="12" r="3.2" style="color:var(--das)"/></svg>',
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="line" cx="11" cy="11" r="6.5"/><path class="line" d="M16 16l4.5 4.5"/></svg>',
   bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path class="line" d="M19 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-4"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="line" x="9" y="3" width="6" height="11" rx="3"/><path class="line" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="line" x="5" y="11" width="14" height="10" rx="2"/><path class="line" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M5 12.5l4.5 4.5L19 7"/></svg>',
 };
 

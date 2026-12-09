@@ -11,7 +11,8 @@
         "B1"
       ],
       "words": "data/de/words.json",
-      "sentences": "data/de/sentences.json"
+      "sentences": "data/de/sentences.json",
+      "dialogues": "data/de/dialogues.json"
     }
   ]
 }

@@ -21,6 +21,7 @@ export class LanguageData {
     this.code = meta.code;
     this.name = meta.name;
     this.tts = meta.tts;
+    this.dialoguesUrl = meta.dialogues || null;
     this.ui = ui;
     this.levels = meta.levels && meta.levels.length ? meta.levels : ['A1'];
     // Все слова и предложения языка. Для старых данных без поля level считаем их первым уровнем.
@@ -31,6 +32,18 @@ export class LanguageData {
     this.byId = new Map(this.allWords.map((w) => [w.id, w]));
     this.sentenceById = new Map(sentences.map((s) => [s.id, s]));
     this.applyLevel(this.levels[0]);
+  }
+
+  /** Диалоги-сценки грузим только при открытии раздела. */
+  async dialogues() {
+    if (!this.dialoguesUrl) return [];
+    if (!this._dialogues) this._dialogues = fetchJson(this.dialoguesUrl).then((f) => f.dialogues);
+    try {
+      return await this._dialogues;
+    } catch (err) {
+      this._dialogues = null;
+      throw err;
+    }
   }
 
   levelIndex(level) {

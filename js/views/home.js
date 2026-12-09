@@ -2,6 +2,7 @@ import * as store from '../store.js';
 import { esc, icons, plural, tabbar } from '../ui.js';
 import { puzzleSentences } from './puzzle.js';
 import { articleNouns } from './articles.js';
+import { speakingSentences } from './speaking.js';
 import { levelProgress, dayText } from '../levels.js';
 
 export function renderHome(root, { data }) {
@@ -67,6 +68,13 @@ export function renderHome(root, { data }) {
   const articleSub = nouns
     ? `der, die или das? ${nouns} ${plural(nouns, 'существительное', 'существительных', 'существительных')}`
     : 'Откроется после первых изученных существительных';
+
+  // --- Диалоги и «Говорим» ---
+  const dialogSub = `Сценки уровня ${lp.level === data.levels[0] ? lp.level : `${data.levels[0]}–${lp.level}`}: кафе, магазин, вокзал…`;
+  const speakCount = speakingSentences(data, learned).length;
+  const speakSub = speakCount
+    ? `Скажите вслух: ${speakCount} ${plural(speakCount, 'предложение', 'предложения', 'предложений')}`
+    : 'Откроется, когда будут изучены все слова хотя бы одного предложения';
 
   const streakText = streak.count > 0
     ? `${streak.count} ${plural(streak.count, 'день', 'дня', 'дней')} подряд`
@@ -164,6 +172,19 @@ export function renderHome(root, { data }) {
           <span class="tile-icon">${icons.article}</span>
           <h2>Артикли</h2>
           <p>${articleSub}</p>
+        </a>
+      </div>
+
+      <div class="tile-row">
+        <a class="mini-tile tile-dialogues" href="#/dialogues">
+          <span class="tile-icon">${icons.chat}</span>
+          <h2>Диалоги</h2>
+          <p>${esc(dialogSub)}</p>
+        </a>
+        <a class="mini-tile tile-speak ${speakCount ? '' : 'off'}" href="#/speak">
+          <span class="tile-icon">${icons.mic}</span>
+          <h2>Говорим</h2>
+          <p>${speakSub}</p>
         </a>
       </div>
     </nav>
