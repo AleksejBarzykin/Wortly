@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wortly — немецкие слова</title>
+  <meta name="description" content="Wortly: учим немецкие слова по карточкам с русским переводом.">
+  <meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+
+  <!-- PWA / iOS -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wortly">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1 class="logo">Wortly</h1>
+      <div class="stats" aria-live="polite">
+        <span class="stat"><b id="stat-learned">0</b> выучено</span>
+        <span class="stat"><b id="stat-learning">0</b> учу</span>
+        <span class="stat"><b id="stat-new">0</b> новых</span>
+      </div>
+    </header>
+
+    <div class="progress" role="progressbar" aria-label="Прогресс колоды" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <section class="stage">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Карточка: нажмите, чтобы перевернуть">
+        <div class="card-inner">
+          <div class="face front">
+            <span class="article" id="front-article"></span>
+            <span class="word" id="front-word">…</span>
+            <span class="hint">Нажмите, чтобы увидеть перевод</span>
+            <button class="speak" type="button" id="speak-word" aria-label="Произнести слово">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            </button>
+          </div>
+          <div class="face back">
+            <span class="de-small" id="back-de"></span>
+            <span class="translation" id="back-translation"></span>
+            <div class="example">
+              <p class="example-de" id="back-example"></p>
+              <p class="example-ru" id="back-example-ru"></p>
+            </div>
+            <button class="speak" type="button" id="speak-example" aria-label="Произнести пример">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="answers">
+      <button class="btn btn-no" type="button" id="btn-unknown">Не знаю</button>
+      <button class="btn btn-yes" type="button" id="btn-known">Знаю</button>
+    </div>
+
+    <footer class="foot">
+      <button class="link" type="button" id="btn-reset">Сбросить прогресс</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
