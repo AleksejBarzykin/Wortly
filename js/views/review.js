@@ -114,6 +114,7 @@ export function renderReview(root, { data }, { practice }) {
     const firstTry = !failed.has(id);
 
     if (known) {
+      store.addToDict(id, { auto: true });
       if (firstTry) {
         knewFirstTime += 1;
         if (!practice) store.reviewAnswer(id, true);

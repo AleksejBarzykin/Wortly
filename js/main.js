@@ -7,6 +7,9 @@ import { renderLesson } from './views/lesson.js';
 import { renderReview } from './views/review.js';
 import { renderReading } from './views/reading.js';
 import { renderSettings } from './views/settings.js';
+import { renderDictionary } from './views/dictionary.js';
+import { renderPuzzle } from './views/puzzle.js';
+import { renderArticles } from './views/articles.js';
 
 const root = document.getElementById('view');
 
@@ -17,6 +20,9 @@ const routes = {
   practice: (el, ctx) => renderReview(el, ctx, { practice: true }),
   read: renderReading,
   settings: renderSettings,
+  dict: renderDictionary,
+  puzzle: renderPuzzle,
+  articles: renderArticles,
 };
 
 let ctx = null;
@@ -28,6 +34,7 @@ function route() {
   cleanup = null;
   closeSheet();
   stopSpeaking();
+  document.getElementById('toast').hidden = true;
   const name = location.hash.replace(/^#\/?/, '').split('?')[0];
   const view = routes[name] || routes[''];
   root.innerHTML = '';

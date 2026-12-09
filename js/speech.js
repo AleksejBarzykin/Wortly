@@ -1,4 +1,5 @@
 // Озвучка через speechSynthesis. Голос подбирается по коду языка (de-DE).
+import { getSpeechRate } from './store.js';
 
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 const voices = new Map();
@@ -34,7 +35,7 @@ export function speak(text, lang, button = null) {
   u.lang = lang;
   const voice = pickVoice(lang);
   if (voice) u.voice = voice;
-  u.rate = 0.9;
+  u.rate = getSpeechRate();
   if (button) {
     activeButton = button;
     button.classList.add('speaking');

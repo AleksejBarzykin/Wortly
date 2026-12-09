@@ -1,7 +1,7 @@
 // Чтение: предложения, где все слова уже изучены, кроме одного нового.
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, genderClass, topbar, icons, openSheet } from '../ui.js';
+import { esc, plural, genderClass, topbar, icons, openSheet, dictButton, bindDictButtons } from '../ui.js';
 import { posLabel } from './lesson.js';
 
 export function renderReading(root, { data }) {
@@ -73,6 +73,8 @@ export function renderReading(root, { data }) {
     });
     root.querySelector('#prev').addEventListener('click', () => { index -= 1; showTr = false; render(); });
     root.querySelector('#next').addEventListener('click', () => {
+      // Предложение прочитано — новое слово отправляется в словарь.
+      store.addToDict(newId, { auto: true });
       if (index === items.length - 1) { location.hash = '#/'; return; }
       index += 1;
       showTr = false;
@@ -97,8 +99,10 @@ export function renderReading(root, { data }) {
           </div>
           <p class="sheet-tr">${esc(data.tr(w))}</p>
           <p class="sheet-pos">${esc(posLabel(w))}</p>
+          <div class="sheet-row-tools">${dictButton(w.id)}</div>
         </div>`).join('')}
       <button class="btn btn-ghost sheet-close" type="button" data-close>Закрыть</button>`);
+    bindDictButtons(sheet);
     const sayBtn = sheet.querySelector('#sheet-say');
     sayBtn.addEventListener('click', () => speak(surface, lang, sayBtn));
     speak(surface, lang, sayBtn);

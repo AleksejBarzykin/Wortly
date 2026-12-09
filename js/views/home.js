@@ -1,5 +1,7 @@
 import * as store from '../store.js';
-import { esc, icons, plural } from '../ui.js';
+import { esc, icons, plural, tabbar } from '../ui.js';
+import { puzzleSentences } from './puzzle.js';
+import { articleNouns } from './articles.js';
 
 export function renderHome(root, { data }) {
   const lesson = store.currentLesson(data.rankedIds);
@@ -53,6 +55,16 @@ export function renderHome(root, { data }) {
     readSub = 'Все предложения прочитаны — вы знаете все слова!';
   }
 
+  // --- Пазл и артикли ---
+  const puzzles = puzzleSentences(data, learned).length;
+  const puzzleSub = puzzles
+    ? `${puzzles} ${plural(puzzles, 'предложение', 'предложения', 'предложений')} из изученных слов`
+    : 'Откроется, когда будут изучены все слова хотя бы одного предложения';
+  const nouns = articleNouns(data, learned).length;
+  const articleSub = nouns
+    ? `der, die или das? ${nouns} ${plural(nouns, 'существительное', 'существительных', 'существительных')}`
+    : 'Откроется после первых изученных существительных';
+
   const streakText = streak.count > 0
     ? `${streak.count} ${plural(streak.count, 'день', 'дня', 'дней')} подряд`
     : 'Начните серию';
@@ -65,7 +77,6 @@ export function renderHome(root, { data }) {
         <span class="streak ${streak.today ? 'on' : ''}" title="${streak.today ? 'Сегодня уже занимались' : 'Позанимайтесь сегодня, чтобы продлить серию'}">
           ${icons.flame}<span>${streakText}</span>
         </span>
-        <a class="icon-btn" href="#/settings" aria-label="Настройки">${icons.gear}</a>
       </div>
     </header>
 
@@ -115,6 +126,20 @@ export function renderHome(root, { data }) {
         </div>
         ${readCta}
       </article>
+
+      <div class="tile-row">
+        <a class="mini-tile tile-puzzle ${puzzles ? '' : 'off'}" href="#/puzzle">
+          <span class="tile-icon">${icons.puzzle}</span>
+          <h2>Пазл</h2>
+          <p>${puzzleSub}</p>
+        </a>
+        <a class="mini-tile tile-articles ${nouns ? '' : 'off'}" href="#/articles">
+          <span class="tile-icon">${icons.article}</span>
+          <h2>Артикли</h2>
+          <p>${articleSub}</p>
+        </a>
+      </div>
     </nav>
+    ${tabbar('home')}
   `;
 }

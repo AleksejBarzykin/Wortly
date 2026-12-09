@@ -1,11 +1,14 @@
 import * as store from '../store.js';
-import { esc, plural, topbar, toast } from '../ui.js';
+import { esc, plural, toast, tabbar, icons } from '../ui.js';
+import { speak, canSpeak } from '../speech.js';
+
+const rateText = (r) => `${r.toFixed(1).replace('.', ',')}×`;
 
 export function renderSettings(root, { data }) {
   function render() {
     const size = store.getLessonSize();
     root.innerHTML = `
-      ${topbar('Настройки')}
+      <header class="dict-top"><h1 class="page-title">Настройки</h1></header>
 
       <section class="settings">
         <div class="setting">
@@ -17,6 +20,26 @@ export function renderSettings(root, { data }) {
             <button type="button" id="minus" aria-label="Меньше" ${size <= store.LESSON_MIN ? 'disabled' : ''}>−</button>
             <output id="size" aria-live="polite">${size}</output>
             <button type="button" id="plus" aria-label="Больше" ${size >= store.LESSON_MAX ? 'disabled' : ''}>+</button>
+          </div>
+        </div>
+
+        <div class="setting setting-col">
+          <div class="setting-head">
+            <div>
+              <h2>Скорость речи</h2>
+              <p>${canSpeak ? 'Как быстро произносятся слова и предложения.' : 'Озвучка недоступна в этом браузере.'}</p>
+            </div>
+            <output class="rate-out" id="rate-out">${rateText(store.getSpeechRate())}</output>
+          </div>
+          <div class="rate-row">
+            <span class="muted">🐢</span>
+            <input type="range" id="rate" min="${store.SPEECH_MIN}" max="${store.SPEECH_MAX}" step="0.1"
+              value="${store.getSpeechRate()}" aria-label="Скорость речи">
+            <span class="muted">🐇</span>
+          </div>
+          <div class="rate-tools">
+            <button class="chip" type="button" id="rate-test">${icons.speaker}<span>Послушать</span></button>
+            <button class="link" type="button" id="rate-reset">Обычная (${rateText(store.SPEECH_DEFAULT)})</button>
           </div>
         </div>
 
@@ -41,7 +64,25 @@ export function renderSettings(root, { data }) {
           </div>
           <button class="btn btn-no btn-sm" type="button" id="reset">Сбросить</button>
         </div>
-      </section>`;
+      </section>
+      ${tabbar('settings')}`;
+
+    const rate = root.querySelector('#rate');
+    const sample = () => {
+      const w = data.word('Tisch') || data.words.find((x) => x.pos === 'n') || data.words[0];
+      speak(`${data.spoken(w)}. ${data.examples(w)[0]?.text || ''}`, data.tts, root.querySelector('#rate-test'));
+    };
+    rate.addEventListener('input', () => {
+      store.setSpeechRate(Number(rate.value));
+      root.querySelector('#rate-out').textContent = rateText(store.getSpeechRate());
+    });
+    rate.addEventListener('change', sample);
+    root.querySelector('#rate-test').addEventListener('click', sample);
+    root.querySelector('#rate-reset').addEventListener('click', () => {
+      store.setSpeechRate(store.SPEECH_DEFAULT);
+      render();
+      sample();
+    });
 
     root.querySelector('#minus').addEventListener('click', () => { store.setLessonSize(size - 1); render(); });
     root.querySelector('#plus').addEventListener('click', () => { store.setLessonSize(size + 1); render(); });

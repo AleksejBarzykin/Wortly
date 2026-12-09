@@ -10,6 +10,11 @@ export const MASTERED = INTERVALS.length;
 export const LESSON_MIN = 3;
 export const LESSON_MAX = 10;
 
+/** Скорость речи: 1 — обычная. */
+export const SPEECH_MIN = 0.5;
+export const SPEECH_MAX = 1.5;
+export const SPEECH_DEFAULT = 0.9;
+
 // ---------- Даты (локальные, «YYYY-MM-DD») ----------
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -31,7 +36,7 @@ function fresh() {
   return {
     version: 2,
     lang: 'de',
-    settings: { lessonSize: 5 },
+    settings: { lessonSize: 5, speechRate: SPEECH_DEFAULT },
     streak: { last: null, count: 0 },
     langs: {},
   };
@@ -61,10 +66,10 @@ export function save() {
 
 export function resetAll() {
   const lang = state.lang;
-  const lessonSize = state.settings.lessonSize;
+  const settings = state.settings;
   state = fresh();
   state.lang = lang;
-  state.settings.lessonSize = lessonSize;
+  state.settings = { ...state.settings, ...settings };
   save();
 }
 
@@ -82,6 +87,17 @@ export function setLessonSize(n) {
   // Урок, который ещё не начат, пересобираем под новый размер.
   const ls = langState().lesson;
   if (ls && !ls.done && ls.date === today()) langState().lesson = null;
+  save();
+}
+
+export function getSpeechRate() {
+  const r = Number(state.settings.speechRate);
+  if (!Number.isFinite(r)) return SPEECH_DEFAULT;
+  return Math.min(SPEECH_MAX, Math.max(SPEECH_MIN, r));
+}
+
+export function setSpeechRate(r) {
+  state.settings.speechRate = Math.round(Math.min(SPEECH_MAX, Math.max(SPEECH_MIN, r)) * 10) / 10;
   save();
 }
 
@@ -202,4 +218,67 @@ export function streakInfo() {
   if (s.last === day) return { count: s.count, today: true };
   if (s.last === addDays(day, -1)) return { count: s.count, today: false };
   return { count: 0, today: false };
+}
+
+// ---------- Словарь ----------
+// dict: { id: время добавления (мс) }, dictOff: слова, убранные вручную, —
+// автоматически они больше не добавляются (только кнопкой «В словарь»).
+
+function dayToMs(key) {
+  if (!key) return Date.now();
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d, 12).getTime();
+}
+
+function dictState() {
+  const ls = langState();
+  if (!ls.dict) {
+    // Первый запуск после обновления: в словарь попадают все уже изученные слова.
+    ls.dict = {};
+    for (const [id, r] of Object.entries(ls.words)) ls.dict[id] = dayToMs(r.added);
+    save();
+  }
+  if (!ls.dictOff) ls.dictOff = {};
+  return ls;
+}
+
+export const inDict = (id) => Boolean(dictState().dict[id]);
+
+/** [{ id, at }] — все слова словаря. */
+export function dictEntries() {
+  return Object.entries(dictState().dict).map(([id, at]) => ({ id, at }));
+}
+
+/** Добавляет слово. auto — после правильного ответа (не возвращает убранные вручную). */
+export function addToDict(id, { auto = false } = {}) {
+  const ls = dictState();
+  if (ls.dict[id]) return false;
+  if (auto && ls.dictOff[id]) return false;
+  ls.dict[id] = Date.now();
+  delete ls.dictOff[id];
+  save();
+  return true;
+}
+
+export function removeFromDict(id) {
+  const ls = dictState();
+  delete ls.dict[id];
+  ls.dictOff[id] = true;
+  save();
+}
+
+// ---------- Артикли: слова с ошибками возвращаются чаще ----------
+
+export function articleScore(id) {
+  return langState().art?.[id] || 0;
+}
+
+export function articleAnswer(id, ok) {
+  const ls = langState();
+  if (!ls.art) ls.art = {};
+  const cur = ls.art[id] || 0;
+  const next = ok ? Math.max(0, cur - 1) : Math.min(6, cur + 2);
+  if (next) ls.art[id] = next;
+  else delete ls.art[id];
+  save();
 }

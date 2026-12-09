@@ -1,6 +1,6 @@
 import * as store from '../store.js';
 import { speak, canSpeak } from '../speech.js';
-import { esc, plural, speakButton, genderClass, topbar, icons } from '../ui.js';
+import { esc, plural, speakButton, genderClass, topbar, icons, labelHtml, dictButton, bindDictButtons } from '../ui.js';
 
 const POS = {
   pron: 'местоимение', v: 'глагол', conj: 'союз', part: 'частица', art: 'артикль', det: 'местоимение',
@@ -108,7 +108,10 @@ export function renderLesson(root, ctx) {
           ${w.article && !w.display ? `<span class="article ${genderClass(w)}">${w.article}</span>` : ''}
           <span class="wc-word ${genderClass(w)}">${esc(w.display || w.lemma)}</span>
         </div>
-        ${speakButton('speak-word', 'Произнести слово', 'speak-lg')}
+        <div class="wc-tools">
+          ${speakButton('speak-word', 'Произнести слово', 'speak-lg')}
+          ${dictButton(w.id)}
+        </div>
         <p class="wc-tr">${esc(data.tr(w))}</p>
         ${forms.length ? `<p class="wc-forms">${w.pos === 'n' ? 'Ещё формы' : 'Формы'}: <span lang="de">${esc(forms.join(', '))}</span></p>` : ''}
         ${examples.length ? `
@@ -130,6 +133,7 @@ export function renderLesson(root, ctx) {
       </div>`;
 
     root.querySelector('#speak-word').addEventListener('click', (e) => speak(data.spoken(w), lang, e.currentTarget));
+    bindDictButtons(root);
     root.querySelectorAll('[data-ex]').forEach((b) => {
       b.addEventListener('click', () => speak(examples[Number(b.dataset.ex)].text, lang, b));
     });
@@ -247,7 +251,8 @@ export function renderLesson(root, ctx) {
     if (result === 'ok') {
       solved += 1;
       queue.shift();
-      fb.innerHTML = `<p class="fb ok">${icons.check} Верно: <b lang="de">${esc(data.label(w))}</b></p>`;
+      store.addToDict(w.id, { auto: true });
+      fb.innerHTML = `<p class="fb ok">${icons.check} Верно: <b>${labelHtml(data, w)}</b></p>`;
       speak(data.spoken(w), lang);
       setTimeout(next, 1100);
       return;
@@ -257,7 +262,7 @@ export function renderLesson(root, ctx) {
     queue.push(queue.shift());
     fb.innerHTML = `
       <p class="fb bad">${result === 'article' ? 'Почти! Артикль другой.' : 'Неверно.'}
-        Правильно: <b lang="de">${esc(data.label(w))}</b></p>
+        Правильно: <b>${labelHtml(data, w)}</b></p>
       <button class="btn btn-primary" type="button" id="go-on">Дальше</button>`;
     speak(data.spoken(w), lang);
     root.querySelector('#go-on').addEventListener('click', next);
