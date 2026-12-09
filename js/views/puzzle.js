@@ -1,4 +1,4 @@
-// Пазл: предложение из изученных слов, слова перемешаны — собираем по порядку.
+// Пазл: сверху русское предложение, ниже пустые ячейки и перемешанные немецкие слова — собираем по порядку.
 import * as store from '../store.js';
 import { speak } from '../speech.js';
 import { esc, plural, topbar, icons } from '../ui.js';
@@ -43,10 +43,9 @@ export function renderPuzzle(root, ctx) {
 
   let pieces = []; // [{ text }] в перемешанном порядке
   let target = []; // правильный порядок слов
-  let placed = []; // индексы pieces в ответе
+  let slots = []; // ячейки ответа: индекс из pieces или null
   let wrongAt = new Set();
   let solved = false;
-  let showTr = false;
   let usedHelp = false;
 
   function setup() {
@@ -57,10 +56,9 @@ export function renderPuzzle(root, ctx) {
     // Не показываем слова сразу в правильном порядке.
     for (let tries = 0; tries < 5 && order.every((k, i) => target[k] === target[i]); tries++) order = shuffle(order);
     pieces = order.map((k) => ({ text: target[k] }));
-    placed = [];
+    slots = target.map(() => null);
     wrongAt = new Set();
     solved = false;
-    showTr = false;
     usedHelp = false;
   }
 
@@ -73,24 +71,26 @@ export function renderPuzzle(root, ctx) {
 
   function render() {
     const s = sentences[index];
-    const used = new Set(placed);
-    const full = placed.length === pieces.length;
+    const used = new Set(slots.filter((k) => k !== null));
     root.innerHTML = `
       ${topbar('Пазл', `<span class="step-count">${index + 1} / ${sentences.length}</span>`)}
       <div class="progress"><div class="progress-bar" style="width:${(index / sentences.length) * 100}%"></div></div>
 
       <section class="puzzle">
-        <p class="quiz-ask">${solved ? 'Готово!' : 'Соберите предложение'}</p>
-
-        <div class="pz-answer ${solved ? 'solved' : ''}" id="answer" aria-live="polite">
-          ${solved
-            ? `<p class="sentence" lang="de">${esc(s.text)}</p>`
-            : placed.length
-              ? placed.map((k, i) => `<button type="button" class="pz-tile ${wrongAt.has(i) ? 'wrong' : ''}" data-pos="${i}" lang="de">${esc(pieces[k].text)}</button>`).join('')
-              : '<span class="pz-placeholder">Нажимайте на слова по порядку</span>'}
+        <div class="pz-task">
+          <p class="quiz-ask">${solved ? 'Готово!' : 'Соберите по-немецки'}</p>
+          <p class="pz-ru">${esc(data.tr(s))}</p>
         </div>
 
-        ${wrongAt.size ? '<p class="fb bad">Есть ошибки. Нажмите на красные слова, чтобы вернуть их.</p>' : ''}
+        ${solved
+          ? `<div class="pz-answer solved" aria-live="polite"><p class="sentence" lang="de">${esc(s.text)}</p></div>`
+          : `<div class="pz-slots" id="answer" aria-live="polite">
+              ${slots.map((k, i) => k === null
+                ? `<span class="pz-slot" aria-label="Пустая ячейка ${i + 1}"></span>`
+                : `<button type="button" class="pz-tile pz-slot filled ${wrongAt.has(i) ? 'wrong' : ''}" data-pos="${i}" lang="de">${esc(pieces[k].text)}</button>`).join('')}
+            </div>`}
+
+        ${wrongAt.size ? '<p class="fb bad">Есть ошибки. Нажмите на красные слова, чтобы вернуть их, или возьмите подсказку.</p>' : ''}
 
         ${solved ? '' : `
           <div class="pz-pool">
@@ -98,39 +98,37 @@ export function renderPuzzle(root, ctx) {
           </div>`}
 
         <div class="read-tools">
-          <button class="chip" type="button" id="say" ${solved ? '' : 'hidden'}>${icons.speaker}<span>Озвучить</span></button>
-          <button class="chip ${showTr ? 'on' : ''}" type="button" id="tr" aria-expanded="${showTr}">Перевод</button>
-          ${solved ? '' : `<button class="chip" type="button" id="hint">${icons.bulb}<span>Подсказка</span></button>`}
+          ${solved
+            ? `<button class="chip" type="button" id="say">${icons.speaker}<span>Озвучить</span></button>`
+            : `<button class="chip" type="button" id="hint">${icons.bulb}<span>Подсказка</span></button>`}
         </div>
-        <p class="sentence-tr" id="tr-text" ${showTr ? '' : 'hidden'}>${esc(data.tr(s))}</p>
       </section>
 
       <div class="actions">
         ${solved
           ? `<button class="btn btn-primary" type="button" id="next">${index === sentences.length - 1 ? 'Готово' : 'Дальше'}</button>`
-          : `<button class="btn btn-ghost" type="button" id="clear" ${placed.length ? '' : 'disabled'}>Сбросить</button>
-             <button class="btn btn-primary" type="button" id="check" ${full ? '' : 'disabled'}>Проверить</button>`}
+          : `<button class="btn btn-ghost" type="button" id="clear" ${used.size ? '' : 'disabled'}>Сбросить</button>`}
       </div>`;
 
     root.querySelectorAll('.pz-pool .pz-tile').forEach((b) => {
       b.addEventListener('click', () => {
-        placed.push(Number(b.dataset.k));
+        const i = slots.indexOf(null);
+        if (i < 0) return;
+        slots[i] = Number(b.dataset.k);
         wrongAt.clear();
-        render();
+        afterChange();
       });
     });
-    root.querySelectorAll('.pz-answer .pz-tile').forEach((b) => {
+    root.querySelectorAll('.pz-slots .pz-tile').forEach((b) => {
       b.addEventListener('click', () => {
-        placed.splice(Number(b.dataset.pos), 1);
+        slots[Number(b.dataset.pos)] = null;
         wrongAt.clear();
         render();
       });
     });
-    root.querySelector('#tr').addEventListener('click', () => { showTr = !showTr; render(); });
-    root.querySelector('#say').addEventListener('click', (e) => speak(s.text, lang, e.currentTarget));
+    root.querySelector('#say')?.addEventListener('click', (e) => speak(s.text, lang, e.currentTarget));
     root.querySelector('#hint')?.addEventListener('click', hint);
-    root.querySelector('#clear')?.addEventListener('click', () => { placed = []; wrongAt.clear(); render(); });
-    root.querySelector('#check')?.addEventListener('click', check);
+    root.querySelector('#clear')?.addEventListener('click', () => { slots = slots.map(() => null); wrongAt.clear(); render(); });
     root.querySelector('#next')?.addEventListener('click', () => {
       if (index === sentences.length - 1) { finish(); return; }
       index += 1;
@@ -139,11 +137,12 @@ export function renderPuzzle(root, ctx) {
     });
   }
 
-  function check() {
-    wrongAt = new Set(placed.map((k, i) => (pieces[k].text === target[i] ? -1 : i)).filter((i) => i >= 0));
+  /** Когда все ячейки заполнены — проверяем сами. */
+  function afterChange() {
+    if (slots.includes(null)) { render(); return; }
+    wrongAt = new Set(slots.map((k, i) => (pieces[k].text === target[i] ? -1 : i)).filter((i) => i >= 0));
     if (wrongAt.size === 0) {
       solved = true;
-      showTr = true;
       if (!usedHelp) clean += 1;
       if (navigator.vibrate) navigator.vibrate(12);
       render();
@@ -155,19 +154,22 @@ export function renderPuzzle(root, ctx) {
     render();
   }
 
-  /** Подсказка: убирает неверный хвост ответа и ставит следующее правильное слово. */
+  /** Подсказка: ставит следующее правильное слово в первую ячейку, где его ещё нет. */
   function hint() {
     usedHelp = true;
-    let i = 0;
-    while (i < placed.length && pieces[placed[i]].text === target[i]) i += 1;
-    placed = placed.slice(0, i);
-    if (i < target.length) {
-      const used = new Set(placed);
-      const k = pieces.findIndex((p, j) => !used.has(j) && p.text === target[i]);
-      if (k >= 0) placed.push(k);
-    }
     wrongAt.clear();
-    render();
+    const i = slots.findIndex((k, j) => k === null || pieces[k].text !== target[j]);
+    if (i < 0) return;
+    slots[i] = null;
+    // Нужное слово: сначала свободное, иначе забираем из неверной ячейки.
+    const free = new Set(slots.filter((k) => k !== null));
+    let k = pieces.findIndex((p, j) => !free.has(j) && p.text === target[i]);
+    if (k < 0) {
+      const from = slots.findIndex((x, j) => x !== null && pieces[x].text === target[i] && pieces[x].text !== target[j]);
+      if (from >= 0) { k = slots[from]; slots[from] = null; }
+    }
+    if (k >= 0) slots[i] = k;
+    afterChange();
   }
 
   function finish() {

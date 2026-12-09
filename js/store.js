@@ -11,9 +11,11 @@ export const LESSON_MIN = 3;
 export const LESSON_MAX = 10;
 
 /** Скорость речи: 1 — обычная. */
-export const SPEECH_MIN = 0.5;
-export const SPEECH_MAX = 1.5;
-export const SPEECH_DEFAULT = 0.9;
+export const SPEECH_MIN = 0.4;
+export const SPEECH_MAX = 1.0;
+export const SPEECH_DEFAULT = 0.6;
+/** Версия шкалы скорости: при смене диапазона старое значение сбрасываем на новое по умолчанию. */
+const RATE_SCALE = 2;
 
 // ---------- Даты (локальные, «YYYY-MM-DD») ----------
 
@@ -36,7 +38,7 @@ function fresh() {
   return {
     version: 2,
     lang: 'de',
-    settings: { lessonSize: 5, speechRate: SPEECH_DEFAULT },
+    settings: { lessonSize: 5, speechRate: SPEECH_DEFAULT, rateScale: RATE_SCALE },
     streak: { last: null, count: 0 },
     langs: {},
   };
@@ -48,7 +50,13 @@ function load() {
     if (!raw) return fresh();
     const s = JSON.parse(raw);
     if (!s || s.version !== 2) return fresh();
-    return { ...fresh(), ...s, settings: { ...fresh().settings, ...s.settings } };
+    const settings = { ...fresh().settings, ...s.settings };
+    // Миграция: старая шкала 0,5–1,5 (по умолчанию 0,9) → новая 0,4–1,0 (по умолчанию 0,6).
+    if (s.settings?.rateScale !== RATE_SCALE) {
+      settings.speechRate = SPEECH_DEFAULT;
+      settings.rateScale = RATE_SCALE;
+    }
+    return { ...fresh(), ...s, settings };
   } catch {
     return fresh();
   }
@@ -63,6 +71,8 @@ export function save() {
     // Приватный режим Safari или переполнение — работаем без сохранения.
   }
 }
+
+try { if (localStorage.getItem(KEY)) save(); } catch { /* нет доступа к хранилищу */ } // закрепляем миграцию настроек
 
 export function resetAll() {
   const lang = state.lang;

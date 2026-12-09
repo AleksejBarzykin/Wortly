@@ -39,7 +39,7 @@ export function renderSettings(root, { data }) {
           </div>
           <div class="rate-tools">
             <button class="chip" type="button" id="rate-test">${icons.speaker}<span>Послушать</span></button>
-            <button class="link" type="button" id="rate-reset">Обычная (${rateText(store.SPEECH_DEFAULT)})</button>
+            <button class="link" type="button" id="rate-reset">По умолчанию (${rateText(store.SPEECH_DEFAULT)})</button>
           </div>
         </div>
 

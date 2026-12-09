@@ -1332,6 +1332,40 @@ body:has(.tabbar) .toast { bottom: calc(env(safe-area-inset-bottom) + 88px); }
 .pz-tile.wrong { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
 .pz-answer .pz-tile { background: var(--bg); }
 
+.pz-task {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.pz-task .quiz-ask { margin: 0 0 6px; }
+
+.pz-ru {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pz-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+span.pz-slot {
+  min-width: 64px;
+  min-height: 48px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+}
+
+.pz-slot.filled { background: var(--bg); }
+.pz-slot.filled.wrong { background: var(--warn-soft); }
+
 /* ---------- Артикли ---------- */
 
 .art-stage {
