@@ -1,6 +1,6 @@
 import * as store from '../store.js';
 import { speak, canSpeak } from '../speech.js';
-import { esc, plural, speakButton, genderClass, topbar, icons, labelHtml, dictButton, bindDictButtons } from '../ui.js';
+import { esc, plural, speakButton, genderClass, topbar, icons, labelHtml, dictButton, bindDictButtons, tl, ipaHtml } from '../ui.js';
 
 const POS = {
   pron: 'местоимение', v: 'глагол', conj: 'союз', part: 'частица', art: 'артикль', det: 'местоимение',
@@ -108,19 +108,20 @@ export function renderLesson(root, ctx) {
           ${w.article && !w.display ? `<span class="article ${genderClass(w)}">${w.article}</span>` : ''}
           <span class="wc-word ${genderClass(w)}">${esc(w.display || w.lemma)}</span>
         </div>
+        ${w.article ? '' : ipaHtml(w, 'p')}
         <div class="wc-tools">
           ${speakButton('speak-word', 'Произнести слово', 'speak-lg')}
           ${dictButton(w.id)}
         </div>
         <p class="wc-tr">${esc(data.tr(w))}</p>
-        ${forms.length ? `<p class="wc-forms">${w.pos === 'n' ? 'Ещё формы' : 'Формы'}: <span lang="de">${esc(forms.join(', '))}</span></p>` : ''}
+        ${forms.length ? `<p class="wc-forms">${w.pos === 'n' ? 'Ещё формы' : 'Формы'}: <span lang="${tl()}">${esc(forms.join(', '))}</span></p>` : ''}
         ${examples.length ? `
           <ul class="examples">
             ${examples.map((s, i) => `
               <li>
                 <button class="speak speak-sm" type="button" data-ex="${i}" aria-label="Произнести пример">${icons.speaker}</button>
                 <div>
-                  <p class="ex-de" lang="de">${highlightSentence(data, s, w.id)}</p>
+                  <p class="ex-de" lang="${tl()}">${highlightSentence(data, s, w.id)}</p>
                   <p class="ex-ru">${esc(data.tr(s))}</p>
                 </div>
               </li>`).join('')}
@@ -177,22 +178,22 @@ export function renderLesson(root, ctx) {
       <div class="progress"><div class="progress-bar" style="width:${(solved / words.length) * 100}%"></div></div>
 
       <section class="quiz">
-        <p class="quiz-ask">Как по-немецки?</p>
+        <p class="quiz-ask">Как ${esc(data.inName)}?</p>
         <p class="quiz-ru">${esc(data.tr(w))}</p>
 
         ${mode === 'choice' ? `
           <div class="options">
-            ${options.map((o) => `<button class="option" type="button" data-id="${esc(o.id)}" lang="de">${esc(data.label(o))}</button>`).join('')}
+            ${options.map((o) => `<button class="option" type="button" data-id="${esc(o.id)}" lang="${tl()}">${esc(data.label(o))}</button>`).join('')}
           </div>` : `
           <form class="answer-form" autocomplete="off">
-            <input class="answer-input" id="answer" type="text" lang="de" inputmode="text"
+            <input class="answer-input" id="answer" type="text" lang="${tl()}" inputmode="text"
               autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"
-              placeholder="${w.article ? 'например: der Hund' : 'Введите слово'}" aria-label="Ответ на немецком">
+              placeholder="${w.article ? 'например: der Hund' : 'Введите слово'}" aria-label="Ответ ${esc(data.inName)}">
             <button class="btn btn-primary" type="submit">Проверить</button>
           </form>
-          <p class="umlauts">
+          ${data.code === 'de' ? `<p class="umlauts">
             ${['ä', 'ö', 'ü', 'ß'].map((c) => `<button type="button" class="umlaut" data-char="${c}">${c}</button>`).join('')}
-          </p>`}
+          </p>` : ''}`}
 
         <div class="feedback" id="feedback" aria-live="polite"></div>
 
@@ -288,7 +289,7 @@ export function renderLesson(root, ctx) {
         <p>${mistakes === 0 ? 'Без единой ошибки!' : `Ошибок в проверке: ${mistakes}.`} Первое повторение — завтра.</p>
         <p class="streak-line">${icons.flame} ${streak.count} ${plural(streak.count, 'день', 'дня', 'дней')} подряд</p>
         <ul class="result-list">
-          ${words.map((w) => `<li><span lang="de" class="${genderClass(w)}">${esc(data.label(w))}</span><span>${esc(data.tr(w))}</span></li>`).join('')}
+          ${words.map((w) => `<li><span lang="${tl()}" class="${genderClass(w)}">${esc(data.label(w))}</span><span>${esc(data.tr(w))}</span></li>`).join('')}
         </ul>
       </section>
       <div class="actions">

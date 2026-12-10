@@ -1,7 +1,7 @@
 // Чтение: предложения, где все слова уже изучены, кроме одного нового.
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, genderClass, topbar, icons, openSheet, dictButton, bindDictButtons } from '../ui.js';
+import { esc, plural, genderClass, topbar, icons, openSheet, dictButton, bindDictButtons, tl } from '../ui.js';
 import { posLabel } from './lesson.js';
 
 export function renderReading(root, { data }) {
@@ -39,7 +39,7 @@ export function renderReading(root, { data }) {
 
       <article class="read-card">
         <p class="read-hint">Новое слово <span class="tok-new legend">выделено</span>. Нажмите на любое слово, чтобы увидеть перевод</p>
-        <p class="sentence" lang="de">${tokens.map((t, i) => {
+        <p class="sentence" lang="${tl()}">${tokens.map((t, i) => {
           if (!t.isWord) return esc(t.text);
           const isNew = t.lemmas.includes(newId);
           return `<button type="button" class="tok ${isNew ? 'tok-new' : ''}" data-i="${i}">${esc(t.text)}</button>`;
@@ -87,14 +87,14 @@ export function renderReading(root, { data }) {
     const surface = token.text;
     const sheet = openSheet(`
       <div class="sheet-head">
-        <span class="sheet-word" lang="de">${esc(surface)}</span>
+        <span class="sheet-word" lang="${tl()}">${esc(surface)}</span>
         <button class="speak" type="button" id="sheet-say" aria-label="Произнести">${icons.speaker}</button>
       </div>
       ${rows.length === 0 ? '<p class="sheet-tr">Имя собственное или название</p>' : rows.map((w) => `
         <div class="sheet-row">
           <div class="sheet-row-top">
             ${surface.toLowerCase() !== w.lemma.toLowerCase() ? `<span class="muted">${esc(surface)} →</span>` : ''}
-            <b lang="de" class="${genderClass(w)}">${esc(data.label(w))}</b>
+            <b lang="${tl()}" class="${genderClass(w)}">${esc(data.label(w))}</b>
             <span class="tag ${w.id === newId ? 'tag-new' : ''}">${w.id === newId ? 'новое слово' : 'изучено'}</span>
           </div>
           <p class="sheet-tr">${esc(data.tr(w))}</p>

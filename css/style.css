@@ -1928,3 +1928,59 @@ button.dl-item { width: 100%; border: 0; text-align: left; font: inherit; cursor
   font: 12px/1.45 ui-monospace, Menlo, monospace;
   white-space: pre-wrap;
 }
+
+/* ---------- Выбор языка и транскрипция (этап 7) ---------- */
+
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+.lang-btn {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lang-btn.on {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.ipa {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 18px;
+  font-family: "Lucida Sans Unicode", "Arial Unicode MS", var(--font);
+  text-align: center;
+}
+
+.ipa[hidden] {
+  display: none;
+}
+
+.sheet-head + .dw-body .ipa,
+.dw-body .ipa {
+  text-align: left;
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+/* Без «Артиклей» (английский) плитка «Говорим» остаётся одна в ряду — на всю ширину. */
+.tile-row > .mini-tile:only-child {
+  grid-column: 1 / -1;
+}

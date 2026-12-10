@@ -42,6 +42,16 @@ export function speakButton(id, label, extraClass = '') {
   return `<button class="speak ${extraClass}" type="button" ${id ? `id="${id}"` : ''} aria-label="${esc(label)}">${icons.speaker}</button>`;
 }
 
+// Код изучаемого языка для атрибута lang у слов и предложений (de, en).
+let targetLang = 'de';
+export const setTargetLang = (code) => { targetLang = code; };
+export const tl = () => targetLang;
+
+/** Транскрипция слова [ˈwɔːtər] — для языков без артиклей (английский). */
+export function ipaHtml(w, tag = 'span') {
+  return w && w.ipa ? `<${tag} class="ipa">[${esc(w.ipa)}]</${tag}>` : '';
+}
+
 /** Цветовой класс рода: g-der / g-die / g-das. */
 export function genderClass(w) {
   return w && w.article ? `g-${w.article}` : '';
@@ -49,7 +59,7 @@ export function genderClass(w) {
 
 /** Слово с артиклем, окрашенное по роду: <span class="g-der">der Tisch</span>. */
 export function labelHtml(data, w) {
-  return `<span lang="de" class="${genderClass(w)}">${esc(data.label(w))}</span>`;
+  return `<span lang="${targetLang}" class="${genderClass(w)}">${esc(data.label(w))}</span>`;
 }
 
 // ---------- Кнопка «В словарь» / «Убрать из словаря» ----------

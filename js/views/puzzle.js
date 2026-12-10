@@ -1,7 +1,7 @@
-// Пазл: сверху русское предложение, ниже пустые ячейки и перемешанные немецкие слова — собираем по порядку.
+// Пазл: сверху русское предложение, ниже пустые ячейки и перемешанные слова изучаемого языка — собираем по порядку.
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, topbar, icons } from '../ui.js';
+import { esc, plural, topbar, icons, tl } from '../ui.js';
 import { shuffle } from './lesson.js';
 
 const SESSION = 10;
@@ -78,23 +78,23 @@ export function renderPuzzle(root, ctx) {
 
       <section class="puzzle">
         <div class="pz-task">
-          <p class="quiz-ask">${solved ? 'Готово!' : 'Соберите по-немецки'}</p>
+          <p class="quiz-ask">${solved ? 'Готово!' : `Соберите ${esc(data.inName)}`}</p>
           <p class="pz-ru">${esc(data.tr(s))}</p>
         </div>
 
         ${solved
-          ? `<div class="pz-answer solved" aria-live="polite"><p class="sentence" lang="de">${esc(s.text)}</p></div>`
+          ? `<div class="pz-answer solved" aria-live="polite"><p class="sentence" lang="${tl()}">${esc(s.text)}</p></div>`
           : `<div class="pz-slots" id="answer" aria-live="polite">
               ${slots.map((k, i) => k === null
                 ? `<span class="pz-slot" aria-label="Пустая ячейка ${i + 1}"></span>`
-                : `<button type="button" class="pz-tile pz-slot filled ${wrongAt.has(i) ? 'wrong' : ''}" data-pos="${i}" lang="de">${esc(pieces[k].text)}</button>`).join('')}
+                : `<button type="button" class="pz-tile pz-slot filled ${wrongAt.has(i) ? 'wrong' : ''}" data-pos="${i}" lang="${tl()}">${esc(pieces[k].text)}</button>`).join('')}
             </div>`}
 
         ${wrongAt.size ? '<p class="fb bad">Есть ошибки. Нажмите на красные слова, чтобы вернуть их, или возьмите подсказку.</p>' : ''}
 
         ${solved ? '' : `
           <div class="pz-pool">
-            ${pieces.map((p, k) => `<button type="button" class="pz-tile ${used.has(k) ? 'used' : ''}" data-k="${k}" lang="de" ${used.has(k) ? 'disabled aria-hidden="true"' : ''}>${esc(p.text)}</button>`).join('')}
+            ${pieces.map((p, k) => `<button type="button" class="pz-tile ${used.has(k) ? 'used' : ''}" data-k="${k}" lang="${tl()}" ${used.has(k) ? 'disabled aria-hidden="true"' : ''}>${esc(p.text)}</button>`).join('')}
           </div>`}
 
         <div class="read-tools">

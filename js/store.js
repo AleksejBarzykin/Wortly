@@ -39,8 +39,8 @@ function fresh() {
     version: 2,
     lang: 'de',
     settings: { lessonSize: 5, speechRate: SPEECH_DEFAULT, rateScale: RATE_SCALE },
-    streak: { last: null, count: 0 },
     langs: {},
+    streakMigrated: true,
   };
 }
 
@@ -56,7 +56,16 @@ function load() {
       settings.speechRate = SPEECH_DEFAULT;
       settings.rateScale = RATE_SCALE;
     }
-    return { ...fresh(), ...s, settings };
+    const out = { ...fresh(), ...s, settings };
+    // Миграция (этап 7): серия дней была общей — теперь у каждого языка своя.
+    // Старая серия относится к немецкому (до этапа 7 другого языка не было).
+    if (!out.langs) out.langs = {};
+    if (s.streak && !s.streakMigrated) {
+      const de = out.langs.de || (out.langs.de = { words: {}, lesson: null });
+      if (!de.streak) de.streak = { ...s.streak };
+      out.streakMigrated = true;
+    }
+    return out;
   } catch {
     return fresh();
   }
@@ -74,18 +83,22 @@ export function save() {
 
 try { if (localStorage.getItem(KEY)) save(); } catch { /* нет доступа к хранилищу */ } // закрепляем миграцию настроек
 
+/** Сбрасывает прогресс только текущего языка: другие языки и настройки остаются. */
 export function resetAll() {
-  const lang = state.lang;
-  const settings = state.settings;
-  state = fresh();
-  state.lang = lang;
-  state.settings = { ...state.settings, ...settings };
+  delete state.langs[state.lang];
   save();
 }
 
 // ---------- Настройки ----------
 
 export const getLang = () => state.lang;
+
+/** Переключает изучаемый язык. У каждого языка свой прогресс в langs.<код>. */
+export function setLang(code) {
+  if (!code || state.lang === code) return;
+  state.lang = code;
+  save();
+}
 
 export function getLessonSize() {
   const n = Number(state.settings.lessonSize) || 5;
@@ -115,7 +128,9 @@ export function setSpeechRate(r) {
 
 function langState() {
   if (!state.langs[state.lang]) state.langs[state.lang] = { words: {}, lesson: null };
-  return state.langs[state.lang];
+  const ls = state.langs[state.lang];
+  if (!ls.words) ls.words = {};
+  return ls;
 }
 
 export const wordRecord = (id) => langState().words[id] || null;
@@ -212,9 +227,16 @@ export function startExtraLesson(rankedIds) {
 
 // ---------- Серия дней подряд ----------
 
+// Серия хранится в langs.<код>.streak — у каждого языка своя.
+function streakState() {
+  const ls = langState();
+  if (!ls.streak) ls.streak = { last: null, count: 0 };
+  return ls.streak;
+}
+
 export function markActive() {
   const day = today();
-  const s = state.streak;
+  const s = streakState();
   if (s.last === day) return save();
   s.count = s.last === addDays(day, -1) ? s.count + 1 : 1;
   s.last = day;
@@ -224,7 +246,7 @@ export function markActive() {
 /** Текущая серия: не обрывается, пока не закончился следующий день. */
 export function streakInfo() {
   const day = today();
-  const s = state.streak;
+  const s = state.langs[state.lang]?.streak || { last: null, count: 0 };
   if (s.last === day) return { count: s.count, today: true };
   if (s.last === addDays(day, -1)) return { count: s.count, today: false };
   return { count: 0, today: false };

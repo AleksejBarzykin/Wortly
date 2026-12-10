@@ -1,11 +1,12 @@
 // Мини-рассказы: список по уровням и чтение с озвучкой по предложениям и вопросами на понимание.
 import * as store from '../store.js';
 import { speak, stopSpeaking, canSpeak } from '../speech.js';
-import { esc, topbar, icons, plural, toast } from '../ui.js';
+import { esc, topbar, icons, plural, toast, tl } from '../ui.js';
 import { shuffle } from './lesson.js';
 import { wordSheet } from './dialogues.js';
 
-const WORD_RE = /[A-Za-zÄÖÜäöüß]+/g;
+// Должно совпадать с WORD_RE в tools/build_data.py (апостроф внутри слова: don't).
+const WORD_RE = /[A-Za-zÄÖÜäöüß]+(?:'[A-Za-z]+)*/g;
 /** Доля знакомых слов, после которой рассказ открывается. */
 export const STORY_READY = 0.9;
 /** Быстрый выбор скорости в рассказе. */
@@ -160,7 +161,7 @@ export function renderStory(root, ctx) {
           <div class="st-sent" data-i="${i}">
             <button class="st-say" type="button" data-say="${i}" aria-label="Послушать предложение ${i + 1}">${icons.speaker}</button>
             <div class="st-body">
-              <p class="st-de" lang="de">${tokensHtml(s)}</p>
+              <p class="st-de" lang="${tl()}">${tokensHtml(s)}</p>
               <p class="st-tr">${esc(data.tr(s))}</p>
             </div>
           </div>`).join('')}

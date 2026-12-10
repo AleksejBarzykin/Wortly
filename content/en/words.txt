@@ -1,0 +1,210 @@
+# Словарь английского: 200 частотных слов уровня A1. Порядок строк = порядок изучения.
+#
+# Формат: лемма | часть речи | перевод (ru) | /транскрипция/ | формы
+#   часть речи: pron, v, conj, part, art, det, adv, adj, prep, intj, num, n, n.pl (только мн. ч.)
+#   транскрипция: в косых чертах, американское произношение (озвучка en-US).
+#   формы: через запятую. У глаголов (-s, -ed, -ing) и существительных (мн. ч.)
+#          правильные формы добавляются автоматически; «=» в начале — только перечисленные формы.
+#   Одно написание — одна строка: «work» — и «работать», и «работа».
+
+@level A1
+I | pron | я | /aɪ/ | me
+you | pron | ты; вы; тебя, вас | /juː/
+he | pron | он | /hiː/ | him
+she | pron | она | /ʃiː/
+it | pron | оно, он, она (о предмете); это | /ɪt/
+we | pron | мы | /wiː/ | us
+they | pron | они | /ðeɪ/ | them
+be | v | быть, являться (am, is, are) | /biː/ | =am, is, are, was, were, been, being
+and | conj | и | /ænd/
+not | part | не | /nɑːt/
+yes | part | да | /jes/
+no | part | нет; никакой | /noʊ/
+the | art | определённый артикль (тот самый) | /ðə/
+a | art | неопределённый артикль (один, какой-то) | /ə/ | an
+this | pron | этот, эта, это | /ðɪs/ | =these
+that | pron | тот, та, то; что, который | /ðæt/ | =those
+here | adv | здесь, сюда; вот | /hɪr/
+there | adv | там, туда | /ðer/
+good | adj | хороший; добрый | /ɡʊd/ | =better, best
+very | adv | очень | /ˈveri/
+too | adv | тоже; слишком | /tuː/
+what | pron | что; какой | /wʌt/
+who | pron | кто | /huː/
+where | adv | где, куда | /wer/
+how | adv | как | /haʊ/
+my | det | мой, моя, моё | /maɪ/
+your | det | твой; ваш | /jʊr/
+his | det | его | /hɪz/
+her | det | её; ей | /hɝː/
+have | v | иметь (у меня есть) | /hæv/ | =has, had, having
+do | v | делать; вспомогательный глагол | /duː/ | =does, did, done, doing
+go | v | идти, ехать | /ɡoʊ/ | =goes, went, gone, going
+like | v | нравиться, любить | /laɪk/
+want | v | хотеть | /wɑːnt/
+can | v | мочь, уметь | /kæn/ | =could
+would | v | бы (I would like — я бы хотел) | /wʊd/ | =would
+eat | v | есть, кушать | /iːt/ | =eats, ate, eaten, eating
+drink | v | пить; напиток | /drɪŋk/ | =drinks, drank, drinking
+water | n | вода | /ˈwɑːtər/
+coffee | n | кофе | /ˈkɔːfi/
+tea | n | чай | /tiː/
+milk | n | молоко | /mɪlk/
+bread | n | хлеб | /bred/
+hello | intj | привет, здравствуйте | /həˈloʊ/
+please | adv | пожалуйста | /pliːz/
+thank | v | благодарить (thank you — спасибо) | /θæŋk/
+sorry | adj | извините; жаль | /ˈsɑːri/
+name | n | имя; название | /neɪm/
+man | n | мужчина | /mæn/ | men
+woman | n | женщина | /ˈwʊmən/ | women
+child | n | ребёнок | /tʃaɪld/ | children
+friend | n | друг, подруга | /frend/
+mother | n | мама, мать | /ˈmʌðər/
+father | n | папа, отец | /ˈfɑːðər/
+house | n | дом (здание) | /haʊs/
+home | n | дом (родной); домой, дома | /hoʊm/
+in | prep | в | /ɪn/
+on | prep | на | /ɑːn/
+at | prep | в, у, на (место, время) | /æt/
+to | prep | в, к (куда); частица перед глаголом | /tuː/
+from | prep | из, от | /frʌm/
+with | prep | с | /wɪð/
+for | prep | для; на (о времени) | /fɔːr/
+of | prep | (родительный падеж: чашка чего?) | /ʌv/
+now | adv | сейчас | /naʊ/
+today | adv | сегодня | /təˈdeɪ/
+tomorrow | adv | завтра | /təˈmɑːroʊ/
+big | adj | большой | /bɪɡ/ | bigger, biggest
+small | adj | маленький | /smɔːl/ | smaller
+new | adj | новый | /nuː/
+old | adj | старый | /oʊld/ | older
+nice | adj | милый, приятный | /naɪs/
+live | v | жить | /lɪv/
+work | v | работать; работа | /wɝːk/
+school | n | школа | /skuːl/
+book | n | книга | /bʊk/
+read | v | читать | /riːd/ | =reads, reading
+write | v | писать | /raɪt/ | =writes, wrote, written, writing
+speak | v | говорить (на языке) | /spiːk/ | =speaks, spoke, speaking
+English | n | английский язык; английский | /ˈɪŋɡlɪʃ/
+learn | v | учить, изучать | /lɝːn/
+day | n | день | /deɪ/
+morning | n | утро | /ˈmɔːrnɪŋ/
+evening | n | вечер | /ˈiːvnɪŋ/
+night | n | ночь | /naɪt/
+time | n | время; раз | /taɪm/
+one | num | один | /wʌn/
+two | num | два | /tuː/
+three | num | три | /θriː/
+cat | n | кошка, кот | /kæt/
+dog | n | собака | /dɔːɡ/
+family | n | семья | /ˈfæməli/
+brother | n | брат | /ˈbrʌðər/
+sister | n | сестра | /ˈsɪstər/
+car | n | машина, автомобиль | /kɑːr/
+city | n | город | /ˈsɪti/
+street | n | улица | /striːt/
+but | conj | но | /bʌt/
+or | conj | или | /ɔːr/
+because | conj | потому что | /bɪˈkɔːz/
+know | v | знать | /noʊ/ | =knows, knew, known, knowing
+think | v | думать | /θɪŋk/ | =thinks, thought, thinking
+need | v | нуждаться; нужно | /niːd/
+help | v | помогать; помощь | /help/
+look | v | смотреть; выглядеть | /lʊk/
+come | v | приходить, приезжать | /kʌm/ | =comes, came, coming
+see | v | видеть | /siː/ | =sees, saw, seen, seeing
+make | v | делать; готовить | /meɪk/ | =makes, made, making
+buy | v | покупать | /baɪ/ | =buys, bought, buying
+apple | n | яблоко | /ˈæpəl/
+egg | n | яйцо | /eɡ/
+food | n | еда | /fuːd/
+breakfast | n | завтрак | /ˈbrekfəst/
+dinner | n | ужин | /ˈdɪnər/
+hot | adj | горячий; жаркий | /hɑːt/
+cold | adj | холодный | /koʊld/
+beautiful | adj | красивый | /ˈbjuːtəfəl/
+happy | adj | счастливый, довольный | /ˈhæpi/
+tired | adj | уставший | /taɪərd/
+hungry | adj | голодный | /ˈhʌŋɡri/
+always | adv | всегда | /ˈɔːlweɪz/
+often | adv | часто | /ˈɔːfən/
+never | adv | никогда | /ˈnevər/
+again | adv | снова, ещё раз | /əˈɡen/
+well | adv | хорошо | /wel/
+all | det | все, весь | /ɔːl/
+some | det | немного, несколько | /sʌm/
+many | det | много (чего-то считаемого) | /ˈmeni/
+much | det | много (чего-то несчитаемого) | /mʌtʃ/
+our | det | наш | /ˈaʊər/
+their | det | их | /ðer/
+four | num | четыре | /fɔːr/
+five | num | пять | /faɪv/
+six | num | шесть | /sɪks/
+seven | num | семь | /ˈsevən/
+eight | num | восемь | /eɪt/
+nine | num | девять | /naɪn/
+ten | num | десять | /ten/
+sleep | v | спать; сон | /sliːp/ | =sleeps, slept, sleeping
+play | v | играть | /pleɪ/
+love | v | любить; любовь | /lʌv/
+listen | v | слушать | /ˈlɪsən/
+music | n | музыка | /ˈmjuːzɪk/
+phone | n | телефон | /foʊn/
+money | n | деньги | /ˈmʌni/
+shop | n | магазин | /ʃɑːp/
+bus | n | автобус | /bʌs/
+train | n | поезд | /treɪn/
+room | n | комната | /ruːm/
+table | n | стол | /ˈteɪbəl/
+door | n | дверь | /dɔːr/
+window | n | окно | /ˈwɪndoʊ/
+open | v | открывать; открытый | /ˈoʊpən/
+take | v | брать | /teɪk/ | =takes, took, taken, taking
+give | v | давать | /ɡɪv/ | =gives, gave, given, giving
+get | v | получать; добираться | /ɡet/ | =gets, got, getting
+say | v | говорить, сказать | /seɪ/ | =says, said, saying
+call | v | звонить; звать | /kɔːl/
+ask | v | спрашивать, просить | /æsk/
+wait | v | ждать | /weɪt/
+walk | v | гулять, идти пешком | /wɔːk/
+sit | v | сидеть | /sɪt/ | =sits, sat, sitting
+cook | v | готовить (еду) | /kʊk/
+understand | v | понимать | /ˌʌndərˈstænd/ | =understands, understood, understanding
+week | n | неделя | /wiːk/
+year | n | год | /jɪr/
+hour | n | час | /ˈaʊər/
+when | conj | когда | /wen/
+why | adv | почему | /waɪ/
+then | adv | потом, тогда | /ðen/
+only | adv | только | /ˈoʊnli/
+late | adj | поздний; поздно | /leɪt/
+early | adv | рано | /ˈɝːli/
+fast | adv | быстро; быстрый | /fæst/
+slowly | adv | медленно | /ˈsloʊli/
+red | adj | красный | /red/
+blue | adj | синий, голубой | /bluː/
+green | adj | зелёный | /ɡriːn/
+white | adj | белый | /waɪt/
+black | adj | чёрный | /blæk/
+boy | n | мальчик | /bɔɪ/
+girl | n | девочка, девушка | /ɡɝːl/
+teacher | n | учитель | /ˈtiːtʃər/
+doctor | n | врач | /ˈdɑːktər/
+people | n.pl | люди | /ˈpiːpəl/
+cup | n | чашка | /kʌp/
+cake | n | торт, пирожное | /keɪk/
+fish | n | рыба | /fɪʃ/
+juice | n | сок | /dʒuːs/
+bed | n | кровать | /bed/
+kitchen | n | кухня | /ˈkɪtʃɪn/
+park | n | парк | /pɑːrk/
+sun | n | солнце | /sʌn/
+rain | n | дождь; идёт дождь | /reɪn/
+weather | n | погода | /ˈweðər/
+ticket | n | билет | /ˈtɪkɪt/
+station | n | вокзал, станция | /ˈsteɪʃən/
+let | v | позволять (let's — давай) | /let/ | =lets, letting
+near | prep | рядом с, около | /nɪr/
+after | prep | после | /ˈæftər/

@@ -1,7 +1,7 @@
 // Словарь: слова, которые попали туда после правильных ответов или добавлены вручную.
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, genderClass, icons, openSheet, closeSheet, tabbar, bindDictButtons, dictButton } from '../ui.js';
+import { esc, plural, genderClass, icons, openSheet, closeSheet, tabbar, bindDictButtons, dictButton, tl, ipaHtml } from '../ui.js';
 import { posLabel, highlightSentence } from './lesson.js';
 
 // Запоминаем поиск и сортировку, пока приложение открыто.
@@ -49,7 +49,7 @@ export function renderDictionary(root, { data }) {
 
     <div class="search">
       ${icons.search}
-      <input id="q" type="search" placeholder="Поиск по-русски или по-немецки" aria-label="Поиск по словарю"
+      <input id="q" type="search" placeholder="Поиск по-русски или ${esc(data.inName)}" aria-label="Поиск по словарю"
         autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" value="${esc(query)}">
     </div>
 
@@ -63,7 +63,7 @@ export function renderDictionary(root, { data }) {
 
   const list = root.querySelector('#list');
   const input = root.querySelector('#q');
-  const collator = new Intl.Collator('de');
+  const collator = new Intl.Collator(data.code);
 
   function items() {
     return store.dictEntries()
@@ -108,7 +108,7 @@ export function renderDictionary(root, { data }) {
     list.innerHTML = rows.map(({ w }) => `
       <li>
         <button type="button" class="dict-row" data-id="${esc(w.id)}">
-          <span class="dict-de" lang="de">${w.article && !w.display ? `<span class="${genderClass(w)}">${esc(w.article)}</span> ` : ''}<b class="${genderClass(w)}">${esc(w.display || w.lemma)}</b></span>
+          <span class="dict-de" lang="${tl()}">${w.article && !w.display ? `<span class="${genderClass(w)}">${esc(w.article)}</span> ` : ''}<b class="${genderClass(w)}">${esc(w.display || w.lemma)}</b></span>
           <span class="dict-ru">${esc(data.tr(w))}</span>
           <span class="dict-due">${esc(nextReviewText(w.id).short)}</span>
         </button>
@@ -124,22 +124,23 @@ export function renderDictionary(root, { data }) {
     const review = nextReviewText(w.id);
     const sheet = openSheet(`
       <div class="sheet-head">
-        <div class="dw-head" lang="de">
+        <div class="dw-head" lang="${tl()}">
           ${w.article && !w.display ? `<span class="article ${genderClass(w)}">${esc(w.article)}</span>` : ''}
           <span class="sheet-word ${genderClass(w)}">${esc(w.display || w.lemma)}</span>
         </div>
         <button class="speak" type="button" id="sheet-say" aria-label="Произнести">${icons.speaker}</button>
       </div>
       <div class="dw-body">
+        ${w.article ? '' : ipaHtml(w, 'p')}
         <p class="sheet-tr">${esc(data.tr(w))}</p>
-        <p class="sheet-pos">${esc(posLabel(w))}${forms.length ? ` · <span lang="de">${esc(forms.join(', '))}</span>` : ''}</p>
+        <p class="sheet-pos">${esc(posLabel(w))}${forms.length ? ` · <span lang="${tl()}">${esc(forms.join(', '))}</span>` : ''}</p>
         ${examples.length ? `
           <ul class="examples">
             ${examples.map((s, i) => `
               <li>
                 <button class="speak speak-sm" type="button" data-ex="${i}" aria-label="Произнести пример">${icons.speaker}</button>
                 <div>
-                  <p class="ex-de" lang="de">${highlightSentence(data, s, w.id)}</p>
+                  <p class="ex-de" lang="${tl()}">${highlightSentence(data, s, w.id)}</p>
                   <p class="ex-ru">${esc(data.tr(s))}</p>
                 </div>
               </li>`).join('')}

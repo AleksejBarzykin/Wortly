@@ -1,0 +1,110 @@
+{
+  "code": "en",
+  "name": "Английский",
+  "tts": "en-US",
+  "voices": [
+    "en-US",
+    "en-GB"
+  ],
+  "articles": false,
+  "inName": "по-английски",
+  "morph": "en",
+  "levels": [
+    "A1",
+    "A2",
+    "B1"
+  ],
+  "contractions": {
+    "i'm": [
+      "I",
+      "be"
+    ],
+    "you're": [
+      "you",
+      "be"
+    ],
+    "he's": [
+      "he",
+      "be"
+    ],
+    "she's": [
+      "she",
+      "be"
+    ],
+    "it's": [
+      "it",
+      "be"
+    ],
+    "we're": [
+      "we",
+      "be"
+    ],
+    "they're": [
+      "they",
+      "be"
+    ],
+    "that's": [
+      "that",
+      "be"
+    ],
+    "what's": [
+      "what",
+      "be"
+    ],
+    "where's": [
+      "where",
+      "be"
+    ],
+    "don't": [
+      "do",
+      "not"
+    ],
+    "doesn't": [
+      "do",
+      "not"
+    ],
+    "didn't": [
+      "do",
+      "not"
+    ],
+    "isn't": [
+      "be",
+      "not"
+    ],
+    "aren't": [
+      "be",
+      "not"
+    ],
+    "can't": [
+      "can",
+      "not"
+    ],
+    "let's": [
+      "let",
+      "we"
+    ],
+    "i'd": [
+      "I",
+      "would"
+    ]
+  },
+  "names": [
+    "Tom",
+    "Anna",
+    "Sam",
+    "Kate",
+    "Ben",
+    "Emma",
+    "Lucy",
+    "Jack",
+    "Mike",
+    "Mary",
+    "Smith",
+    "Mr",
+    "Mrs",
+    "London",
+    "Paris",
+    "Moscow",
+    "Max"
+  ]
+}

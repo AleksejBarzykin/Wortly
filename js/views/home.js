@@ -1,12 +1,12 @@
 import * as store from '../store.js';
-import { esc, icons, plural, tabbar } from '../ui.js';
+import { esc, icons, plural, tabbar, toast } from '../ui.js';
 import { puzzleSentences } from './puzzle.js';
 import { articleNouns } from './articles.js';
 import { speakingSentences } from './speaking.js';
 import { levelProgress, dayText } from '../levels.js';
 import { storiesSummary } from './stories.js';
 
-export function renderHome(root, { data }) {
+export function renderHome(root, { data, switchLang }) {
   const lp = levelProgress(data);
   const lesson = store.currentLesson(data.rankedIds);
   const learned = store.learnedIds();
@@ -65,7 +65,7 @@ export function renderHome(root, { data }) {
   const puzzleSub = puzzles
     ? `${puzzles} ${plural(puzzles, 'предложение', 'предложения', 'предложений')} из изученных слов`
     : 'Откроется, когда будут изучены все слова хотя бы одного предложения';
-  const nouns = articleNouns(data, learned).length;
+  const nouns = data.hasArticles ? articleNouns(data, learned).length : 0;
   const articleSub = nouns
     ? `der, die или das? ${nouns} ${plural(nouns, 'существительное', 'существительных', 'существительных')}`
     : 'Откроется после первых изученных существительных';
@@ -76,6 +76,14 @@ export function renderHome(root, { data }) {
   const speakSub = speakCount
     ? `Скажите вслух: ${speakCount} ${plural(speakCount, 'предложение', 'предложения', 'предложений')}`
     : 'Откроется, когда будут изучены все слова хотя бы одного предложения';
+
+  // Без артиклей (английский) диалоги встают рядом с пазлом, а «Говорим» — во всю ширину.
+  const dialogTile = `
+        <a class="mini-tile tile-dialogues" href="#/dialogues">
+          <span class="tile-icon">${icons.chat}</span>
+          <h2>Диалоги</h2>
+          <p>${esc(dialogSub)}</p>
+        </a>`;
 
   const streakText = streak.count > 0
     ? `${streak.count} ${plural(streak.count, 'день', 'дня', 'дней')} подряд`
@@ -95,12 +103,13 @@ export function renderHome(root, { data }) {
         <div class="tile-icon">${icons.check}</div>
         <div class="tile-body">
           <h2>Тест на уровень ${lp.next}</h2>
-          <p>${store.TEST_SIZE} вопросов: слова, артикли, пазл и понимание предложений. Нужно ${Math.round(store.TEST_PASS * 100)}% верных ответов.</p>
+          <p>${store.TEST_SIZE} вопросов: слова, ${data.hasArticles ? 'артикли, ' : ''}пазл и понимание предложений. Нужно ${Math.round(store.TEST_PASS * 100)}% верных ответов.</p>
         </div>
         <a class="tile-cta" href="#/test">Пройти тест</a>
       </article>` : '';
 
   root.innerHTML = `
+    ${langSwitch(data)}
     <header class="home-top">
       <h1 class="logo">Wortly</h1>
       <div class="home-actions">
@@ -178,19 +187,15 @@ export function renderHome(root, { data }) {
           <h2>Пазл</h2>
           <p>${puzzleSub}</p>
         </a>
-        <a class="mini-tile tile-articles ${nouns ? '' : 'off'}" href="#/articles">
+        ${data.hasArticles ? `<a class="mini-tile tile-articles ${nouns ? '' : 'off'}" href="#/articles">
           <span class="tile-icon">${icons.article}</span>
           <h2>Артикли</h2>
           <p>${articleSub}</p>
-        </a>
+        </a>` : dialogTile}
       </div>
 
       <div class="tile-row">
-        <a class="mini-tile tile-dialogues" href="#/dialogues">
-          <span class="tile-icon">${icons.chat}</span>
-          <h2>Диалоги</h2>
-          <p>${esc(dialogSub)}</p>
-        </a>
+        ${data.hasArticles ? dialogTile : ''}
         <a class="mini-tile tile-speak ${speakCount ? '' : 'off'}" href="#/speak">
           <span class="tile-icon">${icons.mic}</span>
           <h2>Говорим</h2>
@@ -200,6 +205,17 @@ export function renderHome(root, { data }) {
     </nav>
     ${tabbar('home')}
   `;
+  root.querySelectorAll('.lang-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.classList.contains('on')) return;
+      root.querySelectorAll('.lang-btn').forEach((x) => x.classList.toggle('on', x === b));
+      switchLang(b.dataset.lang).catch(() => {
+        toast('Не удалось загрузить язык. Проверьте интернет.');
+        root.querySelectorAll('.lang-btn').forEach((x) => x.classList.toggle('on', x.dataset.lang === data.code));
+      });
+    });
+  });
+
   // Рассказы грузятся отдельным файлом — подпись дописываем, когда он придёт.
   data.stories().then((list) => {
     const sub = root.querySelector('#stories-sub');
@@ -218,4 +234,14 @@ export function renderHome(root, { data }) {
       }
     }
   }).catch(() => {});
+}
+
+/** Переключатель «Немецкий / Английский». Выбор запоминается, у каждого языка свой прогресс. */
+function langSwitch(data) {
+  const list = data.languages || [];
+  if (list.length < 2) return '';
+  return `
+    <div class="lang-switch" role="group" aria-label="Изучаемый язык">
+      ${list.map((l) => `<button type="button" class="lang-btn ${l.code === data.code ? 'on' : ''}" data-lang="${esc(l.code)}" aria-pressed="${l.code === data.code}">${esc(l.name)}</button>`).join('')}
+    </div>`;
 }

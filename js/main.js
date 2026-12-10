@@ -1,7 +1,7 @@
 import { loadLanguage } from './data.js';
 import * as store from './store.js';
-import { closeSheet, esc } from './ui.js';
-import { stopSpeaking } from './speech.js';
+import { closeSheet, esc, setTargetLang } from './ui.js';
+import { stopSpeaking, setVoicePrefs } from './speech.js';
 import { renderHome } from './views/home.js';
 import { renderLesson } from './views/lesson.js';
 import { renderReview } from './views/review.js';
@@ -14,7 +14,7 @@ import { renderTest, renderLevel } from './views/test.js';
 import { renderDialogues, renderDialogue } from './views/dialogues.js';
 import { renderSpeaking } from './views/speaking.js';
 import { renderStories, renderStory } from './views/stories.js';
-import { stopListening } from './listen.js';
+import { stopListening, setListenLang } from './listen.js';
 
 const root = document.getElementById('view');
 
@@ -49,7 +49,8 @@ function route() {
   stopListening();
   document.getElementById('toast').hidden = true;
   const name = location.hash.replace(/^#\/?/, '').split('?')[0];
-  const view = routes[name] || routes[''];
+  // У языка без артиклей (английский) раздела «Артикли» нет.
+  const view = (name === 'articles' && !ctx.data.hasArticles) ? routes[''] : routes[name] || routes[''];
   root.innerHTML = '';
   root.dataset.view = name || 'home';
   window.scrollTo(0, 0);
@@ -58,11 +59,31 @@ function route() {
   cleanup = view(root, ctx);
 }
 
+/** Настраивает озвучку, распознавание и атрибуты lang под выбранный язык. */
+function useLanguage(data) {
+  setVoicePrefs(data.tts, data.voices);
+  setListenLang(data.code);
+  setTargetLang(data.code);
+  document.documentElement.dataset.lang = data.code;
+}
+
+/** Переключение языка на главном экране: свой прогресс, уровень, словарь и серия дней. */
+async function switchLang(code) {
+  if (!ctx || code === ctx.data.code) return;
+  const data = await loadLanguage(code);
+  store.setLang(data.code);
+  useLanguage(data);
+  ctx.data = data;
+  route();
+}
+
 async function boot() {
   try {
     const data = await loadLanguage(store.getLang());
+    useLanguage(data);
     ctx = {
       data,
+      switchLang,
       go: (path) => {
         const target = `#/${path}`;
         if (location.hash === target) route();

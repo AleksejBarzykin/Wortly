@@ -46,7 +46,7 @@ export function renderSettings(root, { data }) {
         <div class="setting">
           <div>
             <h2>Язык</h2>
-            <p>${esc(data.name)} · ${data.allWords.length} ${plural(data.allWords.length, 'слово', 'слова', 'слов')}, ${data.allSentences.length} ${plural(data.allSentences.length, 'предложение', 'предложения', 'предложений')}. Открыт уровень ${esc(data.openLevel)}.</p>
+            <p>Сейчас: ${esc(data.name)} · ${data.allWords.length} ${plural(data.allWords.length, 'слово', 'слова', 'слов')}, ${data.allSentences.length} ${plural(data.allSentences.length, 'предложение', 'предложения', 'предложений')}. Открыт уровень ${esc(data.openLevel)}. Сменить язык можно на главном экране.</p>
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export function renderSettings(root, { data }) {
         <div class="setting danger">
           <div>
             <h2>Сбросить прогресс</h2>
-            <p>Удалит изученные слова и серию дней на этом устройстве.</p>
+            <p>Удалит изученные слова и серию дней языка «${esc(data.name)}» на этом устройстве. Другой язык не изменится.</p>
           </div>
           <button class="btn btn-no btn-sm" type="button" id="reset">Сбросить</button>
         </div>
@@ -69,7 +69,7 @@ export function renderSettings(root, { data }) {
 
     const rate = root.querySelector('#rate');
     const sample = () => {
-      const w = data.word('Tisch') || data.words.find((x) => x.pos === 'n') || data.words[0];
+      const w = data.word('Tisch') || data.word('house') || data.words.find((x) => x.pos === 'n') || data.words[0];
       speak(`${data.spoken(w)}. ${data.examples(w)[0]?.text || ''}`, data.tts, root.querySelector('#rate-test'));
     };
     rate.addEventListener('input', () => {
@@ -87,7 +87,7 @@ export function renderSettings(root, { data }) {
     root.querySelector('#minus').addEventListener('click', () => { store.setLessonSize(size - 1); render(); });
     root.querySelector('#plus').addEventListener('click', () => { store.setLessonSize(size + 1); render(); });
     root.querySelector('#reset').addEventListener('click', () => {
-      if (!confirm('Сбросить весь прогресс? Это нельзя отменить.')) return;
+      if (!confirm(`Сбросить прогресс языка «${data.name}»? Это нельзя отменить.`)) return;
       store.resetAll();
       toast('Прогресс сброшен');
       render();

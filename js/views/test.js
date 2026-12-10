@@ -1,7 +1,7 @@
 // Уровни и тест на переход: 30 вопросов вперемешку (перевод, артикли, пазл, понимание предложения).
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, topbar, icons, labelHtml, speakButton, genderClass } from '../ui.js';
+import { esc, plural, topbar, icons, labelHtml, speakButton, genderClass, tl } from '../ui.js';
 import { shuffle } from './lesson.js';
 import { levelProgress, dayText } from '../levels.js';
 
@@ -65,7 +65,7 @@ export function renderLevel(root, { data }) {
         <ul>
           <li>Новые слова и предложения берутся только из открытых уровней. Начинаем с ${esc(data.levels[0])}.</li>
           <li>Слово выучено <b>прочно</b>, когда вы без ошибок прошли его повторение через 7 дней.</li>
-          <li>Когда прочно выучено ${pctReady}% слов уровня, открывается тест: ${store.TEST_SIZE} вопросов вперемешку — перевод слов, артикли, пазл и понимание предложений.</li>
+          <li>Когда прочно выучено ${pctReady}% слов уровня, открывается тест: ${store.TEST_SIZE} вопросов вперемешку — перевод слов, ${data.hasArticles ? 'артикли, ' : ''}пазл и понимание предложений.</li>
           <li>Нужно ${pctPass}% верных ответов. Сдали — открывается следующий уровень. Не сдали — слабые слова уйдут на повторение, а пересдать можно через ${store.TEST_RETRY_DAYS} дня.</li>
         </ul>
       </div>
@@ -232,13 +232,13 @@ export function renderTest(root, ctx) {
     root.innerHTML = `
       ${header()}
       <section class="quiz">
-        <p class="quiz-ask">${de ? 'Как переводится?' : 'Как по-немецки?'}</p>
+        <p class="quiz-ask">${de ? 'Как переводится?' : `Как ${esc(data.inName)}?`}</p>
         <div class="test-prompt">
-          <p class="quiz-ru" ${de ? 'lang="de"' : ''}>${de ? labelHtml(data, w) : esc(data.tr(w))}</p>
+          <p class="quiz-ru" ${de ? `lang="${tl()}"` : ''}>${de ? labelHtml(data, w) : esc(data.tr(w))}</p>
           ${de ? speakButton('say', 'Произнести слово') : ''}
         </div>
         <div class="options">
-          ${q.options.map((o) => `<button class="option" type="button" data-id="${esc(o.id)}" ${de ? '' : 'lang="de"'}>${esc(de ? data.tr(o) : data.label(o))}</button>`).join('')}
+          ${q.options.map((o) => `<button class="option" type="button" data-id="${esc(o.id)}" ${de ? '' : `lang="${tl()}"`}>${esc(de ? data.tr(o) : data.label(o))}</button>`).join('')}
         </div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>`;
@@ -264,11 +264,11 @@ export function renderTest(root, ctx) {
         <p class="quiz-ask">Какой артикль?</p>
         <div class="art-card" id="card">
           <span class="art-slot" id="slot" aria-hidden="true">?</span>
-          <span class="art-word" id="word" lang="de">${esc(w.lemma)}</span>
+          <span class="art-word" id="word" lang="${tl()}">${esc(w.lemma)}</span>
           <span class="art-tr">${esc(data.tr(w))}</span>
         </div>
         <div class="art-options">
-          ${ARTICLES.map((a) => `<button type="button" class="art-btn g-${a}" data-a="${a}" lang="de">${a}</button>`).join('')}
+          ${ARTICLES.map((a) => `<button type="button" class="art-btn g-${a}" data-a="${a}" lang="${tl()}">${a}</button>`).join('')}
         </div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>`;
@@ -317,12 +317,12 @@ export function renderTest(root, ctx) {
         <p class="sentence-tr">${esc(data.tr(s))}</p>
         <div class="pz-answer ${result === true ? 'solved' : ''}" aria-live="polite">
           ${placed.length
-            ? placed.map((k, i) => `<button type="button" class="pz-tile ${result === false && pieces[k] !== target[i] ? 'wrong' : ''}" data-pos="${i}" lang="de" ${result !== null ? 'disabled' : ''}>${esc(pieces[k])}</button>`).join('')
+            ? placed.map((k, i) => `<button type="button" class="pz-tile ${result === false && pieces[k] !== target[i] ? 'wrong' : ''}" data-pos="${i}" lang="${tl()}" ${result !== null ? 'disabled' : ''}>${esc(pieces[k])}</button>`).join('')
             : '<span class="pz-placeholder">Нажимайте на слова по порядку</span>'}
         </div>
         ${result === null ? `
           <div class="pz-pool">
-            ${pieces.map((p, k) => `<button type="button" class="pz-tile ${used.has(k) ? 'used' : ''}" data-k="${k}" lang="de" ${used.has(k) ? 'disabled aria-hidden="true"' : ''}>${esc(p)}</button>`).join('')}
+            ${pieces.map((p, k) => `<button type="button" class="pz-tile ${used.has(k) ? 'used' : ''}" data-k="${k}" lang="${tl()}" ${used.has(k) ? 'disabled aria-hidden="true"' : ''}>${esc(p)}</button>`).join('')}
           </div>` : ''}
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>
@@ -347,7 +347,7 @@ export function renderTest(root, ctx) {
       const ok = placed.every((k, i) => pieces[k] === target[i]);
       renderPuzzle(q, ok);
       speak(s.text, lang);
-      answered(ok, sentenceWeak(data, s, level), `<span lang="de">${esc(s.text)}</span>`);
+      answered(ok, sentenceWeak(data, s, level), `<span lang="${tl()}">${esc(s.text)}</span>`);
     });
   }
 
@@ -359,7 +359,7 @@ export function renderTest(root, ctx) {
       <section class="quiz">
         <p class="quiz-ask">Что значит это предложение?</p>
         <div class="test-prompt">
-          <p class="test-sentence" lang="de">${esc(s.text)}</p>
+          <p class="test-sentence" lang="${tl()}">${esc(s.text)}</p>
           ${speakButton('say', 'Произнести предложение')}
         </div>
         <div class="options">

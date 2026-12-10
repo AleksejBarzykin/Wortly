@@ -1,7 +1,7 @@
 // Артикли: существительное без артикля → выбрать der / die / das.
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, topbar, icons, genderClass, labelHtml } from '../ui.js';
+import { esc, plural, topbar, icons, genderClass, labelHtml, tl } from '../ui.js';
 
 const SESSION = 15;
 const ARTICLES = ['der', 'die', 'das'];
@@ -65,11 +65,11 @@ export function renderArticles(root, ctx) {
       <section class="art-stage">
         <div class="art-card" id="card">
           <span class="art-slot" id="slot" aria-hidden="true">?</span>
-          <span class="art-word" id="word" lang="de">${esc(w.lemma)}</span>
+          <span class="art-word" id="word" lang="${tl()}">${esc(w.lemma)}</span>
           <span class="art-tr">${esc(data.tr(w))}</span>
         </div>
         <div class="art-options">
-          ${ARTICLES.map((a) => `<button type="button" class="art-btn g-${a}" data-a="${a}" lang="de">${a}</button>`).join('')}
+          ${ARTICLES.map((a) => `<button type="button" class="art-btn g-${a}" data-a="${a}" lang="${tl()}">${a}</button>`).join('')}
         </div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>`;

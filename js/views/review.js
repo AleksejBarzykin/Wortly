@@ -1,7 +1,7 @@
 // Повторение: карточки из первой версии (слово → перевернуть → «Знаю» / «Не знаю»).
 import * as store from '../store.js';
 import { speak } from '../speech.js';
-import { esc, plural, speakButton, genderClass, topbar, icons } from '../ui.js';
+import { esc, plural, speakButton, genderClass, topbar, icons, tl } from '../ui.js';
 import { shuffle, highlightSentence } from './lesson.js';
 
 const PRACTICE_SIZE = 15;
@@ -42,15 +42,16 @@ export function renderReview(root, { data }, { practice }) {
         <div class="card-inner">
           <div class="face front">
             <span class="article" id="front-article"></span>
-            <span class="word" id="front-word" lang="de"></span>
+            <span class="word" id="front-word" lang="${tl()}"></span>
+            <span class="ipa" id="front-ipa"></span>
             <span class="hint">Нажмите, чтобы увидеть перевод</span>
             ${speakButton('speak-word', 'Произнести слово')}
           </div>
           <div class="face back">
-            <span class="de-small" id="back-de" lang="de"></span>
+            <span class="de-small" id="back-de" lang="${tl()}"></span>
             <span class="translation" id="back-translation"></span>
             <div class="example" id="back-example-box">
-              <p class="example-de" id="back-example" lang="de"></p>
+              <p class="example-de" id="back-example" lang="${tl()}"></p>
               <p class="example-ru" id="back-example-ru"></p>
             </div>
             ${speakButton('speak-example', 'Произнести пример')}
@@ -85,6 +86,9 @@ export function renderReview(root, { data }, { practice }) {
     el('front-article').className = `article ${g}`;
     el('front-word').textContent = w.display || w.lemma;
     el('front-word').className = `word ${g}`;
+    // Для языка без артиклей вместо артикля — транскрипция.
+    el('front-ipa').textContent = !w.article && w.ipa ? `[${w.ipa}]` : '';
+    el('front-ipa').hidden = !el('front-ipa').textContent;
     el('back-de').textContent = data.label(w);
     el('back-translation').textContent = data.tr(w);
     const ex = data.examples(w)[0];

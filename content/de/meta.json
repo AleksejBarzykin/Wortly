@@ -57,5 +57,10 @@
     "Moskau",
     "Müller",
     "Schmidt"
+  ],
+  "articles": true,
+  "inName": "по-немецки",
+  "voices": [
+    "de-DE"
   ]
 }

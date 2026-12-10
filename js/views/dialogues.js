@@ -1,11 +1,12 @@
 // Диалоги-сценки: собеседник говорит реплику, пользователь выбирает ответ из трёх или говорит его вслух.
 import * as store from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
-import { esc, topbar, icons, openSheet, genderClass, dictButton, bindDictButtons, plural } from '../ui.js';
+import { esc, topbar, icons, openSheet, genderClass, dictButton, bindDictButtons, plural, tl } from '../ui.js';
 import { posLabel, shuffle } from './lesson.js';
 import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle } from '../listen.js';
 
-const WORD_RE = /[A-Za-zÄÖÜäöüß]+/g;
+// Должно совпадать с WORD_RE в tools/build_data.py (апостроф внутри слова: don't).
+const WORD_RE = /[A-Za-zÄÖÜäöüß]+(?:'[A-Za-z]+)*/g;
 
 /** Список сценок по уровням. Закрытые уровни видны, но недоступны. */
 export function renderDialogues(root, { data }) {
@@ -92,12 +93,12 @@ export function renderDialogue(root, ctx) {
         <section class="chat" aria-live="polite">
           ${history.map((b, h) => `
             <div class="bubble ${b.who}">
-              <p class="bubble-text" lang="de">${lineHtml(b.line, h)}</p>
+              <p class="bubble-text" lang="${tl()}">${lineHtml(b.line, h)}</p>
               <div class="bubble-tools">
                 <button class="mini-chip say" type="button" data-say="${h}" aria-label="Озвучить">${icons.speaker}</button>
                 <button class="mini-chip ${showTr.has(h) ? 'on' : ''}" type="button" data-tr="${h}">Перевод реплики</button>
               </div>
-              ${b.voice ? `<p class="bubble-voice">${icons.mic}<span>Сказано вслух: ${b.voice.pct}% — <span class="marked" lang="de">${b.voice.html}</span></span></p>` : ''}
+              ${b.voice ? `<p class="bubble-voice">${icons.mic}<span>Сказано вслух: ${b.voice.pct}% — <span class="marked" lang="${tl()}">${b.voice.html}</span></span></p>` : ''}
               ${showTr.has(h) ? `<p class="bubble-tr">${esc(data.tr(b.line))}</p>` : ''}
             </div>`).join('')}
         </section>
@@ -107,7 +108,7 @@ export function renderDialogue(root, ctx) {
             <p class="quiz-ask">Ваш ответ</p>
             <div class="options">
               ${turn.answers.map((a, i) => `
-                <button class="option option-sm ${tried.has(i) ? 'wrong' : ''}" type="button" data-a="${i}" lang="de" ${tried.has(i) ? 'disabled' : ''}>
+                <button class="option option-sm ${tried.has(i) ? 'wrong' : ''}" type="button" data-a="${i}" lang="${tl()}" ${tried.has(i) ? 'disabled' : ''}>
                   ${esc(a.text)}
                   ${tried.has(i) ? `<small class="opt-tr">${esc(data.tr(a))} — не подходит</small>` : ''}
                 </button>`).join('')}
@@ -115,7 +116,7 @@ export function renderDialogue(root, ctx) {
             ${problem
               ? `<p class="voice-off">${icons.mic}<span>${esc(problem)}</span></p>`
               : `<button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening || isBusy() ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : isBusy() ? 'Подождите…' : 'Сказать ответ'}</span></button>
-                 ${listening && liveText ? `<p class="voice-live" lang="de">${esc(liveText)}</p>` : ''}
+                 ${listening && liveText ? `<p class="voice-live" lang="${tl()}">${esc(liveText)}</p>` : ''}
                  ${voiceNote ? `<div class="voice-note">${voiceNote}</div>` : ''}`}
           </section>` : ''}
 
@@ -220,8 +221,8 @@ export function renderDialogue(root, ctx) {
           if (top && top.m.pct >= 50 && (!second || top.m.pct - second.m.pct >= 15)) {
             const a = turn.answers[top.i];
             voiceNote = `
-              <p class="voice-heard">Распознано: «<span lang="de">${esc(top.m.heard)}</span>» — совпадение ${top.m.pct}%</p>
-              <p class="marked" lang="de">${markedHtml(a.text, top.m, esc)}</p>`;
+              <p class="voice-heard">Распознано: «<span lang="${tl()}">${esc(top.m.heard)}</span>» — совпадение ${top.m.pct}%</p>
+              <p class="marked" lang="${tl()}">${markedHtml(a.text, top.m, esc)}</p>`;
             if (a.ok) {
               answer(top.i, { pct: top.m.pct, html: markedHtml(a.text, top.m, esc) });
             } else {
@@ -274,7 +275,7 @@ export function wordSheet(data, surface, entry) {
       <div class="sheet-row">
         <div class="sheet-row-top">
           ${surface.toLowerCase() !== w.lemma.toLowerCase() ? `<span class="muted">${esc(surface)} →</span>` : ''}
-          <b lang="de" class="${genderClass(w)}">${esc(data.label(w))}</b>
+          <b lang="${tl()}" class="${genderClass(w)}">${esc(data.label(w))}</b>
           ${store.isLearned(w.id) ? '<span class="tag">изучено</span>' : ''}
         </div>
         <p class="sheet-tr">${esc(data.tr(w))}</p>
@@ -284,7 +285,7 @@ export function wordSheet(data, surface, entry) {
   }
   const sheet = openSheet(`
     <div class="sheet-head">
-      <span class="sheet-word" lang="de">${esc(surface)}</span>
+      <span class="sheet-word" lang="${tl()}">${esc(surface)}</span>
       <button class="speak" type="button" id="sheet-say" aria-label="Произнести">${icons.speaker}</button>
     </div>
     ${rows}

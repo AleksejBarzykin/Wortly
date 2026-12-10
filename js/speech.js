@@ -1,21 +1,33 @@
-// Озвучка через speechSynthesis. Голос подбирается по коду языка (de-DE).
+// Озвучка через speechSynthesis. Голос подбирается по коду языка (de-DE, en-US → запасной en-GB).
 import { getSpeechRate } from './store.js';
 
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 const voices = new Map();
+/** Запасные варианты голоса: { 'en-US': ['en-US', 'en-GB'] }. */
+const prefs = new Map();
 
 export const canSpeak = Boolean(synth);
+
+/** Порядок голосов для языка: сначала первый, если его нет на устройстве — следующий. */
+export function setVoicePrefs(lang, list) {
+  if (list && list.length) prefs.set(lang, list);
+  voices.delete(lang);
+}
+
+const norm = (code) => String(code || '').replace('_', '-').toLowerCase();
 
 function pickVoice(lang) {
   if (!synth) return null;
   if (voices.has(lang)) return voices.get(lang);
   const all = synth.getVoices();
   const base = lang.split('-')[0].toLowerCase();
-  const voice =
-    all.find((v) => v.lang === lang && v.localService) ||
-    all.find((v) => v.lang === lang) ||
-    all.find((v) => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(base)) ||
-    null;
+  let voice = null;
+  for (const want of prefs.get(lang) || [lang]) {
+    const w = norm(want);
+    voice = all.find((v) => norm(v.lang) === w && v.localService) || all.find((v) => norm(v.lang) === w);
+    if (voice) break;
+  }
+  if (!voice) voice = all.find((v) => norm(v.lang).startsWith(base)) || null;
   if (voice) voices.set(lang, voice);
   return voice;
 }
@@ -36,8 +48,8 @@ export function speak(text, lang, button = null, opts = {}) {
   synth.cancel();
   activeButton?.classList.remove('speaking');
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang;
   const voice = pickVoice(lang);
+  u.lang = voice ? voice.lang.replace('_', '-') : lang;
   if (voice) u.voice = voice;
   u.rate = opts.rate || getSpeechRate();
   const done = (ok) => {

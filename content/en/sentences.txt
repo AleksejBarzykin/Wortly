@@ -1,0 +1,781 @@
+# Простые английские предложения уровня A1: «английское предложение | перевод».
+# Базовые формы слов скрипт tools/build_data.py находит сам.
+# Неоднозначное слово: Word{lemma}; имена собственные перечислены в meta.json;
+# сокращения (I'm, don't, let's) — в meta.json → contractions.
+
+# --- Я, ты, он, она; быть ---
+I am here. | Я здесь.
+You are here. | Ты здесь.
+He is here. | Он здесь.
+She is here. | Она здесь.
+It is here. | Оно здесь.
+We are here. | Мы здесь.
+They are here. | Они здесь.
+I'm here. | Я здесь.
+He is there. | Он там.
+She is there. | Она там.
+We are there. | Мы там.
+They are there. | Они там.
+Is he here? | Он здесь?
+Is she there? | Она там?
+Are you here? | Ты здесь?
+Are they there? | Они там?
+I am not here. | Меня здесь нет.
+He is not there. | Его там нет.
+She isn't here. | Её здесь нет.
+They aren't here. | Их здесь нет.
+Yes, I am here. | Да, я здесь.
+No, he is not here. | Нет, его здесь нет.
+Yes, she is there. | Да, она там.
+No, they are not there. | Нет, их там нет.
+You and I are here. | Мы с тобой здесь.
+He and she are there. | Он и она там.
+It's here. | Это здесь.
+We're here. | Мы здесь.
+They're there. | Они там.
+You're here! | Ты здесь!
+He's there. | Он там.
+She's here. | Она здесь.
+
+# --- Это, тот ---
+This is good. | Это хорошо.
+That is good. | То хорошо.
+This is very good. | Это очень хорошо.
+That's very good. | Это очень хорошо.
+It is good. | Это хорошо.
+It's very good. | Это очень хорошо.
+This is not good. | Это нехорошо.
+That isn't good. | Это нехорошо.
+Is this good? | Это хорошо?
+Is that good? | Это хорошо?
+Yes, it is good. | Да, это хорошо.
+No, it is not good. | Нет, это нехорошо.
+This is here. | Это здесь.
+That is there. | То там.
+He is good. | Он хороший.
+She is very good. | Она очень хорошая.
+You are good too. | Ты тоже хороший.
+We are good too. | Мы тоже хорошие.
+It is too good. | Это слишком хорошо.
+
+# --- Что, кто, где, как ---
+What is this? | Что это?
+What is that? | Что то?
+What's this? | Что это?
+What's that? | Что это там?
+Who is this? | Кто это?
+Who is that? | Кто то?
+Who is he? | Кто он?
+Who is she? | Кто она?
+Who are you? | Кто ты?
+Who are they? | Кто они?
+Where is he? | Где он?
+Where is she? | Где она?
+Where are you? | Где ты?
+Where are they? | Где они?
+Where's he? | Где он?
+Where is it? | Где это?
+How are you? | Как дела?
+How is he? | Как он?
+How is she? | Как она?
+How are they? | Как они?
+I am good. | У меня всё хорошо.
+I'm very good. | У меня всё очень хорошо.
+Who is there? | Кто там?
+What is there? | Что там?
+
+# --- Мой, твой, его, её ---
+This is my book. | Это моя книга.
+That is your book. | Это твоя книга.
+This is his book. | Это его книга.
+This is her book. | Это её книга.
+My name is Anna. | Меня зовут Анна.
+My name is Tom. | Меня зовут Том.
+What is your name? | Как тебя зовут?
+What's your name? | Как тебя зовут?
+What is his name? | Как его зовут?
+What is her name? | Как её зовут?
+His name is Ben. | Его зовут Бен.
+Her name is Kate. | Её зовут Кейт.
+Your name is very nice. | У тебя очень красивое имя.
+Where is my book? | Где моя книга?
+Where is your book? | Где твоя книга?
+My book is here. | Моя книга здесь.
+Your book is there. | Твоя книга там.
+Is this your book? | Это твоя книга?
+Yes, this is my book. | Да, это моя книга.
+No, it is her book. | Нет, это её книга.
+
+# --- Иметь ---
+I have a book. | У меня есть книга.
+You have a book. | У тебя есть книга.
+He has a book. | У него есть книга.
+She has a dog. | У неё есть собака.
+We have a cat. | У нас есть кошка.
+They have a car. | У них есть машина.
+I have a new book. | У меня новая книга.
+Do you have a book? | У тебя есть книга?
+Do you have a dog? | У тебя есть собака?
+Does he have a car? | У него есть машина?
+Does she have a cat? | У неё есть кошка?
+Yes, I have a dog. | Да, у меня есть собака.
+No, I don't have a car. | Нет, у меня нет машины.
+He doesn't have a phone. | У него нет телефона.
+We don't have a car. | У нас нет машины.
+I have two cats. | У меня две кошки.
+She has three dogs. | У неё три собаки.
+They have two children. | У них двое детей.
+We have a big house. | У нас большой дом.
+I have a small room. | У меня маленькая комната.
+He has an old car. | У него старая машина.
+She has a new phone. | У неё новый телефон.
+I have no money. | У меня нет денег.
+Do you have money? | У тебя есть деньги?
+I have a brother. | У меня есть брат.
+I have a sister. | У меня есть сестра.
+She has two brothers. | У неё два брата.
+He has a sister and a brother. | У него есть сестра и брат.
+Do you have a sister? | У тебя есть сестра?
+We have time. | У нас есть время.
+I don't have time. | У меня нет времени.
+Do you have time today? | У тебя есть время сегодня?
+
+# --- Пить и есть ---
+I drink water. | Я пью воду.
+I drink coffee. | Я пью кофе.
+She drinks tea. | Она пьёт чай.
+He drinks milk. | Он пьёт молоко.
+We drink tea. | Мы пьём чай.
+They drink coffee. | Они пьют кофе.
+Do you drink coffee? | Ты пьёшь кофе?
+Do you drink tea? | Ты пьёшь чай?
+I don't drink coffee. | Я не пью кофе.
+She doesn't drink milk. | Она не пьёт молоко.
+I eat bread. | Я ем хлеб.
+He eats an apple. | Он ест яблоко.
+She eats an egg. | Она ест яйцо.
+We eat fish. | Мы едим рыбу.
+They eat cake. | Они едят торт.
+Do you eat fish? | Ты ешь рыбу?
+I don't eat fish. | Я не ем рыбу.
+The water is cold. | Вода холодная.
+The coffee is hot. | Кофе горячий.
+The tea is too hot. | Чай слишком горячий.
+The milk is cold. | Молоко холодное.
+The bread is good. | Хлеб хороший.
+The bread is very good. | Хлеб очень хороший.
+The cake is very good. | Торт очень вкусный.
+This cake is too big. | Этот торт слишком большой.
+The fish is good. | Рыба хорошая.
+I drink a cup of tea. | Я пью чашку чая.
+She drinks a cup of coffee. | Она пьёт чашку кофе.
+Two cups of coffee, please. | Две чашки кофе, пожалуйста.
+A cup of tea, please. | Чашку чая, пожалуйста.
+Water, please. | Воды, пожалуйста.
+Coffee with milk, please. | Кофе с молоком, пожалуйста.
+I drink coffee with milk. | Я пью кофе с молоком.
+I drink tea with milk. | Я пью чай с молоком.
+She drinks juice. | Она пьёт сок.
+The children drink juice. | Дети пьют сок.
+Apple juice, please. | Яблочный сок, пожалуйста.
+I eat two eggs. | Я ем два яйца.
+I eat an apple and an egg. | Я ем яблоко и яйцо.
+I like bread with fish. | Я люблю хлеб с рыбой.
+
+# --- Нравиться, хотеть ---
+I like coffee. | Я люблю кофе.
+I like tea. | Я люблю чай.
+She likes milk. | Она любит молоко.
+He likes cake. | Он любит торт.
+We like fish. | Мы любим рыбу.
+They like apples. | Они любят яблоки.
+Do you like coffee? | Ты любишь кофе?
+Do you like tea? | Ты любишь чай?
+Does she like fish? | Она любит рыбу?
+I don't like milk. | Я не люблю молоко.
+He doesn't like tea. | Он не любит чай.
+I like it. | Мне это нравится.
+I like this. | Мне это нравится.
+I like that too. | Мне то тоже нравится.
+I don't like it. | Мне это не нравится.
+Do you like it? | Тебе это нравится?
+I like you. | Ты мне нравишься.
+She likes him. | Он ей нравится.
+He likes her. | Она ему нравится.
+I want water. | Я хочу воды.
+I want coffee. | Я хочу кофе.
+She wants tea. | Она хочет чаю.
+He wants an apple. | Он хочет яблоко.
+We want cake. | Мы хотим торт.
+Do you want tea? | Хочешь чаю?
+Do you want coffee? | Хочешь кофе?
+I don't want milk. | Я не хочу молока.
+She doesn't want fish. | Она не хочет рыбу.
+I want a new phone. | Я хочу новый телефон.
+I want a big house. | Я хочу большой дом.
+He wants a car. | Он хочет машину.
+What do you want? | Что ты хочешь?
+I would like a coffee. | Я бы хотел кофе.
+I would like a cup of tea. | Я бы хотел чашку чая.
+I'd like water, please. | Мне воды, пожалуйста.
+I'd like an apple. | Я бы хотел яблоко.
+Would you like tea? | Хочешь чаю?
+Would you like coffee? | Не хотите кофе?
+What would you like? | Что бы вы хотели?
+We would like two cups of tea. | Мы бы хотели две чашки чая.
+
+# --- Привет, спасибо, извините ---
+Hello! | Привет!
+Hello, Anna! | Привет, Анна!
+Hello, how are you? | Привет, как дела?
+Hello, my name is Sam. | Здравствуйте, меня зовут Сэм.
+Thank you! | Спасибо!
+Thank you very much! | Большое спасибо!
+Thanks! | Спасибо!
+Thank you for the tea. | Спасибо за чай.
+Thank you for the cake. | Спасибо за торт.
+Thank you for your help. | Спасибо за помощь.
+Please help me. | Помоги мне, пожалуйста.
+Coffee, please. | Кофе, пожалуйста.
+I'm sorry. | Извините.
+I am very sorry. | Мне очень жаль.
+Sorry, I am late. | Извините, я опоздал.
+Sorry, I don't know. | Извините, я не знаю.
+Sorry, what is your name? | Извините, как вас зовут?
+Yes, please. | Да, пожалуйста.
+No, thank you. | Нет, спасибо.
+I am good, thank you. | У меня всё хорошо, спасибо.
+Very well, thank you. | Очень хорошо, спасибо.
+
+# --- Люди и семья ---
+This is my mother. | Это моя мама.
+This is my father. | Это мой папа.
+That is my brother. | Это мой брат.
+That is my sister. | Это моя сестра.
+This is my friend. | Это мой друг.
+She is my friend. | Она моя подруга.
+He is my friend. | Он мой друг.
+They are my friends. | Это мои друзья.
+My mother is a teacher. | Моя мама — учитель.
+My father is a doctor. | Мой папа — врач.
+Her mother is a doctor. | Её мама — врач.
+His father is a teacher. | Его папа — учитель.
+My sister is a teacher. | Моя сестра — учитель.
+My brother is a doctor. | Мой брат — врач.
+Is your father a doctor? | Твой папа врач?
+Is your mother a teacher? | Твоя мама учитель?
+The man is a doctor. | Этот мужчина — врач.
+The woman is a teacher. | Эта женщина — учитель.
+The man is old. | Мужчина старый.
+The woman is very nice. | Женщина очень милая.
+Who is that man? | Кто этот мужчина?
+Who is that woman? | Кто эта женщина?
+That man is my father. | Тот мужчина — мой папа.
+That woman is my mother. | Та женщина — моя мама.
+The child is small. | Ребёнок маленький.
+The children are here. | Дети здесь.
+Where are the children? | Где дети?
+The children are happy. | Дети счастливы.
+The boy is small. | Мальчик маленький.
+The girl is very nice. | Девочка очень милая.
+The boy and the girl are friends. | Мальчик и девочка — друзья.
+The girls are here. | Девочки здесь.
+The boys are there. | Мальчики там.
+Is that boy your brother? | Тот мальчик — твой брат?
+Is that girl your sister? | Та девочка — твоя сестра?
+The men are there. | Мужчины там.
+The women are here. | Женщины здесь.
+The people are nice. | Люди приятные.
+Many people are here. | Здесь много людей.
+All people are here. | Все люди здесь.
+My family is big. | У меня большая семья.
+Our family is small. | Наша семья маленькая.
+I love my family. | Я люблю свою семью.
+We love our children. | Мы любим наших детей.
+They love their children. | Они любят своих детей.
+This is our house. | Это наш дом.
+That is their house. | Это их дом.
+Their house is very big. | Их дом очень большой.
+Our house is small. | Наш дом маленький.
+Our friends are here. | Наши друзья здесь.
+Their children are very nice. | Их дети очень милые.
+I have many friends. | У меня много друзей.
+My friend is a doctor. | Мой друг — врач.
+The teacher is very good. | Учитель очень хороший.
+The doctor is here. | Врач здесь.
+Where is the doctor? | Где врач?
+Our teacher is nice. | Наш учитель милый.
+My friends are teachers. | Мои друзья — учителя.
+They are doctors. | Они врачи.
+
+# --- Дом ---
+This is my house. | Это мой дом.
+The house is big. | Дом большой.
+The house is old. | Дом старый.
+The house is new. | Дом новый.
+The house is very beautiful. | Дом очень красивый.
+My room is small. | Моя комната маленькая.
+Your room is big. | Твоя комната большая.
+This room is very nice. | Эта комната очень милая.
+The room is cold. | В комнате холодно.
+The room is too small. | Комната слишком маленькая.
+The kitchen is big. | Кухня большая.
+The kitchen is small. | Кухня маленькая.
+We are in the kitchen. | Мы на кухне.
+Mother is in the kitchen. | Мама на кухне.
+The cat is in the kitchen. | Кошка на кухне.
+The book is on the table. | Книга на столе.
+The phone is on the table. | Телефон на столе.
+The cup is on the table. | Чашка на столе.
+The apple is on the table. | Яблоко на столе.
+The bread is on the table. | Хлеб на столе.
+The cat is on the bed. | Кошка на кровати.
+The dog is on the bed. | Собака на кровати.
+The table is new. | Стол новый.
+The table is big. | Стол большой.
+The bed is new. | Кровать новая.
+The bed is small. | Кровать маленькая.
+The door is open. | Дверь открыта.
+The window is open. | Окно открыто.
+The window is big. | Окно большое.
+The door is red. | Дверь красная.
+Please open the door. | Открой, пожалуйста, дверь.
+Please open the window. | Открой, пожалуйста, окно.
+I open the window. | Я открываю окно.
+She opens the door. | Она открывает дверь.
+Can you open the window? | Можешь открыть окно?
+The shop is open. | Магазин открыт.
+Is the shop open? | Магазин открыт?
+I am at home. | Я дома.
+She is at home. | Она дома.
+We are at home. | Мы дома.
+Are you at home? | Ты дома?
+Is he at home? | Он дома?
+He is not at home. | Его нет дома.
+I go home. | Я иду домой.
+We go home. | Мы идём домой.
+She goes home. | Она идёт домой.
+They go home now. | Они сейчас идут домой.
+Let's go home. | Пойдём домой.
+
+# --- Животные ---
+I have a cat. | У меня есть кошка.
+The cat is black. | Кошка чёрная.
+The cat is white. | Кошка белая.
+The dog is big. | Собака большая.
+The dog is small. | Собака маленькая.
+The dog is old. | Собака старая.
+My dog is very nice. | Моя собака очень милая.
+Her cat is beautiful. | Её кошка красивая.
+The cat is hungry. | Кошка голодная.
+The dog is hungry. | Собака голодная.
+The cat sleeps. | Кошка спит.
+The dog sleeps on the bed. | Собака спит на кровати.
+The cat eats fish. | Кошка ест рыбу.
+The cat drinks milk. | Кошка пьёт молоко.
+The dog drinks water. | Собака пьёт воду.
+The cats are in the park. | Кошки в парке.
+I like cats. | Я люблю кошек.
+She likes dogs. | Она любит собак.
+Do you like dogs? | Ты любишь собак?
+I don't like cats. | Я не люблю кошек.
+The children play with the dog. | Дети играют с собакой.
+We walk with the dog. | Мы гуляем с собакой.
+
+# --- Жить, работать, учиться ---
+I live here. | Я живу здесь.
+I live in London. | Я живу в Лондоне.
+She lives in Paris. | Она живёт в Париже.
+He lives in Moscow. | Он живёт в Москве.
+We live in a big city. | Мы живём в большом городе.
+They live in a small city. | Они живут в маленьком городе.
+Where do you live? | Где ты живёшь?
+Where does she live? | Где она живёт?
+Where does he live? | Где он живёт?
+Do you live here? | Ты живёшь здесь?
+I don't live here. | Я не живу здесь.
+We live in an old house. | Мы живём в старом доме.
+They live near the park. | Они живут рядом с парком.
+I live near the station. | Я живу рядом с вокзалом.
+My friend lives near me. | Мой друг живёт рядом со мной.
+I live with my family. | Я живу с семьёй.
+She lives with her mother. | Она живёт с мамой.
+He lives with his brother. | Он живёт с братом.
+London is a big city. | Лондон — большой город.
+Paris is very beautiful. | Париж очень красивый.
+This city is beautiful. | Этот город красивый.
+The city is very old. | Город очень старый.
+I like this city. | Мне нравится этот город.
+This street is beautiful. | Эта улица красивая.
+My street is small. | Моя улица маленькая.
+Where is this street? | Где эта улица?
+The shop is on this street. | Магазин на этой улице.
+I work here. | Я работаю здесь.
+I work in a shop. | Я работаю в магазине.
+She works at school. | Она работает в школе.
+He works in London. | Он работает в Лондоне.
+My father works at home. | Мой папа работает дома.
+My mother works in the city. | Моя мама работает в городе.
+Where do you work? | Где ты работаешь?
+Where does she work? | Где она работает?
+Do you work today? | Ты сегодня работаешь?
+I don't work today. | Я сегодня не работаю.
+He works with children. | Он работает с детьми.
+I go to work. | Я иду на работу.
+She goes to work. | Она идёт на работу.
+He is at work. | Он на работе.
+I am at work now. | Я сейчас на работе.
+The work is new. | Работа новая.
+I like my work. | Мне нравится моя работа.
+The children go to school. | Дети идут в школу.
+I go to school. | Я хожу в школу.
+She goes to school. | Она ходит в школу.
+He is at school. | Он в школе.
+The school is new. | Школа новая.
+The school is near the park. | Школа рядом с парком.
+The school is big. | Школа большая.
+Our school is old. | Наша школа старая.
+I learn English. | Я учу английский.
+She learns English. | Она учит английский.
+We learn English at school. | Мы учим английский в школе.
+They learn English. | Они учат английский.
+Do you learn English? | Ты учишь английский?
+I learn English with my friend. | Я учу английский с другом.
+I speak English. | Я говорю по-английски.
+Do you speak English? | Вы говорите по-английски?
+She speaks English very well. | Она очень хорошо говорит по-английски.
+He doesn't speak English. | Он не говорит по-английски.
+I speak English slowly. | Я говорю по-английски медленно.
+Please speak slowly. | Говорите, пожалуйста, медленно.
+He speaks too fast. | Он говорит слишком быстро.
+I read a book. | Я читаю книгу.
+She reads a book. | Она читает книгу.
+He reads the book. | Он читает эту книгу.
+We read books. | Мы читаем книги.
+I like books. | Я люблю книги.
+I read English books. | Я читаю английские книги.
+Do you read books? | Ты читаешь книги?
+I read in the evening. | Я читаю вечером.
+This book is new. | Эта книга новая.
+That book is old. | Та книга старая.
+The book is very good. | Книга очень хорошая.
+I write a book. | Я пишу книгу.
+She writes with her friend. | Она пишет с подругой.
+He writes in English. | Он пишет по-английски.
+Can you write your name? | Можешь написать своё имя?
+Please write your name here. | Напишите, пожалуйста, здесь своё имя.
+I write my name. | Я пишу своё имя.
+I can read and write. | Я умею читать и писать.
+The child can read. | Ребёнок умеет читать.
+I can speak English. | Я умею говорить по-английски.
+Can you help me? | Можешь мне помочь?
+Can you speak slowly, please? | Можете говорить медленно, пожалуйста?
+I can't. | Я не могу.
+I can't speak English. | Я не умею говорить по-английски.
+She can't come today. | Она не может прийти сегодня.
+He can cook. | Он умеет готовить.
+We can go now. | Мы можем идти сейчас.
+Can we go home? | Можно нам домой?
+
+# --- Время: день, утро, вечер ---
+Today is a good day. | Сегодня хороший день.
+It is a beautiful day. | Прекрасный день.
+Have a nice day! | Хорошего дня!
+Good morning! | Доброе утро!
+Good evening! | Добрый вечер!
+Good night! | Спокойной ночи!
+Good morning, Mr Smith! | Доброе утро, мистер Смит!
+I drink coffee in the morning. | Утром я пью кофе.
+She drinks tea in the evening. | Вечером она пьёт чай.
+I read in the morning. | Я читаю по утрам.
+We eat fish in the evening. | Вечером мы едим рыбу.
+I work in the morning. | Утром я работаю.
+I sleep at night. | Ночью я сплю.
+The cat sleeps in the morning. | Утром кошка спит.
+The morning is cold. | Утро холодное.
+The night is very cold. | Ночь очень холодная.
+What time is it? | Который час?
+I have no time now. | У меня сейчас нет времени.
+It is time for breakfast. | Пора завтракать.
+It is time for dinner. | Пора ужинать.
+It's time to go. | Пора идти.
+It's time to sleep. | Пора спать.
+I eat breakfast at home. | Я завтракаю дома.
+We eat breakfast in the kitchen. | Мы завтракаем на кухне.
+Breakfast is on the table. | Завтрак на столе.
+Dinner is on the table. | Ужин на столе.
+I make breakfast. | Я готовлю завтрак.
+She makes dinner. | Она готовит ужин.
+My mother makes a cake. | Мама печёт торт.
+He makes coffee. | Он варит кофе.
+Can you make tea, please? | Можешь сделать чай, пожалуйста?
+We cook dinner at home. | Мы готовим ужин дома.
+I cook dinner. | Я готовлю ужин.
+My father cooks fish. | Папа готовит рыбу.
+He can't cook. | Он не умеет готовить.
+Do you like to cook? | Ты любишь готовить?
+I like to cook. | Я люблю готовить.
+The food is good. | Еда хорошая.
+The food is very good here. | Здесь очень хорошая еда.
+The food is cold. | Еда холодная.
+The food is hot. | Еда горячая.
+I need food. | Мне нужна еда.
+Dinner is at seven. | Ужин в семь.
+Breakfast is at eight. | Завтрак в восемь.
+I am hungry. | Я голоден.
+Are you hungry? | Ты голоден?
+We are very hungry. | Мы очень голодные.
+The children are hungry. | Дети голодные.
+I am not hungry. | Я не голоден.
+I am tired. | Я устал.
+She is very tired. | Она очень устала.
+Are you tired? | Ты устал?
+We are tired today. | Мы сегодня устали.
+He is tired after work. | Он устал после работы.
+I am tired and hungry. | Я устал и голоден.
+Tomorrow is a new day. | Завтра новый день.
+I work tomorrow. | Я работаю завтра.
+She comes tomorrow. | Она приходит завтра.
+See you tomorrow! | До завтра!
+Do you work tomorrow? | Ты завтра работаешь?
+We go to London tomorrow. | Завтра мы едем в Лондон.
+Today I am at home. | Сегодня я дома.
+Today we go to the park. | Сегодня мы идём в парк.
+I am late today. | Я сегодня опаздываю.
+He is late again. | Он опять опаздывает.
+It is late. | Уже поздно.
+It is very late now. | Сейчас очень поздно.
+I go to bed late. | Я ложусь спать поздно.
+I go to bed early. | Я ложусь спать рано.
+She comes home early. | Она приходит домой рано.
+We eat breakfast early. | Мы рано завтракаем.
+He works from morning to night. | Он работает с утра до ночи.
+I work from nine to five. | Я работаю с девяти до пяти.
+I sleep eight hours. | Я сплю восемь часов.
+I have one hour. | У меня есть один час.
+We have two hours. | У нас есть два часа.
+I wait one hour. | Я жду один час.
+One week is seven days. | В неделе семь дней.
+I am here for a week. | Я здесь на неделю.
+We are in London for two weeks. | Мы в Лондоне на две недели.
+I work five days a week. | Я работаю пять дней в неделю.
+I learn English for a year. | Я учу английский год.
+He is six years old. | Ему шесть лет.
+She is ten years old. | Ей десять лет.
+How old are you? | Сколько тебе лет?
+How old is your brother? | Сколько лет твоему брату?
+My sister is four years old. | Моей сестре четыре года.
+The boy is five years old. | Мальчику пять лет.
+The girl is nine years old. | Девочке девять лет.
+The dog is three years old. | Собаке три года.
+I have one brother and two sisters. | У меня один брат и две сестры.
+I have six eggs. | У меня шесть яиц.
+She buys ten eggs. | Она покупает десять яиц.
+We need four cups. | Нам нужно четыре чашки.
+They have five children. | У них пятеро детей.
+Seven days, seven nights. | Семь дней, семь ночей.
+I eat three apples a day. | Я съедаю три яблока в день.
+Eight people are here. | Здесь восемь человек.
+The train is at nine. | Поезд в девять.
+The bus is at ten. | Автобус в десять.
+
+# --- Но, или, потому что ---
+I like tea, but I don't like coffee. | Я люблю чай, но не люблю кофе.
+He is old, but he is happy. | Он старый, но счастливый.
+The house is small, but it is beautiful. | Дом маленький, но красивый.
+I want to go, but I am tired. | Я хочу пойти, но я устал.
+Tea or coffee? | Чай или кофе?
+Do you want tea or coffee? | Ты хочешь чай или кофе?
+Is it a cat or a dog? | Это кошка или собака?
+Is he a teacher or a doctor? | Он учитель или врач?
+Today or tomorrow? | Сегодня или завтра?
+I eat because I am hungry. | Я ем, потому что голоден.
+I sleep because I am tired. | Я сплю, потому что устал.
+She is happy because it is her day. | Она счастлива, потому что это её день.
+We are at home because it is cold. | Мы дома, потому что холодно.
+Why are you here? | Почему ты здесь?
+Why are you late? | Почему ты опоздал?
+Why is he tired? | Почему он устал?
+Why do you learn English? | Почему ты учишь английский?
+Why not? | Почему бы и нет?
+When do you work? | Когда ты работаешь?
+When is dinner? | Когда ужин?
+When does the train come? | Когда приходит поезд?
+I drink tea when I am tired. | Я пью чай, когда устаю.
+When I am hungry, I eat. | Когда я голоден, я ем.
+We eat, then we go. | Мы едим, потом идём.
+I eat breakfast, then I go to work. | Я завтракаю, потом иду на работу.
+Then we go home. | Потом мы идём домой.
+I have only one book. | У меня только одна книга.
+She drinks only water. | Она пьёт только воду.
+I only want tea. | Я хочу только чай.
+
+# --- Всегда, часто, никогда ---
+I always drink coffee. | Я всегда пью кофе.
+She is always late. | Она всегда опаздывает.
+He always helps me. | Он всегда мне помогает.
+We often go to the park. | Мы часто ходим в парк.
+I often read in the evening. | Я часто читаю вечером.
+Do you often cook? | Ты часто готовишь?
+I never drink milk. | Я никогда не пью молоко.
+He is never tired. | Он никогда не устаёт.
+She never eats fish. | Она никогда не ест рыбу.
+I am never late. | Я никогда не опаздываю.
+Please say it again. | Скажите это ещё раз, пожалуйста.
+Can you say that again? | Можешь повторить?
+Again? | Ещё раз?
+Thank you again! | Ещё раз спасибо!
+How much is the ticket? | Сколько стоит билет?
+How much money do you have? | Сколько у тебя денег?
+
+# --- Думать, знать, понимать ---
+I think it is nice. | Я думаю, это мило.
+I think he is at home. | Я думаю, он дома.
+I think it is good. | Я думаю, это хорошо.
+What do you think? | Что ты думаешь?
+I know. | Я знаю.
+I don't know. | Я не знаю.
+Do you know? | Ты знаешь?
+I know her. | Я её знаю.
+I know him. | Я его знаю.
+Do you know my brother? | Ты знаешь моего брата?
+I know where he lives. | Я знаю, где он живёт.
+Do you know where the station is? | Ты знаешь, где вокзал?
+I understand. | Я понимаю.
+I don't understand. | Я не понимаю.
+Do you understand me? | Ты меня понимаешь?
+I understand English. | Я понимаю английский.
+I don't understand you. | Я тебя не понимаю.
+She understands all. | Она всё понимает.
+Sorry, I don't understand. | Извините, я не понимаю.
+What do you say? | Что ты говоришь?
+What does he say? | Что он говорит?
+She says hello. | Она передаёт привет.
+He says no. | Он говорит «нет».
+Say it in English, please. | Скажи это по-английски, пожалуйста.
+
+# --- Смотреть, видеть, слушать ---
+Look! | Смотри!
+Look at the cat! | Посмотри на кошку!
+Look at me. | Посмотри на меня.
+She looks at the window. | Она смотрит в окно.
+You look tired. | Ты выглядишь уставшим.
+You look very nice today. | Ты сегодня очень хорошо выглядишь.
+I see a cat. | Я вижу кошку.
+I see the bus. | Я вижу автобус.
+Do you see the train? | Ты видишь поезд?
+I can't see. | Мне не видно.
+I see. | Понятно.
+I listen to music. | Я слушаю музыку.
+She listens to music in the evening. | Она слушает музыку вечером.
+Do you like music? | Ты любишь музыку?
+I love music. | Я обожаю музыку.
+This music is very beautiful. | Эта музыка очень красивая.
+Listen to me, please. | Послушай меня, пожалуйста.
+Listen! | Слушай!
+
+# --- Брать, давать, получать ---
+Take a cup. | Возьми чашку.
+Take the book, please. | Возьми книгу, пожалуйста.
+I take the bus. | Я еду на автобусе.
+We take the train. | Мы едем на поезде.
+She takes a cake. | Она берёт пирожное.
+Give me the book, please. | Дай мне, пожалуйста, книгу.
+Give me water, please. | Дай мне воды, пожалуйста.
+She gives him an apple. | Она даёт ему яблоко.
+I give her a book. | Я дарю ей книгу.
+I get a new phone. | Я получаю новый телефон.
+How do I get to the station? | Как мне добраться до вокзала?
+We get home late. | Мы добираемся домой поздно.
+Can I have some tea? | Можно мне немного чая?
+I want some water. | Я хочу немного воды.
+I buy some bread. | Я покупаю хлеб.
+Some people are here. | Здесь несколько человек.
+
+# --- Звонить, спрашивать, ждать, сидеть ---
+I call my mother. | Я звоню маме.
+She calls her friend. | Она звонит подруге.
+Call me tomorrow. | Позвони мне завтра.
+Please call a doctor! | Пожалуйста, вызовите врача!
+I ask the teacher. | Я спрашиваю учителя.
+Can I ask you? | Можно тебя спросить?
+He asks where the station is. | Он спрашивает, где вокзал.
+I wait for the bus. | Я жду автобус.
+We wait for the train. | Мы ждём поезд.
+Please wait here. | Подождите здесь, пожалуйста.
+Wait for me! | Подожди меня!
+I sit at the table. | Я сижу за столом.
+The cat sits on the table. | Кошка сидит на столе.
+We sit in the kitchen. | Мы сидим на кухне.
+Please sit here. | Садитесь сюда, пожалуйста.
+
+# --- Цвета, погода ---
+The car is red. | Машина красная.
+My car is blue. | Моя машина синяя.
+The door is green. | Дверь зелёная.
+The cup is white. | Чашка белая.
+The dog is black and white. | Собака чёрно-белая.
+I like blue. | Мне нравится синий.
+The apple is green. | Яблоко зелёное.
+The apple is red. | Яблоко красное.
+Her phone is black. | Её телефон чёрный.
+The weather is good today. | Сегодня хорошая погода.
+The weather is very nice. | Погода очень приятная.
+How is the weather? | Какая погода?
+The weather is cold. | Погода холодная.
+It is hot today. | Сегодня жарко.
+It is very cold today. | Сегодня очень холодно.
+The sun is hot. | Солнце жаркое.
+I see the sun. | Я вижу солнце.
+I like the sun. | Я люблю солнце.
+I don't like rain. | Я не люблю дождь.
+The rain is cold. | Дождь холодный.
+We sit at home because of the rain. | Мы сидим дома из-за дождя.
+
+# --- Город, транспорт, билеты ---
+Where is the station? | Где вокзал?
+The station is near here. | Вокзал рядом.
+The station is big. | Вокзал большой.
+I need a ticket. | Мне нужен билет.
+Two tickets, please. | Два билета, пожалуйста.
+One ticket to London, please. | Один билет до Лондона, пожалуйста.
+I have a ticket. | У меня есть билет.
+Where is my ticket? | Где мой билет?
+I buy a ticket. | Я покупаю билет.
+The train is fast. | Поезд быстрый.
+The bus goes slowly. | Автобус едет медленно.
+The bus is late. | Автобус опаздывает.
+The train is late again. | Поезд опять опаздывает.
+The bus comes at seven. | Автобус приходит в семь.
+Where is the bus? | Где автобус?
+We go to the station. | Мы идём на вокзал.
+I walk to school. | Я хожу в школу пешком.
+We walk in the park. | Мы гуляем в парке.
+They walk slowly. | Они идут медленно.
+I like to walk. | Я люблю гулять.
+The park is beautiful. | Парк красивый.
+The park is near my house. | Парк рядом с моим домом.
+Let's go to the park! | Пойдём в парк!
+Let's go! | Пойдём!
+Let's eat! | Давайте есть!
+I go to the shop. | Я иду в магазин.
+The shop is near the station. | Магазин рядом с вокзалом.
+I buy bread and milk. | Я покупаю хлеб и молоко.
+She buys apples. | Она покупает яблоки.
+He buys a new car. | Он покупает новую машину.
+I need money. | Мне нужны деньги.
+I need help. | Мне нужна помощь.
+Do you need help? | Тебе нужна помощь?
+I need a new phone. | Мне нужен новый телефон.
+I play with my children. | Я играю со своими детьми.
+The children play in the park. | Дети играют в парке.
+The boys play after school. | Мальчики играют после школы.
+After dinner we play. | После ужина мы играем.
+After work I go home. | После работы я иду домой.
+I come from Moscow. | Я из Москвы.
+Where are you from? | Откуда ты?
+She is from London. | Она из Лондона.
+He comes from Paris. | Он из Парижа.
+Come here, please! | Иди сюда, пожалуйста!
+Come with me. | Пойдём со мной.
+Can you come today? | Ты можешь прийти сегодня?

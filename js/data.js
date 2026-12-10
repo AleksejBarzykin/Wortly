@@ -1,13 +1,27 @@
 // Загрузка словаря и предложений выбранного языка, индексы для быстрого поиска.
 
-// Должно совпадать с WORD_RE в tools/build_data.py.
-const WORD_RE = /[A-Za-zÄÖÜäöüß]+/g;
+// Должно совпадать с WORD_RE в tools/build_data.py. Апостроф внутри слова — часть слова (don't).
+const WORD_RE = /[A-Za-zÄÖÜäöüß]+(?:'[A-Za-z]+)*/g;
+
+let registryPromise = null;
+
+/** Список языков из data/languages.json: [{ code, name, … }]. */
+export async function languageList() {
+  if (!registryPromise) registryPromise = fetchJson('data/languages.json').catch((err) => { registryPromise = null; throw err; });
+  return registryPromise;
+}
+
+const loaded = new Map();
 
 export async function loadLanguage(code) {
-  const registry = await fetchJson('data/languages.json');
+  const registry = await languageList();
   const meta = registry.languages.find((l) => l.code === code) || registry.languages[0];
+  if (loaded.has(meta.code)) return loaded.get(meta.code);
   const [wordsFile, sentencesFile] = await Promise.all([fetchJson(meta.words), fetchJson(meta.sentences)]);
-  return new LanguageData(meta, registry.ui, wordsFile.words, sentencesFile.sentences);
+  const data = new LanguageData(meta, registry.ui, wordsFile.words, sentencesFile.sentences);
+  data.languages = registry.languages.map((l) => ({ code: l.code, name: l.name }));
+  loaded.set(meta.code, data);
+  return data;
 }
 
 async function fetchJson(url) {
@@ -21,6 +35,12 @@ export class LanguageData {
     this.code = meta.code;
     this.name = meta.name;
     this.tts = meta.tts;
+    /** Голоса озвучки по порядку предпочтения: en-US, если нет — en-GB. */
+    this.voices = meta.voices && meta.voices.length ? meta.voices : [meta.tts];
+    /** Есть ли у существительных артикли-роды (der/die/das). Без поля — как раньше, есть. */
+    this.hasArticles = meta.articles !== false;
+    /** «по-немецки», «по-английски». */
+    this.inName = meta.inName || `на языке «${meta.name}»`;
     this.dialoguesUrl = meta.dialogues || null;
     this.storiesUrl = meta.stories || null;
     this.ui = ui;

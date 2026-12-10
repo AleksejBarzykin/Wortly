@@ -1,9 +1,9 @@
-// «Говорим»: немецкое предложение из изученных слов — послушать и сказать вслух.
+// «Говорим»: предложение на изучаемом языке из изученных слов — послушать и сказать вслух.
 // Распознанные слова зелёные, пропущенные и неверные — красные, плюс процент совпадения.
 // Если распознавание недоступно — режим выбора: послушать и выбрать, что прозвучало.
 import * as store from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
-import { esc, plural, topbar, icons, openSheet } from '../ui.js';
+import { esc, plural, topbar, icons, openSheet, tl } from '../ui.js';
 import { shuffle } from './lesson.js';
 import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle, debugLog } from '../listen.js';
 
@@ -87,21 +87,21 @@ export function renderSpeaking(root, ctx) {
           <div class="options">
             ${options.map((o, i) => {
               const cls = picked === null ? '' : o === s ? 'correct' : i === picked ? 'wrong' : '';
-              return `<button class="option option-sm ${cls}" type="button" data-o="${i}" lang="de" ${picked !== null ? 'disabled' : ''}>${esc(o.text)}</button>`;
+              return `<button class="option option-sm ${cls}" type="button" data-o="${i}" lang="${tl()}" ${picked !== null ? 'disabled' : ''}>${esc(o.text)}</button>`;
             }).join('')}
           </div>
           ${picked !== null ? `<p class="sentence-tr">${esc(data.tr(s))}</p>` : ''}
         </section>` : `
         <section class="read-card speak-card">
-          <p class="sentence" lang="de">${result ? markedHtml(s.text, result, esc) : esc(s.text)}</p>
+          <p class="sentence" lang="${tl()}">${result ? markedHtml(s.text, result, esc) : esc(s.text)}</p>
           <p class="sentence-tr">${esc(data.tr(s))}</p>
           ${result ? `
             <div class="speak-score ${result.grade}">
               <span class="speak-pct">${result.pct}%</span>
               <span>${VERDICT[result.grade]}</span>
             </div>
-            <p class="voice-heard">Распознано: «<span lang="de">${esc(result.heard)}</span>»</p>` : ''}
-          ${listening && liveText ? `<p class="voice-live" lang="de">${esc(liveText)}</p>` : ''}
+            <p class="voice-heard">Распознано: «<span lang="${tl()}">${esc(result.heard)}</span>»</p>` : ''}
+          ${listening && liveText ? `<p class="voice-live" lang="${tl()}">${esc(liveText)}</p>` : ''}
           ${note ? `<p class="fb bad">${esc(note)}</p>` : ''}
           <div class="speak-tools">
             <button class="chip" type="button" id="say">${icons.speaker}<span>Послушать</span></button>

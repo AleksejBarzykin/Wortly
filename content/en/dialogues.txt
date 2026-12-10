@@ -1,0 +1,114 @@
+# Диалоги-сценки. Собирает tools/build_data.py → data/en/dialogues.json.
+#
+# === id | уровень | название | задача (что нужно сделать в сценке)
+# > реплика собеседника | перевод
+# + правильный ответ | перевод
+# - неверный ответ (не подходит по смыслу) | перевод
+# ~ слово = перевод        — перевод слова по нажатию, если его нет в словаре
+#                            (или в словаре другое значение). Строки «~» до первой
+#                            сценки действуют во всех сценках.
+# Последняя реплика собеседника без ответов — завершающая.
+
+~ hi = привет
+~ russia = Россия
+~ meet = встречать, знакомиться
+~ great = отлично, здорово
+~ bye = пока
+~ sugar = сахар
+~ anything = что-нибудь
+~ else = ещё (anything else — что-нибудь ещё?)
+~ dollars = доллары
+~ here's = вот (here's your… — вот ваш…)
+~ course = (of course — конечно)
+~ right = направо; правильный
+~ left = налево
+~ minutes = минуты
+~ ok = хорошо, ладно
+~ return = обратный (билет туда и обратно)
+~ platform = платформа
+~ far = далеко
+~ hmm = хм
+
+=== intro-a1 | A1 | Знакомство | Познакомьтесь с Кейт на курсах английского
+> Hi! I'm Kate. What's your name? | Привет! Я Кейт. Как тебя зовут?
++ Hello, my name is Max. | Привет, меня зовут Макс.
+- I drink tea. | Я пью чай.
+- The bus is late. | Автобус опаздывает.
+> Nice to meet you, Max! Where are you from? | Приятно познакомиться, Макс! Откуда ты?
++ I am from Russia. | Я из России.
+- I am at home. | Я дома.
+- No, thank you. | Нет, спасибо.
+> Why do you learn English? | Почему ты учишь английский?
++ I need English for my work. | Мне нужен английский для работы.
+- It is seven. | Сейчас семь.
+- I have a dog. | У меня есть собака.
+> Great! See you tomorrow! | Отлично! До завтра!
+
+=== cafe-a1 | A1 | В кафе | Закажите кофе и заплатите
+> Hello! What would you like? | Здравствуйте! Что желаете?
++ A coffee, please. | Кофе, пожалуйста.
+- My name is Anna. | Меня зовут Анна.
+- The station is there. | Вокзал там.
+> With milk and sugar? | С молоком и сахаром?
++ Only with milk, please. | Только с молоком, пожалуйста.
+- I am from Paris. | Я из Парижа.
+- Tomorrow at eight. | Завтра в восемь.
+> Anything else? We have a very good cake. | Что-нибудь ещё? У нас очень хороший торт.
++ No, thank you. How much is it? | Нет, спасибо. Сколько с меня?
+- Two tickets, please. | Два билета, пожалуйста.
+- Good night! | Спокойной ночи!
+> Three dollars, please. | Три доллара, пожалуйста.
++ Here you are. Thank you! | Вот, пожалуйста. Спасибо!
+- I am very tired. | Я очень устал.
+- Where is the park? | Где парк?
+
+=== shop-a1 | A1 | В магазине | Купите хлеб, молоко и яблоки
+> Hello! Can I help you? | Здравствуйте! Вам помочь?
++ Yes, please. I need bread and milk. | Да, пожалуйста. Мне нужны хлеб и молоко.
+- I live in London. | Я живу в Лондоне.
+- It is very late. | Уже очень поздно.
+> The bread is here. Anything else? | Хлеб здесь. Что-нибудь ещё?
++ Yes, some apples, please. | Да, немного яблок, пожалуйста.
+- My sister is a teacher. | Моя сестра — учитель.
+- I go to bed early. | Я рано ложусь спать.
+> Red or green? | Красные или зелёные?
++ Green, please. | Зелёные, пожалуйста.
+- Seven days. | Семь дней.
+- I am a doctor. | Я врач.
+> That's five dollars. | С вас пять долларов.
++ Here you are. | Вот, пожалуйста.
+- I don't like dogs. | Я не люблю собак.
+- Good morning! | Доброе утро!
+
+=== station-a1 | A1 | На вокзале | Купите билет на поезд до Лондона
+> Good morning! Where do you want to go? | Доброе утро! Куда вы хотите поехать?
++ To London, please. | В Лондон, пожалуйста.
+- I want a coffee. | Я хочу кофе.
+- My name is Tom. | Меня зовут Том.
+> One ticket or two? | Один билет или два?
++ One ticket, please. | Один билет, пожалуйста.
+- With milk, please. | С молоком, пожалуйста.
+- She is my sister. | Это моя сестра.
+> Ten dollars, please. | Десять долларов, пожалуйста.
++ Here you are. When is the train? | Вот, пожалуйста. Когда поезд?
+- I am hungry. | Я голоден.
+- The cat is black. | Кошка чёрная.
+> The train is at nine, on platform two. | Поезд в девять, на второй платформе.
++ Thank you very much! | Большое спасибо!
+- I don't like music. | Я не люблю музыку.
+- Is this your book? | Это твоя книга?
+
+=== way-a1 | A1 | Как пройти? | Узнайте, как дойти до парка
+> Hello! Can I help you? | Здравствуйте! Вам помочь?
++ Yes, please. Where is the park? | Да, пожалуйста. Где парк?
+- I drink tea in the morning. | Утром я пью чай.
+- I have two brothers. | У меня два брата.
+> The park? Go left, then right. | Парк? Идите налево, потом направо.
++ Sorry, I don't understand. Can you speak slowly, please? | Извините, я не понимаю. Можете говорить медленно, пожалуйста?
+- The weather is cold. | Погода холодная.
+- She is ten years old. | Ей десять лет.
+> Of course. Go left. Then go right. The park is near the school. | Конечно. Идите налево. Потом направо. Парк рядом со школой.
++ Thank you! Is it far? | Спасибо! Это далеко?
+- I like cake. | Я люблю торт.
+- Good night! | Спокойной ночи!
+> No, only five minutes. | Нет, всего пять минут.

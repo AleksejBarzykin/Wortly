@@ -29,8 +29,9 @@ OUT = ROOT / "data"
 UI_LANG = "ru"
 
 # То же выражение использует js/data.js, чтобы сопоставлять слова текста с map.
-WORD_RE = re.compile(r"[A-Za-zÄÖÜäöüß]+")
-TOKEN_RE = re.compile(r"([A-Za-zÄÖÜäöüß]+)(\{([^}]*)\})?")
+# Апостроф внутри слова — часть слова (don't, I'm): так английские сокращения остаются одним словом.
+WORD_RE = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:'[A-Za-z]+)*")
+TOKEN_RE = re.compile(r"([A-Za-zÄÖÜäöüß]+(?:'[A-Za-z]+)*)(\{([^}]*)\})?")
 
 ARTICLES = {"n.m": "der", "n.f": "die", "n.n": "das", "n.pl": "die"}
 ADJ_ENDINGS = ["e", "en", "er", "es", "em"]
@@ -48,7 +49,26 @@ def regular_present(inf):
     return {stem + "e", du, stem + e + "t", inf}
 
 
-def parse_words(path, levels):
+def english_forms(lemma, pos):
+    """Правильные формы английского слова: глагол — -s, -ed, -ing; существительное — мн. ч."""
+    def plural(w):
+        if re.search(r"(s|x|z|ch|sh)$", w):
+            return w + "es"
+        if re.search(r"[^aeiou]y$", w):
+            return w[:-1] + "ies"
+        return w + "s"
+    if pos == "v":
+        base = lemma[:-1] if lemma.endswith("e") else lemma
+        past = lemma + "d" if lemma.endswith("e") else (lemma[:-1] + "ied" if re.search(r"[^aeiou]y$", lemma) else lemma + "ed")
+        return {plural(lemma), past, base + "ing"}
+    if pos == "n":
+        return {plural(lemma)}
+    return set()
+
+
+def parse_words(path, levels, meta):
+    morph = meta.get("morph", "de")
+    use_articles = meta.get("articles", True)
     words = []
     seen = set()
     level = levels[0]
@@ -64,6 +84,9 @@ def parse_words(path, levels):
         parts = [p.strip() for p in line.split("|")]
         if len(parts) < 3:
             raise BuildError(f"{path.name}:{lineno}: нужно минимум 3 поля")
+        # Транскрипция — поле в косых чертах: | /ˈwɔːtər/ |
+        ipa = next((p[1:-1].strip() for p in parts[3:] if len(p) > 2 and p.startswith("/") and p.endswith("/")), None)
+        parts = parts[:3] + [p for p in parts[3:] if not (len(p) > 2 and p.startswith("/") and p.endswith("/"))]
         lemma, pos, ru = parts[:3]
         forms_raw = parts[3] if len(parts) > 3 else ""
         display = parts[4] if len(parts) > 4 and parts[4] else None
@@ -76,7 +99,9 @@ def parse_words(path, levels):
         explicit_only = forms_raw.startswith("=")
         listed = [f.strip() for f in forms_raw.lstrip("=").split(",") if f.strip()]
         forms = set(listed)
-        if not explicit_only:
+        if not explicit_only and morph == "en":
+            forms |= english_forms(lemma, pos.split(".")[0])
+        elif not explicit_only:
             if pos == "v":
                 forms |= regular_present(lemma)
             elif pos in ("adj", "det"):
@@ -91,7 +116,9 @@ def parse_words(path, levels):
             "level": level,
             "tr": {UI_LANG: ru},
         }
-        if pos in ARTICLES:
+        if ipa:
+            entry["ipa"] = ipa
+        if pos in ARTICLES and use_articles:
             entry["article"] = ARTICLES[pos]
         if pos == "n.pl":
             entry["plural"] = True
@@ -441,7 +468,7 @@ def build(lang):
     src = CONTENT / lang
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
     levels = meta.get("levels") or ["A1"]
-    words = parse_words(src / "words.txt", levels)
+    words = parse_words(src / "words.txt", levels, meta)
     ids = {w["id"] for w in words}
     index = build_form_index(words)
     word_level = {w["id"]: w["level"] for w in words}
@@ -467,6 +494,10 @@ def build(lang):
 
     entry = {"code": lang, "name": meta["name"], "tts": meta["tts"], "levels": levels,
              "words": f"data/{lang}/words.json", "sentences": f"data/{lang}/sentences.json"}
+    # Особенности языка для приложения: есть ли артикли-роды, как сказать «по-…», запасные голоса.
+    for key in ("articles", "inName", "short", "voices"):
+        if key in meta:
+            entry[key] = meta[key]
     if (src / "dialogues.txt").exists():
         dialogues = parse_dialogues(src / "dialogues.txt", index, meta, levels)
         (out / "dialogues.json").write_text(

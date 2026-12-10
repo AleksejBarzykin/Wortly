@@ -20,7 +20,7 @@ const MESSAGES = {
     : 'Распознавание речи выключено. На iPhone включите Диктовку: Настройки → Основные → Клавиатура → Включить диктовку. Пока отвечайте выбором.',
   'audio-capture': 'Микрофон не найден или занят другим приложением. Пока отвечайте выбором.',
   network: 'Нет связи с сервисом распознавания речи. Проверьте интернет. Пока отвечайте выбором.',
-  'language-not-supported': 'Распознавание немецкого языка недоступно на этом устройстве. Пока отвечайте выбором.',
+  'language-not-supported': 'Распознавание этого языка недоступно на этом устройстве. Пока отвечайте выбором.',
 };
 
 /** Ошибки, после которых пробовать снова в этом сеансе бессмысленно. */
@@ -205,11 +205,20 @@ export function stopListening() {
 
 // ---------- Сравнение ----------
 
+// Цифры от распознавания превращаем в слова изучаемого языка.
+let numLang = 'de';
+/** Язык сравнения: de или en. */
+export const setListenLang = (code) => { numLang = code; };
+
+const NUMBERS_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const TENS_EN = { 30: 'thirty', 40: 'forty', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety', 100: 'hundred' };
+
 const NUMBERS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn',
   'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig'];
 const TENS = { 30: 'dreißig', 40: 'vierzig', 50: 'fünfzig', 60: 'sechzig', 70: 'siebzig', 80: 'achtzig', 90: 'neunzig', 100: 'hundert' };
 
-/** Слова без регистра и знаков препинания; цифры от распознавания → немецкие слова. */
+/** Слова без регистра и знаков препинания; цифры от распознавания → слова языка. */
 export function normWords(text) {
   return String(text)
     .toLowerCase()
@@ -219,6 +228,7 @@ export function normWords(text) {
     .map((w) => {
       if (!/^\d+$/.test(w)) return w;
       const n = Number(w);
+      if (numLang === 'en') return NUMBERS_EN[n] || TENS_EN[n] || w;
       return NUMBERS[n] || TENS[n] || w;
     });
 }

@@ -12,8 +12,33 @@
       ],
       "words": "data/de/words.json",
       "sentences": "data/de/sentences.json",
+      "articles": true,
+      "inName": "по-немецки",
+      "voices": [
+        "de-DE"
+      ],
       "dialogues": "data/de/dialogues.json",
       "stories": "data/de/stories.json"
+    },
+    {
+      "code": "en",
+      "name": "Английский",
+      "tts": "en-US",
+      "levels": [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      "words": "data/en/words.json",
+      "sentences": "data/en/sentences.json",
+      "articles": false,
+      "inName": "по-английски",
+      "voices": [
+        "en-US",
+        "en-GB"
+      ],
+      "dialogues": "data/en/dialogues.json",
+      "stories": "data/en/stories.json"
     }
   ]
 }
