@@ -311,6 +311,198 @@ export function stopListening() {
   hardClose(me);
 }
 
+// ---------- Непрерывная сессия для «Говорим» ----------
+// На iPhone вторая сессия распознавания подряд получает тишину. Поэтому в «Говорим» одна сессия
+// (continuous) работает весь режим, а «Сказать» лишь открывает «окно приёма»: всё, что
+// распознано после нажатия, относится к текущему предложению. Пока окно закрыто — текст игнорируем.
+
+const WINDOW_PAUSE_MS = 1500; // пауза без новых слов — окно закрывается
+const WINDOW_EMPTY_MS = 8000; // в окне так и не появилось ни слова
+const words = (t) => String(t).trim().split(/\s+/).filter(Boolean);
+
+/**
+ * handlers: onLive(text) — текст в открытом окне; onWindow(alternatives[]) — окно закрылось
+ * (пустой массив — ничего не услышали); onError(message, fatal); onState() — изменилось состояние.
+ * Возвращает { start, openWindow, closeWindow, clear, pause, resume, destroy, state }.
+ */
+export function createStream(lang, handlers) {
+  let rec = null;
+  let destroyed = false;
+  let running = false;
+  let starting = false; // start() вызван, onstart ещё не пришёл
+  let restarts = 0; // автоперезапусков подряд (сбрасывается после удачного окна)
+  let needGesture = false; // старт без нажатия не разрешили — запустим по «Сказать»
+  let segments = []; // [{ final, alts[] }] — все результаты текущего экземпляра
+  let paused = false;
+  let win = null; // { baseCount, lastText, silence, empty }
+
+  const fullTop = () => segments.map((x) => x.alts[0] || '').join(' ').trim();
+
+  /** Варианты текста окна: весь текст сессии без первых baseCount слов. */
+  function windowAlternatives() {
+    if (!win) return [];
+    const top = words(fullTop()).slice(win.baseCount).join(' ');
+    const list = top ? [top] : [];
+    const last = segments[segments.length - 1];
+    if (last && last.alts.length > 1) {
+      const before = segments.slice(0, -1).map((x) => x.alts[0] || '').join(' ');
+      for (const alt of last.alts.slice(1)) {
+        const t = words(`${before} ${alt}`).slice(win.baseCount).join(' ');
+        if (t && !list.includes(t)) list.push(t);
+      }
+    }
+    return list;
+  }
+
+  function newInstance(why) {
+    if (destroyed) return;
+    segments = [];
+    if (win) win.baseCount = 0; // новый экземпляр — текст начинается заново
+    let r;
+    try {
+      r = new Recognition();
+    } catch {
+      blocked = 'unsupported';
+      handlers.onError(MESSAGES.unsupported, true);
+      return;
+    }
+    rec = r;
+    r.lang = lang;
+    r.continuous = true;
+    r.interimResults = true;
+    r.maxAlternatives = 5;
+    const mine = () => rec === r && !destroyed;
+    r.onstart = () => { logEvent('start'); if (mine()) { running = true; starting = false; handlers.onState?.(); } };
+    r.onaudiostart = () => logEvent('audiostart');
+    r.onspeechstart = () => logEvent('speechstart');
+    r.onspeechend = () => logEvent('speechend');
+    r.onresult = (e) => {
+      if (!mine()) return;
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        segments[i] = { final: res.isFinal, alts: Array.from(res).map((x) => x.transcript.trim()) };
+      }
+      segments.length = e.results.length;
+      const all = fullTop();
+      const tail = win ? words(all).slice(win.baseCount).join(' ') : '';
+      logEvent(`result${e.results[e.results.length - 1]?.isFinal ? ' (final)' : ''}: «${all.slice(-40)}»${win ? (paused ? ' [пауза]' : ` [окно: «${tail}»]`) : ' [окно закрыто — игнор]'}`);
+      if (!win) return;
+      if (paused) { win.baseCount = words(all).length; return; }
+      if (tail && tail !== win.lastText) {
+        win.lastText = tail;
+        handlers.onLive?.(win.prefix ? `${win.prefix} ${tail}` : tail);
+        clearTimeout(win.empty);
+        clearTimeout(win.silence);
+        win.silence = setTimeout(() => { logEvent('пауза 1,5 с — окно закрыто'); closeWindow(); }, WINDOW_PAUSE_MS);
+      }
+    };
+    r.onerror = (e) => {
+      const code = e.error || 'unknown';
+      logEvent(`error: ${code}`);
+      if (!mine()) return;
+      if ((code === 'not-allowed' || code === 'service-not-allowed') && !win && !needGesture && why === 'вход в режим') {
+        // Старт при входе не разрешили (нужно нажатие) — попробуем по кнопке «Сказать».
+        needGesture = true;
+        logEvent('старт без нажатия не разрешён — запущу по «Сказать»');
+        return;
+      }
+      if (FATAL.has(code)) {
+        blocked = code;
+        if (win) { clearTimeout(win.silence); clearTimeout(win.empty); win = null; }
+        handlers.onError(MESSAGES[code] || MESSAGES.unsupported, true);
+      }
+    };
+    r.onend = () => {
+      logEvent('end');
+      if (!mine()) return;
+      running = false;
+      starting = false;
+      if (blocked || needGesture) { handlers.onState?.(); return; }
+      // Текст, сказанный в открытое окно до конца сессии, не теряем: он станет началом окна.
+      if (win && win.lastText) {
+        win.prefix = win.prefix ? `${win.prefix} ${win.lastText}` : win.lastText;
+        win.lastText = '';
+      }
+      if (restarts < 1) {
+        restarts += 1;
+        logEvent('перезапуск');
+        newInstance('перезапуск');
+      } else {
+        logEvent('сессия закончилась снова — перезапущу по «Сказать»');
+        handlers.onState?.();
+      }
+    };
+    logEvent(`→ старт непрерывной сессии (${lang}) — ${why}`);
+    starting = true;
+    try {
+      r.start();
+    } catch (err) {
+      starting = false;
+      logEvent(`error: start() — ${err.message}`);
+    }
+  }
+
+  function closeWindow() {
+    if (!win) return;
+    clearTimeout(win.silence);
+    clearTimeout(win.empty);
+    let list = windowAlternatives();
+    if (win.prefix) list = list.length ? list.map((t) => `${win.prefix} ${t}`) : [win.prefix];
+    win = null;
+    if (list.length) restarts = 0;
+    logEvent(`окно: ${list.length ? `«${list[0]}»${list.length > 1 ? ` +${list.length - 1} вар.` : ''}` : 'пусто'}`);
+    handlers.onWindow(list);
+    handlers.onState?.();
+  }
+
+  return {
+    start() { newInstance('вход в режим'); },
+    /** «Сказать»: всё распознанное с этого момента — к текущему предложению. */
+    openWindow() {
+      if (destroyed || win) return;
+      if (paused) { stopSpeaking(); paused = false; logEvent('озвучка прервана — приём продолжен'); }
+      if ((!running && !starting) || needGesture) {
+        needGesture = false;
+        restarts = 0;
+        newInstance('по кнопке «Сказать»');
+      }
+      win = { baseCount: words(fullTop()).length, lastText: '', silence: null, empty: null };
+      win.empty = setTimeout(() => { logEvent(`окно: ${WINDOW_EMPTY_MS / 1000} с без слов`); closeWindow(); }, WINDOW_EMPTY_MS);
+      logEvent(`окно открыто (слов до него: ${win.baseCount})`);
+      handlers.onState?.();
+    },
+    /** «Готово»: закрыть окно сейчас. */
+    closeWindow() { if (win) { logEvent('«Готово» — окно закрыто'); closeWindow(); } },
+    /** «Дальше»: забыть накопленное, сессия продолжает работать. */
+    clear() {
+      if (win) { clearTimeout(win.silence); clearTimeout(win.empty); win = null; }
+      logEvent('«Дальше» — текст очищен');
+    },
+    /** На время озвучки не принимаем текст (чтобы не распознать свой же голос). */
+    pause() {
+      paused = true;
+      if (win) { win.baseCount = words(fullTop()).length; win.lastText = ''; clearTimeout(win.silence); }
+      logEvent('приём на паузе (озвучка)');
+    },
+    resume() {
+      if (!paused) return;
+      paused = false;
+      if (win) win.baseCount = words(fullTop()).length;
+      logEvent('приём продолжен');
+    },
+    destroy() {
+      destroyed = true;
+      if (win) { clearTimeout(win.silence); clearTimeout(win.empty); win = null; }
+      if (rec) { try { rec.abort(); } catch { /* */ } logEvent('выход из режима — abort()'); }
+      rec = null;
+    },
+    get state() { return { open: Boolean(win), running, paused }; },
+  };
+}
+
+/** Версия приложения для журнала. Поднимать вместе с CACHE в sw.js. */
+export const APP_VERSION = 'wortly-v12';
+
 // ---------- Сравнение ----------
 
 // Цифры от распознавания превращаем в слова изучаемого языка.

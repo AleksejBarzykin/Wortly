@@ -5,7 +5,7 @@ import * as store from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { esc, plural, topbar, icons, openSheet, tl } from '../ui.js';
 import { shuffle } from './lesson.js';
-import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle, debugLog, openMic, closeMic } from '../listen.js';
+import { listenProblem, bestMatch, markedHtml, debugLog, createStream, APP_VERSION } from '../listen.js';
 
 const VERDICT = {
   great: 'Отлично сказано!',
@@ -105,7 +105,9 @@ export function renderSpeaking(root, ctx) {
           ${note ? `<p class="fb bad">${esc(note)}</p>` : ''}
           <div class="speak-tools">
             <button class="chip" type="button" id="say">${icons.speaker}<span>Послушать</span></button>
-            <button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening || isBusy() ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : isBusy() ? 'Подождите…' : result ? 'Сказать ещё раз' : 'Сказать'}</span></button>
+            ${listening
+              ? `<button class="btn mic-btn on" type="button" id="done">${icons.mic}<span>Слушаю… «Готово»</span></button>`
+              : `<button class="btn mic-btn" type="button" id="mic">${icons.mic}<span>${result ? 'Сказать ещё раз' : 'Сказать'}</span></button>`}
           </div>
         </section>`}
 
@@ -113,14 +115,15 @@ export function renderSpeaking(root, ctx) {
         <button class="btn ${done ? 'btn-primary' : 'btn-ghost'}" type="button" id="next">${last ? 'Готово' : done ? 'Дальше' : 'Пропустить'}</button>
       </div>`;
 
-    root.querySelector('#say').addEventListener('click', (e) => speak(s.text, lang, e.currentTarget));
+    root.querySelector('#say').addEventListener('click', (e) => listenTo(s.text, e.currentTarget));
     root.querySelector('#mic')?.addEventListener('click', toggleMic);
+    root.querySelector('#done')?.addEventListener('click', () => stream?.closeWindow());
     root.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => {
       picked = Number(b.dataset.o);
       item.choice = options[picked] === s;
       if (navigator.vibrate) navigator.vibrate(item.choice ? 12 : [10, 40, 10]);
       render();
-      speak(s.text, lang, root.querySelector('#say'));
+      listenTo(s.text, root.querySelector('#say'));
     }));
     root.querySelector('#next').addEventListener('click', next);
     // Временно: 5 нажатий на заголовок «Говорим» — журнал распознавания.
@@ -139,18 +142,62 @@ export function renderSpeaking(root, ctx) {
       <div class="sheet-head"><span class="sheet-word">Журнал распознавания</span></div>
       <pre class="debug-log">${lines.length ? esc(lines.join('\n')) : 'Пока пусто'}</pre>
       <p class="sheet-pos">${esc(navigator.userAgent)}</p>
+      <p class="sheet-pos" id="dbg-ver">Версия приложения: ${esc(APP_VERSION)}</p>
       <button class="btn btn-ghost sheet-close" type="button" data-close>Закрыть</button>`);
     sheet.querySelector('.debug-log').scrollTop = 1e6;
+    // Какая версия реально закэширована на телефоне.
+    caches?.keys().then((keys) => {
+      const el = sheet.querySelector('#dbg-ver');
+      if (el) el.textContent += ` · кэш: ${keys.filter((k) => k.startsWith('wortly')).join(', ') || 'нет'}`;
+    }).catch(() => {});
   }
 
-  // Микрофон держим открытым всё время режима, чтобы iPhone не переключал аудиосессию между попытками.
-  if (!listenProblem()) openMic();
+  // Одна непрерывная сессия распознавания на весь режим (на iPhone вторая сессия подряд глохнет).
+  let stream = null;
+  function startStream() {
+    if (stream || listenProblem()) return;
+    const item = () => items[index];
+    stream = createStream(lang, {
+      onLive(text) {
+        liveText = text;
+        const live = root.querySelector('.voice-live');
+        if (live) live.textContent = text;
+        else render();
+      },
+      onWindow(alts) {
+        listening = false;
+        if (!alive) return;
+        if (!alts.length) {
+          note = 'Ничего не услышал. Нажмите «Сказать» и говорите чуть громче.';
+        } else {
+          result = bestMatch(item().s.text, alts);
+          item().best = Math.max(item().best ?? 0, result.pct);
+          if (COUNTS.has(result.grade)) item().passed = true;
+          if (navigator.vibrate) navigator.vibrate(COUNTS.has(result.grade) ? 12 : [10, 40, 10]);
+        }
+        render();
+      },
+      onError(message, fatal) {
+        listening = false;
+        if (!alive) return;
+        // Фатальная ошибка: дальше экран работает в режиме выбора (listenProblem() это покажет).
+        note = fatal ? '' : message;
+        render();
+      },
+    });
+    stream.start();
+  }
+  startStream();
 
-  // Прошлая сессия закончилась — кнопку «Сказать» снова можно нажать.
-  const offIdle = onIdle(() => { if (alive && !listening) render(); });
+  /** «Послушать»: на время озвучки приём на паузе, чтобы не распознать свой же голос. */
+  function listenTo(text, button) {
+    if (listening) { stream?.clear(); listening = false; liveText = ''; render(); button = root.querySelector('#say'); }
+    stream?.pause();
+    speak(text, lang, button, { onend: () => setTimeout(() => stream?.resume(), 300) });
+  }
 
   function next() {
-    stopListening();
+    stream?.clear();
     listening = false;
     if (index === items.length - 1) { finish(); return; }
     index += 1;
@@ -163,45 +210,21 @@ export function renderSpeaking(root, ctx) {
   }
 
   function toggleMic() {
-    if (listening || isBusy()) return; // закончится само после паузы в речи
-    const item = items[index];
+    if (listening) return;
+    if (!stream) startStream();
+    if (!stream) { render(); return; }
     listening = true;
     // Новая попытка — старые результат и сообщения убираем.
     result = null;
     note = '';
     liveText = '';
+    stream.openWindow();
     render();
-    listen(lang, {
-      onInterim(text) {
-        liveText = text;
-        const live = root.querySelector('.voice-live');
-        if (live) live.textContent = text;
-        else render();
-      },
-      onDone(alts) {
-        listening = false;
-        if (!alive) return;
-        if (!alts.length) {
-          note = 'Ничего не услышал. Нажмите «Сказать» и говорите чуть громче.';
-        } else {
-          result = bestMatch(item.s.text, alts);
-          item.best = Math.max(item.best ?? 0, result.pct);
-          if (COUNTS.has(result.grade)) item.passed = true;
-          if (navigator.vibrate) navigator.vibrate(COUNTS.has(result.grade) ? 12 : [10, 40, 10]);
-        }
-        render();
-      },
-      onError(message, fatal) {
-        listening = false;
-        if (!alive) return;
-        // Фатальная ошибка: дальше этот экран работает в режиме выбора (listenProblem() это покажет).
-        note = fatal ? '' : message;
-        render();
-      },
-    });
   }
 
   function finish() {
+    stream?.destroy();
+    stream = null;
     const spoken = items.filter((i) => i.best !== null);
     const chosen = items.filter((i) => i.choice !== null);
     const avg = spoken.length ? Math.round(spoken.reduce((a, i) => a + i.best, 0) / spoken.length) : 0;
@@ -230,9 +253,8 @@ export function renderSpeaking(root, ctx) {
 
   return () => {
     alive = false;
-    offIdle();
-    closeMic();
-    stopListening();
+    stream?.destroy();
+    stream = null;
     stopSpeaking();
   };
 }
