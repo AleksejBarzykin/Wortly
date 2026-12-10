@@ -36,29 +36,72 @@ export function listenProblem() {
   return null;
 }
 
-let active = null;
+// ---------- Журнал отладки (временно) ----------
+
+const journal = [];
+const t0 = Date.now();
+
+function logEvent(text) {
+  journal.push(`${((Date.now() - t0) / 1000).toFixed(1).padStart(6)}с  ${text}`);
+  if (journal.length > 60) journal.shift();
+}
+
+/** Последние события распознавания: start, result, error с кодом, end. */
+export const debugLog = () => [...journal];
+
+// ---------- Сессия распознавания ----------
+// На каждую попытку — новый экземпляр. Следующая попытка начинается только после onend
+// предыдущей: на iPhone ранний старт до конца старой сессии даёт «ничего не услышал».
+
+let session = null;
+const idleListeners = new Set();
+
+/** Идёт запись или ещё не закончилась прошлая сессия — новую начинать нельзя. */
+export const isBusy = () => Boolean(session);
+
+/** Подписка на «сессия полностью закончилась» (можно снова нажимать «Сказать»). Возвращает отписку. */
+export function onIdle(fn) {
+  idleListeners.add(fn);
+  return () => idleListeners.delete(fn);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function speechIsQuiet() {
+  return !window.speechSynthesis || (!window.speechSynthesis.speaking && !window.speechSynthesis.pending);
+}
 
 /**
  * Слушает одну фразу и завершается сам после паузы в речи.
- * Ручной остановки нет: на iPhone rec.stop() вызывает системный вопрос «Остановить аудиозапись?»,
- * поэтому, когда фраза получена, мы сами завершаем попытку и закрываем распознавание через abort().
- * onInterim(text) — промежуточный текст; onDone(alternatives[]) — варианты распознанного
+ * Ручной остановки нет: на iPhone rec.stop() вызывает вопрос «Остановить аудиозапись?»,
+ * поэтому, когда фраза получена, сами закрываем распознавание через abort().
+ * onInterim(text) — промежуточный текст; onDone(alternatives[]) — варианты
  * (пустой массив — ничего не услышали); onError(message, fatal).
  */
-export function listen(lang, { onInterim, onDone, onError }) {
-  stopListening();
-  stopSpeaking();
+export async function listen(lang, { onInterim, onDone, onError }) {
+  if (session) { logEvent('пропуск: прошлая сессия ещё не закончилась'); return; }
   const problem = listenProblem();
   if (problem) { onError(problem, true); return; }
+
+  const me = { rec: null, cancelled: false, finished: false, ended: false };
+  session = me;
+
+  // Сначала глушим озвучку и ждём, пока она точно смолкнет.
+  stopSpeaking();
+  await sleep(400);
+  for (let i = 0; i < 20 && !speechIsQuiet(); i++) await sleep(100);
+  if (me.cancelled) { endSession(me, 'отменено до старта'); return; }
 
   let rec;
   try {
     rec = new Recognition();
   } catch {
     blocked = 'unsupported';
+    endSession(me, 'нет конструктора');
     onError(MESSAGES.unsupported, true);
     return;
   }
+  me.rec = rec;
   rec.lang = lang;
   rec.interimResults = true;
   rec.continuous = false;
@@ -66,10 +109,9 @@ export function listen(lang, { onInterim, onDone, onError }) {
 
   let finals = [];
   let interim = '';
-  let finished = false;
   let silenceTimer = null;
   // Страховка: если iPhone так и не закончит сам — через 10 секунд берём то, что успели услышать.
-  const hardTimer = setTimeout(() => done(), 10000);
+  const hardTimer = setTimeout(() => done('timeout'), 10000);
 
   function heard() {
     const list = [...finals];
@@ -79,20 +121,24 @@ export function listen(lang, { onInterim, onDone, onError }) {
 
   /** Попытка окончена: отдаём результат и тихо закрываем распознавание (без stop()). */
   function done(error) {
-    if (finished) return;
-    finished = true;
+    if (me.finished) return;
+    me.finished = true;
     clearTimeout(hardTimer);
     clearTimeout(silenceTimer);
-    if (active === ctrl) active = null;
-    try { rec.abort(); } catch { /* уже закрыто */ }
+    closeRec(me);
+    if (me.cancelled) return;
     const list = heard();
     // Что-то распознали — это результат, даже если следом пришла ошибка.
     if (list.length) { onDone(list); return; }
-    if (!error || error === 'no-speech' || error === 'aborted') { onDone([]); return; }
+    if (!error || error === 'no-speech' || error === 'aborted' || error === 'timeout') { onDone([]); return; }
     if (FATAL.has(error)) blocked = error;
     onError(MESSAGES[error] || 'Не получилось распознать речь. Попробуйте ещё раз или отвечайте выбором.', FATAL.has(error));
   }
 
+  rec.onstart = () => logEvent('start');
+  rec.onaudiostart = () => logEvent('audiostart');
+  rec.onspeechstart = () => logEvent('speechstart');
+  rec.onspeechend = () => logEvent('speechend');
   rec.onresult = (e) => {
     let text = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -104,37 +150,57 @@ export function listen(lang, { onInterim, onDone, onError }) {
       }
     }
     if (text) interim = text.trim();
+    logEvent(`result${finals.length ? ' (final)' : ''}: «${finals[0] || interim}»${finals.length > 1 ? ` +${finals.length - 1} вар.` : ''}`);
+    if (me.finished) return;
     onInterim?.(finals[0] || interim);
     clearTimeout(silenceTimer);
     // Финальный результат — готово. Иначе ждём паузу в речи (iPhone не всегда присылает isFinal).
     if (finals.length) done();
     else silenceTimer = setTimeout(() => done(), 1500);
   };
-  rec.onerror = (e) => done(e.error || 'unknown');
-  rec.onend = () => done();
-
-  const ctrl = {
-    abort: () => {
-      finished = true;
-      clearTimeout(hardTimer);
-      clearTimeout(silenceTimer);
-      try { rec.abort(); } catch { /* */ }
-    },
+  rec.onerror = (e) => { logEvent(`error: ${e.error || 'unknown'}`); done(e.error || 'unknown'); };
+  rec.onend = () => {
+    logEvent('end');
+    done();
+    endSession(me, null);
   };
-  active = ctrl;
+
+  logEvent(`→ старт (${lang})`);
   try {
     rec.start();
-  } catch {
+  } catch (err) {
+    logEvent(`error: start() — ${err.message}`);
     done('unknown');
+    endSession(me, null);
   }
 }
 
-export const isListening = () => Boolean(active);
+/** abort() и ждём onend; если onend не придёт — через 2 с считаем сессию законченной. */
+function closeRec(me) {
+  if (me.closing || me.ended) return;
+  me.closing = true;
+  try { me.rec?.abort(); } catch { /* уже закрыто */ }
+  if (me.rec) logEvent('abort()');
+  me.endTimer = setTimeout(() => endSession(me, 'end не пришёл за 2 с'), 2000);
+}
 
-/** Прервать без результата (уход с экрана). */
+function endSession(me, why) {
+  if (me.ended) return;
+  me.ended = true;
+  clearTimeout(me.endTimer);
+  if (why) logEvent(why);
+  if (session === me) session = null;
+  idleListeners.forEach((fn) => fn());
+}
+
+/** Прервать без результата («Дальше», уход с экрана). Новая запись — только после onend. */
 export function stopListening() {
-  active?.abort();
-  active = null;
+  const me = session;
+  if (!me) return;
+  me.cancelled = true;
+  if (!me.rec) return; // ещё ждём тишины перед стартом — listen() сам закроет сессию
+  me.finished = true;
+  closeRec(me);
 }
 
 // ---------- Сравнение ----------

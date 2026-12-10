@@ -3,9 +3,9 @@
 // Если распознавание недоступно — режим выбора: послушать и выбрать, что прозвучало.
 import * as store from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
-import { esc, plural, topbar, icons } from '../ui.js';
+import { esc, plural, topbar, icons, openSheet } from '../ui.js';
 import { shuffle } from './lesson.js';
-import { listen, listenProblem, stopListening, bestMatch, markedHtml } from '../listen.js';
+import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle, debugLog } from '../listen.js';
 
 const VERDICT = {
   great: 'Отлично сказано!',
@@ -105,7 +105,7 @@ export function renderSpeaking(root, ctx) {
           ${note ? `<p class="fb bad">${esc(note)}</p>` : ''}
           <div class="speak-tools">
             <button class="chip" type="button" id="say">${icons.speaker}<span>Послушать</span></button>
-            <button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : result ? 'Сказать ещё раз' : 'Сказать'}</span></button>
+            <button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening || isBusy() ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : isBusy() ? 'Подождите…' : result ? 'Сказать ещё раз' : 'Сказать'}</span></button>
           </div>
         </section>`}
 
@@ -123,7 +123,28 @@ export function renderSpeaking(root, ctx) {
       speak(s.text, lang, root.querySelector('#say'));
     }));
     root.querySelector('#next').addEventListener('click', next);
+    // Временно: 5 нажатий на заголовок «Говорим» — журнал распознавания.
+    root.querySelector('.topbar-title')?.addEventListener('click', () => {
+      const now = Date.now();
+      taps = taps.filter((t) => now - t < 3000);
+      taps.push(now);
+      if (taps.length >= 5) { taps = []; showJournal(); }
+    });
   }
+
+  let taps = [];
+  function showJournal() {
+    const lines = debugLog();
+    const sheet = openSheet(`
+      <div class="sheet-head"><span class="sheet-word">Журнал распознавания</span></div>
+      <pre class="debug-log">${lines.length ? esc(lines.join('\n')) : 'Пока пусто'}</pre>
+      <p class="sheet-pos">${esc(navigator.userAgent)}</p>
+      <button class="btn btn-ghost sheet-close" type="button" data-close>Закрыть</button>`);
+    sheet.querySelector('.debug-log').scrollTop = 1e6;
+  }
+
+  // Прошлая сессия закончилась — кнопку «Сказать» снова можно нажать.
+  const offIdle = onIdle(() => { if (alive && !listening) render(); });
 
   function next() {
     stopListening();
@@ -139,7 +160,7 @@ export function renderSpeaking(root, ctx) {
   }
 
   function toggleMic() {
-    if (listening) return; // закончится само после паузы в речи
+    if (listening || isBusy()) return; // закончится само после паузы в речи
     const item = items[index];
     listening = true;
     // Новая попытка — старые результат и сообщения убираем.
@@ -206,6 +227,7 @@ export function renderSpeaking(root, ctx) {
 
   return () => {
     alive = false;
+    offIdle();
     stopListening();
     stopSpeaking();
   };

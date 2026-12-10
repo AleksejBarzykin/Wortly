@@ -1,6 +1,6 @@
 // Service worker Wortly: кэширует оболочку приложения, чтобы оно работало офлайн.
 // При изменении любых файлов увеличьте версию — старый кэш удалится.
-const CACHE = 'wortly-v8';
+const CACHE = 'wortly-v9';
 
 const ASSETS = [
   './',

@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { esc, topbar, icons, openSheet, genderClass, dictButton, bindDictButtons, plural } from '../ui.js';
 import { posLabel, shuffle } from './lesson.js';
-import { listen, listenProblem, stopListening, bestMatch, markedHtml } from '../listen.js';
+import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle } from '../listen.js';
 
 const WORD_RE = /[A-Za-zÄÖÜäöüß]+/g;
 
@@ -114,7 +114,7 @@ export function renderDialogue(root, ctx) {
             </div>
             ${problem
               ? `<p class="voice-off">${icons.mic}<span>${esc(problem)}</span></p>`
-              : `<button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : 'Сказать ответ'}</span></button>
+              : `<button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening || isBusy() ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : isBusy() ? 'Подождите…' : 'Сказать ответ'}</span></button>
                  ${listening && liveText ? `<p class="voice-live" lang="de">${esc(liveText)}</p>` : ''}
                  ${voiceNote ? `<div class="voice-note">${voiceNote}</div>` : ''}`}
           </section>` : ''}
@@ -190,7 +190,7 @@ export function renderDialogue(root, ctx) {
     }
 
     function toggleMic() {
-      if (listening) return; // закончится само после паузы в речи
+      if (listening || isBusy()) return; // закончится само после паузы в речи
       listening = true;
       voiceNote = '';
       liveText = '';
@@ -244,12 +244,15 @@ export function renderDialogue(root, ctx) {
       });
     }
 
+    offIdle = onIdle(() => { if (alive && !listening && !finished) render(); });
     render();
     speak(turns[0].npc.text, lang, root.querySelector('[data-say="0"]'));
   }
 
+  let offIdle = () => {};
   return () => {
     alive = false;
+    offIdle();
     stopListening();
     stopSpeaking();
   };

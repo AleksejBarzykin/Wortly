@@ -1918,3 +1918,13 @@ button.dl-item { width: 100%; border: 0; text-align: left; font: inherit; cursor
 .st-btn svg { width: 24px; height: 24px; }
 .st-btn:active { transform: scale(.96); }
 .st-play { background: var(--accent); color: var(--accent-ink); }
+
+.debug-log {
+  max-height: 50vh;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font: 12px/1.45 ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+}
