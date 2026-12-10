@@ -1747,6 +1747,7 @@ a.level-card:active { transform: scale(.99); }
 }
 
 .mic-btn svg { width: 24px; height: 24px; }
+.mic-btn.on:disabled { opacity: 1; }
 .mic-btn.on { background: var(--die); color: #fff; animation: mic-pulse 1.2s ease-in-out infinite; }
 
 @keyframes mic-pulse {
@@ -1792,6 +1793,7 @@ a.level-card:active { transform: scale(.99); }
   line-height: 1.35;
 }
 
-.speak-score.good { background: var(--accent-soft); color: var(--accent); }
-.speak-score.weak { background: var(--warn-soft); color: var(--warn); }
+.speak-score.great { background: var(--accent-soft); color: var(--accent); }
+.speak-score.good { background: var(--new-soft); color: var(--new); }
+.speak-score.close, .speak-score.retry { background: var(--warn-soft); color: var(--warn); }
 .speak-pct { font-family: var(--font-display); font-size: 30px; font-weight: 800; }

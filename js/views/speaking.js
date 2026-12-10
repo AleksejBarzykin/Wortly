@@ -7,10 +7,17 @@ import { esc, plural, topbar, icons } from '../ui.js';
 import { shuffle } from './lesson.js';
 import { listen, listenProblem, stopListening, bestMatch, markedHtml } from '../listen.js';
 
+const VERDICT = {
+  great: 'Отлично сказано!',
+  good: 'Хорошо! Не распознано одно короткое слово — это частая ошибка распознавания.',
+  close: 'Почти! Красные слова не распознаны.',
+  retry: 'Попробуйте ещё раз, медленнее и чётче.',
+};
+const COUNTS = new Set(['great', 'good']); // засчитано
+
 const SESSION = 10;
 const MIN_WORDS = 2;
 const MAX_WORDS = 10;
-const GOOD = 80; // процент, с которым предложение считается сказанным
 
 /** Предложения, где все слова уже изучены. */
 export function speakingSentences(data, learned = store.learnedIds()) {
@@ -49,7 +56,6 @@ export function renderSpeaking(root, ctx) {
   let note = ''; // сообщение об ошибке
   let options = null; // режим выбора: три предложения
   let picked = null;
-  let stopMic = () => {};
   let alive = true;
 
   function choiceOptions(s) {
@@ -90,16 +96,16 @@ export function renderSpeaking(root, ctx) {
           <p class="sentence" lang="de">${result ? markedHtml(s.text, result, esc) : esc(s.text)}</p>
           <p class="sentence-tr">${esc(data.tr(s))}</p>
           ${result ? `
-            <div class="speak-score ${result.pct >= GOOD ? 'good' : 'weak'}">
+            <div class="speak-score ${result.grade}">
               <span class="speak-pct">${result.pct}%</span>
-              <span>${result.pct >= GOOD ? 'Отлично сказано!' : result.pct >= 50 ? 'Почти! Красные слова не распознаны.' : 'Попробуйте ещё раз, медленнее и чётче.'}</span>
+              <span>${VERDICT[result.grade]}</span>
             </div>
             <p class="voice-heard">Распознано: «<span lang="de">${esc(result.heard)}</span>»</p>` : ''}
           ${listening && liveText ? `<p class="voice-live" lang="de">${esc(liveText)}</p>` : ''}
           ${note ? `<p class="fb bad">${esc(note)}</p>` : ''}
           <div class="speak-tools">
             <button class="chip" type="button" id="say">${icons.speaker}<span>Послушать</span></button>
-            <button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic">${icons.mic}<span>${listening ? 'Слушаю… нажмите, когда закончите' : result ? 'Сказать ещё раз' : 'Сказать'}</span></button>
+            <button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : result ? 'Сказать ещё раз' : 'Сказать'}</span></button>
           </div>
         </section>`}
 
@@ -133,13 +139,15 @@ export function renderSpeaking(root, ctx) {
   }
 
   function toggleMic() {
-    if (listening) { stopMic(); return; }
+    if (listening) return; // закончится само после паузы в речи
     const item = items[index];
     listening = true;
+    // Новая попытка — старые результат и сообщения убираем.
+    result = null;
     note = '';
     liveText = '';
     render();
-    stopMic = listen(lang, {
+    listen(lang, {
       onInterim(text) {
         liveText = text;
         const live = root.querySelector('.voice-live');
@@ -154,7 +162,8 @@ export function renderSpeaking(root, ctx) {
         } else {
           result = bestMatch(item.s.text, alts);
           item.best = Math.max(item.best ?? 0, result.pct);
-          if (navigator.vibrate) navigator.vibrate(result.pct >= GOOD ? 12 : [10, 40, 10]);
+          if (COUNTS.has(result.grade)) item.passed = true;
+          if (navigator.vibrate) navigator.vibrate(COUNTS.has(result.grade) ? 12 : [10, 40, 10]);
         }
         render();
       },
@@ -172,7 +181,7 @@ export function renderSpeaking(root, ctx) {
     const spoken = items.filter((i) => i.best !== null);
     const chosen = items.filter((i) => i.choice !== null);
     const avg = spoken.length ? Math.round(spoken.reduce((a, i) => a + i.best, 0) / spoken.length) : 0;
-    const good = spoken.filter((i) => i.best >= GOOD).length;
+    const good = spoken.filter((i) => i.passed).length;
     store.recordSpeaking(spoken.length + chosen.length, avg);
     root.innerHTML = `
       ${topbar('Готово')}
@@ -180,7 +189,7 @@ export function renderSpeaking(root, ctx) {
         <div class="result-badge">${icons.mic}</div>
         ${spoken.length ? `
           <h2>Средний результат: ${avg}%</h2>
-          <p>Сказано ${spoken.length} ${plural(spoken.length, 'предложение', 'предложения', 'предложений')}, из них на ${GOOD}% и выше: ${good}.</p>` : ''}
+          <p>Сказано ${spoken.length} ${plural(spoken.length, 'предложение', 'предложения', 'предложений')}, из них засчитано («Отлично» или «Хорошо»): ${good}.</p>` : ''}
         ${chosen.length ? `
           <h2>${chosen.filter((i) => i.choice).length} из ${chosen.length}</h2>
           <p>Столько предложений вы узнали на слух.</p>` : ''}

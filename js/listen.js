@@ -39,16 +39,17 @@ export function listenProblem() {
 let active = null;
 
 /**
- * Слушает одну фразу.
+ * Слушает одну фразу и завершается сам после паузы в речи.
+ * Ручной остановки нет: на iPhone rec.stop() вызывает системный вопрос «Остановить аудиозапись?»,
+ * поэтому, когда фраза получена, мы сами завершаем попытку и закрываем распознавание через abort().
  * onInterim(text) — промежуточный текст; onDone(alternatives[]) — варианты распознанного
  * (пустой массив — ничего не услышали); onError(message, fatal).
- * Возвращает функцию «остановить и проверить».
  */
 export function listen(lang, { onInterim, onDone, onError }) {
   stopListening();
   stopSpeaking();
   const problem = listenProblem();
-  if (problem) { onError(problem, true); return () => {}; }
+  if (problem) { onError(problem, true); return; }
 
   let rec;
   try {
@@ -56,40 +57,40 @@ export function listen(lang, { onInterim, onDone, onError }) {
   } catch {
     blocked = 'unsupported';
     onError(MESSAGES.unsupported, true);
-    return () => {};
+    return;
   }
   rec.lang = lang;
   rec.interimResults = true;
   rec.continuous = false;
-  rec.maxAlternatives = 3;
+  rec.maxAlternatives = 5;
 
   let finals = [];
   let interim = '';
   let finished = false;
   let silenceTimer = null;
-  // На iPhone распознавание иногда не завершается само — останавливаем после паузы.
-  const hardTimer = setTimeout(() => stop(), 12000);
+  // Страховка: если iPhone так и не закончит сам — через 10 секунд берём то, что успели услышать.
+  const hardTimer = setTimeout(() => done(), 10000);
 
-  function stop() {
-    try { rec.stop(); } catch { /* уже остановлено */ }
-    // Если «end» так и не придёт — завершаем сами.
-    setTimeout(() => finish(), 1500);
+  function heard() {
+    const list = [...finals];
+    if (interim && !list.includes(interim)) list.push(interim);
+    return list;
   }
 
-  function finish(error) {
+  /** Попытка окончена: отдаём результат и тихо закрываем распознавание (без stop()). */
+  function done(error) {
     if (finished) return;
     finished = true;
     clearTimeout(hardTimer);
     clearTimeout(silenceTimer);
     if (active === ctrl) active = null;
-    if (error) {
-      if (FATAL.has(error)) blocked = error;
-      if (error === 'no-speech' || error === 'aborted') onDone([]);
-      else onError(MESSAGES[error] || 'Не получилось распознать речь. Попробуйте ещё раз или отвечайте выбором.', FATAL.has(error));
-      return;
-    }
-    const list = finals.length ? finals : interim ? [interim] : [];
-    onDone(list);
+    try { rec.abort(); } catch { /* уже закрыто */ }
+    const list = heard();
+    // Что-то распознали — это результат, даже если следом пришла ошибка.
+    if (list.length) { onDone(list); return; }
+    if (!error || error === 'no-speech' || error === 'aborted') { onDone([]); return; }
+    if (FATAL.has(error)) blocked = error;
+    onError(MESSAGES[error] || 'Не получилось распознать речь. Попробуйте ещё раз или отвечайте выбором.', FATAL.has(error));
   }
 
   rec.onresult = (e) => {
@@ -97,7 +98,7 @@ export function listen(lang, { onInterim, onDone, onError }) {
     for (let i = e.resultIndex; i < e.results.length; i++) {
       const r = e.results[i];
       if (r.isFinal) {
-        finals = Array.from(r).map((a) => a.transcript.trim()).filter(Boolean);
+        finals = Array.from(r).map((x) => x.transcript.trim()).filter(Boolean);
       } else {
         text += r[0].transcript;
       }
@@ -105,21 +106,30 @@ export function listen(lang, { onInterim, onDone, onError }) {
     if (text) interim = text.trim();
     onInterim?.(finals[0] || interim);
     clearTimeout(silenceTimer);
-    if (finals.length) stop();
-    else silenceTimer = setTimeout(() => stop(), 1800);
+    // Финальный результат — готово. Иначе ждём паузу в речи (iPhone не всегда присылает isFinal).
+    if (finals.length) done();
+    else silenceTimer = setTimeout(() => done(), 1500);
   };
-  rec.onerror = (e) => finish(e.error || 'unknown');
-  rec.onend = () => finish();
+  rec.onerror = (e) => done(e.error || 'unknown');
+  rec.onend = () => done();
 
-  const ctrl = { stop, abort: () => { finished = true; clearTimeout(hardTimer); clearTimeout(silenceTimer); try { rec.abort(); } catch { /* */ } } };
+  const ctrl = {
+    abort: () => {
+      finished = true;
+      clearTimeout(hardTimer);
+      clearTimeout(silenceTimer);
+      try { rec.abort(); } catch { /* */ }
+    },
+  };
   active = ctrl;
   try {
     rec.start();
   } catch {
-    finish('unknown');
+    done('unknown');
   }
-  return stop;
 }
+
+export const isListening = () => Boolean(active);
 
 /** Прервать без результата (уход с экрана). */
 export function stopListening() {
@@ -178,12 +188,32 @@ export function compare(target, heard) {
   return { words: parts.map((text, i) => ({ text, ok: ok[i] })), pct: Math.round((matched / denom) * 100) };
 }
 
-/** Лучший из вариантов распознавания для этого образца. */
+/** Короткие слова (er, es, du, ich…) распознаются хуже всего. */
+const SHORT = 3;
+
+/**
+ * Оценка попытки: great — все слова распознаны (или ≥ 80%),
+ * good — не распознано только одно короткое слово, close — ≥ 50%, retry — меньше.
+ */
+export function grade(result) {
+  const missed = result.words.filter((w) => !w.ok);
+  if (missed.length === 0) return 'great';
+  if (missed.length === 1 && missed[0].text.length <= SHORT) return 'good';
+  if (result.pct >= 80) return 'great';
+  return result.pct >= 50 ? 'close' : 'retry';
+}
+
+const RANK = { great: 3, good: 2, close: 1, retry: 0 };
+
+/** Лучший из вариантов распознавания для этого образца: сначала по оценке, потом по проценту. */
 export function bestMatch(target, alternatives) {
   let best = null;
   for (const heard of alternatives) {
     const r = compare(target, heard);
-    if (!best || r.pct > best.pct) best = { ...r, heard };
+    r.grade = grade(r);
+    if (!best || RANK[r.grade] > RANK[best.grade] || (RANK[r.grade] === RANK[best.grade] && r.pct > best.pct)) {
+      best = { ...r, heard };
+    }
   }
   return best;
 }

@@ -114,7 +114,7 @@ export function renderDialogue(root, ctx) {
             </div>
             ${problem
               ? `<p class="voice-off">${icons.mic}<span>${esc(problem)}</span></p>`
-              : `<button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic">${icons.mic}<span>${listening ? 'Слушаю… нажмите, когда закончите' : 'Сказать ответ'}</span></button>
+              : `<button class="btn mic-btn ${listening ? 'on' : ''}" type="button" id="mic" ${listening ? 'disabled' : ''}>${icons.mic}<span>${listening ? 'Слушаю… говорите' : 'Сказать ответ'}</span></button>
                  ${listening && liveText ? `<p class="voice-live" lang="de">${esc(liveText)}</p>` : ''}
                  ${voiceNote ? `<div class="voice-note">${voiceNote}</div>` : ''}`}
           </section>` : ''}
@@ -190,12 +190,12 @@ export function renderDialogue(root, ctx) {
     }
 
     function toggleMic() {
-      if (listening) { stopMic(); return; }
+      if (listening) return; // закончится само после паузы в речи
       listening = true;
       voiceNote = '';
       liveText = '';
       render();
-      stopMic = listen(lang, {
+      listen(lang, {
         onInterim(text) {
           liveText = text;
           const live = root.querySelector('.voice-live');
@@ -243,7 +243,6 @@ export function renderDialogue(root, ctx) {
         },
       });
     }
-    let stopMic = () => {};
 
     function wordSheet(surface, entry) {
       let rows;
