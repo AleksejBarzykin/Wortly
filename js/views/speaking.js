@@ -5,7 +5,7 @@ import * as store from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { esc, plural, topbar, icons, openSheet, tl } from '../ui.js';
 import { shuffle } from './lesson.js';
-import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle, debugLog } from '../listen.js';
+import { listen, listenProblem, stopListening, bestMatch, markedHtml, isBusy, onIdle, debugLog, openMic, closeMic } from '../listen.js';
 
 const VERDICT = {
   great: 'Отлично сказано!',
@@ -143,6 +143,9 @@ export function renderSpeaking(root, ctx) {
     sheet.querySelector('.debug-log').scrollTop = 1e6;
   }
 
+  // Микрофон держим открытым всё время режима, чтобы iPhone не переключал аудиосессию между попытками.
+  if (!listenProblem()) openMic();
+
   // Прошлая сессия закончилась — кнопку «Сказать» снова можно нажать.
   const offIdle = onIdle(() => { if (alive && !listening) render(); });
 
@@ -228,6 +231,7 @@ export function renderSpeaking(root, ctx) {
   return () => {
     alive = false;
     offIdle();
+    closeMic();
     stopListening();
     stopSpeaking();
   };

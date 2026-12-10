@@ -37,6 +37,9 @@ if (synth) {
 }
 
 let activeButton = null;
+/** Журнал отладки распознавания (listen.js подключает сюда свою запись). */
+let logger = null;
+export const setSpeechLogger = (fn) => { logger = fn; };
 let current = null; // держим ссылку, иначе браузер может потерять событие end
 
 /**
@@ -57,8 +60,9 @@ export function speak(text, lang, button = null, opts = {}) {
     if (current === u) current = null;
     opts.onend?.(ok);
   };
-  u.onend = () => done(true);
-  u.onerror = () => done(false);
+  u.onstart = () => logger?.(`озвучка start: «${text.slice(0, 30)}»`);
+  u.onend = () => { logger?.('озвучка end'); done(true); };
+  u.onerror = (e) => { logger?.(`озвучка error: ${e.error || ''}`); done(false); };
   if (button) {
     activeButton = button;
     button.classList.add('speaking');
@@ -68,6 +72,7 @@ export function speak(text, lang, button = null, opts = {}) {
 }
 
 export function stopSpeaking() {
+  if (synth && (synth.speaking || synth.pending)) logger?.('озвучка cancel');
   synth?.cancel();
   activeButton?.classList.remove('speaking');
 }
