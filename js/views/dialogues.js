@@ -132,7 +132,7 @@ export function renderDialogue(root, ctx) {
 
       root.querySelectorAll('.tok').forEach((b) => b.addEventListener('click', () => {
         const line = history[Number(b.dataset.h)].line;
-        wordSheet(b.textContent, line.map[Number(b.dataset.k)]);
+        wordSheet(data, b.textContent, line.map[Number(b.dataset.k)]);
       }));
       root.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => {
         speak(history[Number(b.dataset.say)].line.text, lang, b);
@@ -244,38 +244,6 @@ export function renderDialogue(root, ctx) {
       });
     }
 
-    function wordSheet(surface, entry) {
-      let rows;
-      if (entry && !Array.isArray(entry) && typeof entry === 'object') {
-        rows = `<div class="sheet-row"><p class="sheet-tr">${esc(entry.ru || '')}</p></div>`;
-      } else {
-        const ids = entry == null ? [] : Array.isArray(entry) ? entry : [entry];
-        const words = ids.map((wid) => data.word(wid)).filter(Boolean);
-        rows = words.length === 0 ? '<p class="sheet-tr">Имя собственное или название</p>' : words.map((w) => `
-          <div class="sheet-row">
-            <div class="sheet-row-top">
-              ${surface.toLowerCase() !== w.lemma.toLowerCase() ? `<span class="muted">${esc(surface)} →</span>` : ''}
-              <b lang="de" class="${genderClass(w)}">${esc(data.label(w))}</b>
-              ${store.isLearned(w.id) ? '<span class="tag">изучено</span>' : ''}
-            </div>
-            <p class="sheet-tr">${esc(data.tr(w))}</p>
-            <p class="sheet-pos">${esc(posLabel(w))}</p>
-            <div class="sheet-row-tools">${dictButton(w.id)}</div>
-          </div>`).join('');
-      }
-      const sheet = openSheet(`
-        <div class="sheet-head">
-          <span class="sheet-word" lang="de">${esc(surface)}</span>
-          <button class="speak" type="button" id="sheet-say" aria-label="Произнести">${icons.speaker}</button>
-        </div>
-        ${rows}
-        <button class="btn btn-ghost sheet-close" type="button" data-close>Закрыть</button>`);
-      bindDictButtons(sheet);
-      const sayBtn = sheet.querySelector('#sheet-say');
-      sayBtn.addEventListener('click', () => speak(surface, lang, sayBtn));
-      speak(surface, lang, sayBtn);
-    }
-
     render();
     speak(turns[0].npc.text, lang, root.querySelector('[data-say="0"]'));
   }
@@ -285,4 +253,41 @@ export function renderDialogue(root, ctx) {
     stopListening();
     stopSpeaking();
   };
+}
+
+/**
+ * Перевод слова по нажатию: entry — из map (лемма, список лемм, { ru: … } или null).
+ * Общая для диалогов и рассказов.
+ */
+export function wordSheet(data, surface, entry) {
+  const lang = data.tts;
+  let rows;
+  if (entry && !Array.isArray(entry) && typeof entry === 'object') {
+    rows = `<div class="sheet-row"><p class="sheet-tr">${esc(entry.ru || '')}</p></div>`;
+  } else {
+    const ids = entry == null ? [] : Array.isArray(entry) ? entry : [entry];
+    const words = ids.map((wid) => data.word(wid)).filter(Boolean);
+    rows = words.length === 0 ? '<p class="sheet-tr">Имя собственное или название</p>' : words.map((w) => `
+      <div class="sheet-row">
+        <div class="sheet-row-top">
+          ${surface.toLowerCase() !== w.lemma.toLowerCase() ? `<span class="muted">${esc(surface)} →</span>` : ''}
+          <b lang="de" class="${genderClass(w)}">${esc(data.label(w))}</b>
+          ${store.isLearned(w.id) ? '<span class="tag">изучено</span>' : ''}
+        </div>
+        <p class="sheet-tr">${esc(data.tr(w))}</p>
+        <p class="sheet-pos">${esc(posLabel(w))}</p>
+        <div class="sheet-row-tools">${dictButton(w.id)}</div>
+      </div>`).join('');
+  }
+  const sheet = openSheet(`
+    <div class="sheet-head">
+      <span class="sheet-word" lang="de">${esc(surface)}</span>
+      <button class="speak" type="button" id="sheet-say" aria-label="Произнести">${icons.speaker}</button>
+    </div>
+    ${rows}
+    <button class="btn btn-ghost sheet-close" type="button" data-close>Закрыть</button>`);
+  bindDictButtons(sheet);
+  const sayBtn = sheet.querySelector('#sheet-say');
+  sayBtn.addEventListener('click', () => speak(surface, lang, sayBtn));
+  speak(surface, lang, sayBtn);
 }

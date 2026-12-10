@@ -393,3 +393,25 @@ export function recordSpeaking(count, avgPct) {
   ls.speaking = { sessions: prev.sessions + 1, sentences: prev.sentences + count, lastPct: avgPct, last: today() };
   markActive();
 }
+
+// ---------- Мини-рассказы ----------
+// Новое поле langs.<код>.stories: { id: { read, best, total, times, last } }. В старых данных его нет — создаётся при первой записи.
+
+export function storyRecord(id) {
+  return langState().stories?.[id] || null;
+}
+
+/** Рассказ прочитан и вопросы пройдены: score верных из total. Храним лучший результат. */
+export function recordStory(id, score, total) {
+  const ls = langState();
+  if (!ls.stories) ls.stories = {};
+  const prev = ls.stories[id];
+  ls.stories[id] = {
+    read: true,
+    best: Math.max(prev?.best ?? 0, score),
+    total,
+    times: (prev?.times || 0) + 1,
+    last: today(),
+  };
+  markActive();
+}

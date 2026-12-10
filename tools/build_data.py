@@ -10,6 +10,7 @@
 
   content/<lang>/sentences.txt  — «предложение | перевод», по одному на строку
   content/<lang>/dialogues.txt  — диалоги-сценки (необязательно, формат в начале файла)
+  content/<lang>/stories.txt    — мини-рассказы с вопросами (необязательно, формат в начале файла)
 
 Скрипт сам находит базовую форму каждого слова в предложении (trinke → trinken)
 и падает с ошибкой, если слово не найдено в словаре или его можно понять двояко.
@@ -285,6 +286,130 @@ def parse_dialogues(path, index, meta, levels):
     return out
 
 
+def story_line(text, ru, gloss, index, meta, ids, where, missing):
+    """Предложение рассказа: слова — леммы словаря (как в sentences.txt), «~»-слова — свой перевод."""
+    names = set(meta.get("names", []))
+    contractions = meta.get("contractions", {})
+    clean = TOKEN_RE.sub(lambda m: m.group(1), text)
+    mapping = []
+    for m in TOKEN_RE.finditer(text):
+        tok, hint = m.group(1), m.group(3)
+        before = TOKEN_RE.sub(lambda x: x.group(1), text[: m.start()]).rstrip()
+        initial = before == "" or before[-1] in ".!?„\"«:"
+        low = tok.lower()
+        if hint is not None:
+            parts = [p for p in hint.split("+") if p]
+            for p in parts:
+                if p not in ids:
+                    raise BuildError(f"{where}: подсказка {{{hint}}} — нет леммы {p!r}")
+            mapping.append(parts[0] if len(parts) == 1 else parts)
+            continue
+        if low in gloss:
+            mapping.append({UI_LANG: gloss[low]})
+            continue
+        if tok in names:
+            mapping.append(None)
+            continue
+        if low in contractions:
+            mapping.append(list(contractions[low]))
+            continue
+        cands = set(index.get(tok, ()))
+        if initial or not cands:
+            cands |= index.get(low, set())
+        if len(cands) > 1:
+            exact = {c for c in cands if c in (tok, low)}
+            if len(exact) == 1:
+                cands = exact
+        if not cands:
+            missing.append(f"{where}: {tok}")
+            mapping.append(None)
+            continue
+        if len(cands) > 1:
+            raise BuildError(f"{where}: слово {tok!r} неоднозначно: {sorted(cands)}; добавьте подсказку {tok}{{лемма}}")
+        mapping.append(next(iter(cands)))
+    if len(mapping) != len(WORD_RE.findall(clean)):
+        raise BuildError(f"{where}: не совпало число слов")
+    return {"text": clean, "tr": {UI_LANG: ru}, "map": mapping}
+
+
+def parse_stories(path, index, meta, ids, word_level, levels):
+    """Рассказы: === id | уровень | название; «текст | перевод»; ? вопрос; + верно; - неверно; ~ слово = перевод."""
+    common = {}
+    stories = []
+    current = None
+    missing = []
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        where = f"{path.name}:{lineno}"
+        if line.startswith("==="):
+            parts = [p.strip() for p in line[3:].split("|")]
+            if len(parts) != 3:
+                raise BuildError(f"{where}: нужно «=== id | уровень | название»")
+            sid, level, title = parts
+            if level not in levels:
+                raise BuildError(f"{where}: неизвестный уровень {level!r}")
+            if any(s["id"] == sid for s in stories):
+                raise BuildError(f"{where}: повтор id {sid!r}")
+            current = {"id": sid, "level": level, "title": title, "gloss": {}, "raw": [], "questions": [], "where": where}
+            stories.append(current)
+            continue
+        kind, body = line[0], line[1:].strip()
+        if kind == "~":
+            if "=" not in body:
+                raise BuildError(f"{where}: нужно «~ слово = перевод»")
+            word, ru = (p.strip() for p in body.split("=", 1))
+            (current["gloss"] if current else common)[word.lower()] = ru
+        elif current is None:
+            raise BuildError(f"{where}: строка до первого рассказа")
+        elif kind == "?":
+            current["questions"].append({"q": body, "options": [], "answer": -1})
+        elif kind in "+-":
+            if not current["questions"]:
+                raise BuildError(f"{where}: ответ раньше вопроса")
+            q = current["questions"][-1]
+            if kind == "+":
+                if q["answer"] >= 0:
+                    raise BuildError(f"{where}: второй верный ответ")
+                q["answer"] = len(q["options"])
+            q["options"].append(body)
+        else:
+            if current["questions"]:
+                raise BuildError(f"{where}: текст рассказа после вопросов")
+            if line.count("|") != 1:
+                raise BuildError(f"{where}: нужно «предложение | перевод»")
+            de, ru = (p.strip() for p in line.split("|"))
+            current["raw"].append((de, ru, where))
+
+    out = []
+    for st in stories:
+        gloss = {**common, **st["gloss"]}
+        sentences = [story_line(de, ru, gloss, index, meta, ids, where, missing) for de, ru, where in st["raw"]]
+        if not 5 <= len(sentences) <= 10:
+            raise BuildError(f"рассказ {st['id']}: {len(sentences)} предложений, нужно 5–10")
+        if len(st["questions"]) != 3:
+            raise BuildError(f"рассказ {st['id']}: нужно 3 вопроса")
+        for q in st["questions"]:
+            if len(q["options"]) != 3 or q["answer"] < 0:
+                raise BuildError(f"рассказ {st['id']}: у вопроса «{q['q']}» нужно 3 ответа, из них 1 верный")
+        lemmas = []
+        for s in sentences:
+            for m in s["map"]:
+                for l in ([m] if isinstance(m, str) else (m if isinstance(m, list) else [])):
+                    if l not in lemmas:
+                        lemmas.append(l)
+        # Рассказ открывается вместе со своим уровнем: слов выше уровня в нём быть не должно.
+        hard = [l for l in lemmas if levels.index(word_level[l]) > levels.index(st["level"])]
+        if hard:
+            raise BuildError(f"рассказ {st['id']} ({st['level']}): слова выше уровня: {', '.join(hard)}")
+        out.append({"id": st["id"], "level": st["level"], "title": st["title"],
+                     "sentences": sentences, "lemmas": lemmas, "questions": st["questions"]})
+    if missing:
+        raise BuildError("слов нет в словаре (добавьте форму в words.txt или «~ слово = перевод»):\n  " + "\n  ".join(missing))
+    return out
+
+
 def pick_examples(words, sentences, levels, per_word=2):
     rank = {w["id"]: w["rank"] for w in words}
     lvl = levels.index
@@ -349,6 +474,14 @@ def build(lang):
         entry["dialogues"] = f"data/{lang}/dialogues.json"
         print(f"[{lang}] сценок: {len(dialogues)} — " + ", ".join(
             f"{lv}: {sum(1 for d in dialogues if d['level'] == lv)}" for lv in levels))
+
+    if (src / "stories.txt").exists():
+        stories = parse_stories(src / "stories.txt", index, meta, ids, word_level, levels)
+        (out / "stories.json").write_text(
+            dump({"lang": lang, "ui": UI_LANG, "stories": stories}) + "\n", encoding="utf-8")
+        entry["stories"] = f"data/{lang}/stories.json"
+        print(f"[{lang}] рассказов: {len(stories)} — " + ", ".join(
+            f"{lv}: {sum(1 for s in stories if s['level'] == lv)}" for lv in levels))
 
     print(f"[{lang}] слов: {len(words)}, предложений: {len(sentences)}")
     for lv in levels:

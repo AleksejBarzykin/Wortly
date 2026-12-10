@@ -4,6 +4,7 @@ import { puzzleSentences } from './puzzle.js';
 import { articleNouns } from './articles.js';
 import { speakingSentences } from './speaking.js';
 import { levelProgress, dayText } from '../levels.js';
+import { storiesSummary } from './stories.js';
 
 export function renderHome(root, { data }) {
   const lp = levelProgress(data);
@@ -162,6 +163,15 @@ export function renderHome(root, { data }) {
         ${readCta}
       </article>
 
+      <article class="tile tile-stories">
+        <div class="tile-icon">${icons.story}</div>
+        <div class="tile-body">
+          <h2>Рассказы</h2>
+          <p id="stories-sub">Короткие истории с озвучкой</p>
+        </div>
+        <a class="tile-cta secondary" id="stories-cta" href="#/stories">Открыть</a>
+      </article>
+
       <div class="tile-row">
         <a class="mini-tile tile-puzzle ${puzzles ? '' : 'off'}" href="#/puzzle">
           <span class="tile-icon">${icons.puzzle}</span>
@@ -190,4 +200,22 @@ export function renderHome(root, { data }) {
     </nav>
     ${tabbar('home')}
   `;
+  // Рассказы грузятся отдельным файлом — подпись дописываем, когда он придёт.
+  data.stories().then((list) => {
+    const sub = root.querySelector('#stories-sub');
+    if (!sub || !list.length) return;
+    const { open, read } = storiesSummary(data, list, learned);
+    const unread = open - read;
+    if (open === 0) {
+      sub.textContent = 'Откроются, когда вы будете знать 90% слов рассказа';
+    } else {
+      sub.textContent = `Доступно: ${open} ${plural(open, 'рассказ', 'рассказа', 'рассказов')}` +
+        (read ? `, прочитано: ${read}` : '');
+      if (unread > 0) {
+        const cta = root.querySelector('#stories-cta');
+        cta.classList.remove('secondary');
+        cta.textContent = 'Читать';
+      }
+    }
+  }).catch(() => {});
 }

@@ -12,7 +12,8 @@
       ],
       "words": "data/de/words.json",
       "sentences": "data/de/sentences.json",
-      "dialogues": "data/de/dialogues.json"
+      "dialogues": "data/de/dialogues.json",
+      "stories": "data/de/stories.json"
     }
   ]
 }

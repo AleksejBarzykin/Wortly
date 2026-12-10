@@ -22,6 +22,7 @@ export class LanguageData {
     this.name = meta.name;
     this.tts = meta.tts;
     this.dialoguesUrl = meta.dialogues || null;
+    this.storiesUrl = meta.stories || null;
     this.ui = ui;
     this.levels = meta.levels && meta.levels.length ? meta.levels : ['A1'];
     // Все слова и предложения языка. Для старых данных без поля level считаем их первым уровнем.
@@ -42,6 +43,18 @@ export class LanguageData {
       return await this._dialogues;
     } catch (err) {
       this._dialogues = null;
+      throw err;
+    }
+  }
+
+  /** Мини-рассказы тоже грузим только при открытии раздела. */
+  async stories() {
+    if (!this.storiesUrl) return [];
+    if (!this._stories) this._stories = fetchJson(this.storiesUrl).then((f) => f.stories);
+    try {
+      return await this._stories;
+    } catch (err) {
+      this._stories = null;
       throw err;
     }
   }

@@ -103,7 +103,7 @@ sehen | v | видеть, смотреть | =sehe, siehst, sieht, sehen, seht, 
 wissen | v | знать (что-то) | =weiß, weißt, wissen, wisst, wusste, gewusst
 kennen | v | знать (быть знакомым) | gekannt
 finden | v | находить; считать | gefunden
-geben | v | давать; es gibt — есть, имеется | =gebe, gibst, gibt, geben, gebt, gegeben, gib
+geben | v | давать; es gibt — есть, имеется | =gebe, gibst, gibt, geben, gebt, gab, gaben, gegeben, gib
 nehmen | v | брать | =nehme, nimmst, nimmt, nehmen, nehmt, genommen, nimm
 brauchen | v | нуждаться (мне нужно) | gebraucht
 kaufen | v | покупать | gekauft
@@ -131,7 +131,7 @@ nur | adv | только
 dann | adv | потом, тогда
 neu | adj | новый
 alt | adj | старый | älter, ältere, älteren, älteste
-schön | adj | красивый; прекрасно
+schön | adj | красивый; прекрасно | schönste, schönsten, schönster
 schwer | adj | трудный; тяжёлый
 leicht | adj | лёгкий
 Buch | n.n | книга | Bücher
@@ -455,7 +455,7 @@ Flughafen | n.m | аэропорт
 Flugzeug | n.n | самолёт
 Fahrrad | n.n | велосипед
 Taxi | n.n | такси
-Fahrkarte | n.f | билет (на проезд)
+Fahrkarte | n.f | билет (на проезд) | Fahrkarten
 Gleis | n.n | путь (на вокзале)
 Reise | n.f | поездка, путешествие
 reisen | v | путешествовать | gereist

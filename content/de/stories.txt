@@ -1,0 +1,626 @@
+# Мини-рассказы. Собирает tools/build_data.py → data/de/stories.json.
+#
+# === id | уровень | название (по-русски)
+# предложение | перевод          — 5–10 предложений
+# ? вопрос на понимание (по-русски) — ровно 3 вопроса
+# + верный ответ
+# - неверный ответ                  — у вопроса 3 варианта, из них 1 верный
+# ~ слово = перевод                 — для слов, которых нет в словаре
+#                                     (не считаются в «90% знакомых слов»)
+#
+# Слова разбираются как в sentences.txt: Wort{лемма} — подсказка для
+# неоднозначного слова, steht{aufstehen} … auf{aufstehen} — отделяемый глагол.
+# Все слова рассказа должны быть из его уровня или ниже.
+
+# ---------------- A1 ----------------
+
+=== a1-morgen | A1 | Утро Анны
+Es ist früh. | Ещё рано.
+Anna ist noch müde. | Анна ещё сонная.
+Sie trinkt einen Kaffee mit Milch. | Она пьёт кофе с молоком.
+Sie isst auch etwas Brot. | Ещё она ест немного хлеба.
+Dann hört sie Musik. | Потом она слушает музыку.
+Der Bus kommt bald. | Скоро придёт автобус.
+Anna geht schnell auf die Straße. | Анна быстро выходит на улицу.
+Der Bus ist schon da! | Автобус уже здесь!
+? Что Анна пьёт утром?
++ Кофе с молоком
+- Чай
+- Воду
+? Что Анна делает потом?
++ Слушает музыку
+- Читает книгу
+- Снова ложится спать
+? Почему Анна идёт быстро?
++ Скоро придёт автобус
+- Идёт дождь
+- Её ждёт подруга
+
+=== a1-einkaufen | A1 | Хлеб и яблоки
+Tom braucht Brot und Milch. | Тому нужны хлеб и молоко.
+Er geht in die Stadt. | Он идёт в город.
+Das Brot ist nicht teuer. | Хлеб недорогой.
+Die Milch ist auch billig. | Молоко тоже дешёвое.
+Tom möchte auch Äpfel kaufen. | Ещё Том хочет купить яблоки.
+Aber die Äpfel sind sehr teuer. | Но яблоки очень дорогие.
+Er nimmt nur zwei Äpfel. | Он берёт только два яблока.
+„Das sind zehn Euro, bitte.“ | «С вас десять евро, пожалуйста».
+Tom gibt der Frau das Geld. | Том даёт женщине деньги.
+„Danke und bis morgen!“ | «Спасибо и до завтра!»
+? Что нужно Тому?
++ Хлеб и молоко
+- Кофе и чай
+- Рыба и пиво
+? Какие сегодня яблоки?
++ Очень дорогие
+- Дешёвые
+- Маленькие
+? Сколько яблок берёт Том?
++ Два
+- Три
+- Десять
+
+=== a1-zug | A1 | Поездка в Берлин
+Lena fährt heute nach Berlin. | Лена сегодня едет в Берлин.
+Sie wartet am Bahnhof. | Она ждёт на вокзале.
+Der Zug kommt leider spät. | Поезд, к сожалению, опаздывает.
+Lena liest ein Buch. | Лена читает книгу.
+Dann kommt der Zug. | Потом приходит поезд.
+Im Zug ist es warm. | В поезде тепло.
+Lena schläft eine Stunde. | Лена спит целый час.
+In Berlin wartet Paul auf sie. | В Берлине её ждёт Пауль.
+? Куда едет Лена?
++ В Берлин
+- В Мюнхен
+- В Вену
+? Что Лена делает на вокзале?
++ Читает книгу
+- Пьёт кофе
+- Спит
+? Кто ждёт Лену в Берлине?
++ Пауль
+- Её мама
+- Её брат
+
+=== a1-familie | A1 | Моя семья
+Ich heiße Max. | Меня зовут Макс.
+Meine Familie ist nicht groß. | Моя семья небольшая.
+Mein Vater ist Arzt. | Мой папа врач.
+Meine Mutter arbeitet in der Schule. | Моя мама работает в школе.
+Ich habe eine Schwester. | У меня есть сестра.
+Sie heißt Eva und ist zehn. | Её зовут Ева, ей десять лет.
+Wir haben auch einen Hund. | А ещё у нас есть собака.
+Am Abend essen wir zusammen. | Вечером мы едим вместе.
+Ich liebe meine Familie. | Я люблю свою семью.
+? Кем работает папа Макса?
++ Врачом
+- Учителем
+- Водителем
+? Сколько лет Еве?
++ Десять
+- Два
+- Три
+? Что семья делает вечером?
++ Ест вместе
+- Смотрит фильм
+- Гуляет с собакой
+
+=== a1-wetter | A1 | Какая погода?
+Heute ist das Wetter schön. | Сегодня хорошая погода.
+Die Sonne ist da, und es ist warm. | Светит солнце, и тепло.
+Maria und Peter gehen in die Stadt. | Мария и Петер идут в город.
+Sie trinken dort einen Kaffee. | Там они пьют кофе.
+Am Abend ist es kalt. | Вечером холодно.
+Maria ist müde und will nach Hause. | Мария устала и хочет домой.
+Peter sagt: „Morgen{morgen} ist das Wetter vielleicht auch gut.“ | Петер говорит: «Завтра погода, может быть, тоже будет хорошей».
+? Какая погода днём?
++ Солнечно и тепло
+- Холодно и идёт дождь
+- Идёт снег
+? Куда идут Мария и Петер?
++ В город
+- В кино
+- На вокзал
+? Какая погода вечером?
++ Холодно
+- Жарко
+- Тепло
+
+=== a1-frei | A1 | Свободный день
+Heute muss Paul nicht arbeiten. | Сегодня Паулю не нужно на работу.
+Er schläft bis zehn Uhr. | Он спит до десяти часов.
+Dann spielt er mit dem Hund. | Потом он играет с собакой.
+Am Abend kommen Freunde. | Вечером приходят друзья.
+Paul kocht Fisch. | Пауль готовит рыбу.
+Sie essen und trinken Bier. | Они едят и пьют пиво.
+Dann sehen sie einen Film. | Потом они смотрят фильм.
+Der Film ist alt, aber gut. | Фильм старый, но хороший.
+Ein schöner Tag! | Прекрасный день!
+? До скольки спит Пауль?
++ До десяти
+- До двух
+- До трёх
+? Что готовит Пауль?
++ Рыбу
+- Суп
+- Яблоки
+? Какой фильм они смотрят?
++ Старый, но хороший
+- Новый и скучный
+- Очень страшный
+
+=== a1-arbeit | A1 | Новая работа
+Peter hat eine neue Arbeit. | У Петера новая работа.
+Er arbeitet jetzt in Hamburg. | Теперь он работает в Гамбурге.
+Er fährt mit dem Bus zur Arbeit. | На работу он ездит на автобусе.
+Die Arbeit ist nicht leicht. | Работа нелёгкая.
+Aber ein Mann dort hilft ihm. | Но один мужчина там ему помогает.
+Er heißt Tom und ist sehr nett. | Его зовут Том, и он очень приятный.
+Am Abend ist Peter müde. | Вечером Петер устаёт.
+Aber er findet die Arbeit gut. | Но работа ему нравится.
+? Где теперь работает Петер?
++ В Гамбурге
+- В Берлине
+- В Вене
+? Как Петер ездит на работу?
++ На автобусе
+- На поезде
+- На машине
+? Кто помогает Петеру?
++ Том
+- Анна
+- Его брат
+
+=== a1-kaffee | A1 | Кофе с подругой
+Lena und Eva trinken zusammen Kaffee. | Лена и Ева вместе пьют кофе.
+Eva möchte auch etwas essen. | Ева хочет ещё что-нибудь съесть.
+Sie hat Hunger. | Она голодна.
+Sie nimmt ein Brot mit Fisch. | Она берёт бутерброд с рыбой.
+Lena trinkt nur Tee. | Лена пьёт только чай.
+Sie fragt: „Wie ist dein Brot?“ | Она спрашивает: «Как твой бутерброд?»
+Eva sagt: „Sehr gut, danke!“ | Ева говорит: «Очень вкусный, спасибо!»
+Dann gibt Lena dem Mann zehn Euro. | Потом Лена даёт официанту десять евро.
+? Почему Ева хочет есть?
++ Она голодна
+- Она устала
+- Она заболела
+? Что пьёт Лена?
++ Только чай
+- Кофе с молоком
+- Пиво
+? Сколько денег даёт Лена?
++ Десять евро
+- Два евро
+- Три евро
+
+=== a1-geburtstag | A1 | День рождения Анны
+Heute hat Anna Geburtstag. | Сегодня у Анны день рождения.
+Viele Freunde kommen zu Anna. | К Анне приходит много друзей.
+Tom hat ein Buch für sie. | У Тома для неё книга.
+Max spielt Musik. | Макс играет музыку.
+Anna kocht viel Essen. | Анна готовит много еды.
+Sie essen, trinken und sprechen viel. | Они едят, пьют и много разговаривают.
+In der Nacht gehen die Freunde nach Hause. | Ночью друзья идут домой.
+Anna ist müde. | Анна устала.
+Aber der Tag war sehr schön. | Но день был очень хороший.
+? Что принёс Том?
++ Книгу
+- Цветы
+- Торт
+? Кто готовит еду?
++ Анна
+- Том
+- Макс
+? Когда друзья идут домой?
++ Ночью
+- Утром
+- Днём
+
+=== a1-deutsch | A1 | Мария учит немецкий
+Maria kommt aus Moskau. | Мария из Москвы.
+Sie wohnt jetzt in München. | Сейчас она живёт в Мюнхене.
+Sie lernt Deutsch. | Она учит немецкий.
+Deutsch ist schwer, aber schön. | Немецкий трудный, но красивый.
+Der Lehrer spricht langsam. | Учитель говорит медленно.
+Maria versteht schon viel. | Мария уже многое понимает.
+Am Abend liest sie ein Buch auf Deutsch. | Вечером она читает книгу на немецком.
+Bald kann sie gut Deutsch sprechen. | Скоро она сможет хорошо говорить по-немецки.
+? Откуда Мария?
++ Из Москвы
+- Из Вены
+- Из Гамбурга
+? Как говорит учитель?
++ Медленно
+- Быстро
+- Громко
+? Что Мария делает вечером?
++ Читает книгу на немецком
+- Смотрит фильм
+- Готовит ужин
+
+# ---------------- A2 ----------------
+
+=== a2-montag | A2 | Утро понедельника
+Am Montag steht{aufstehen} Lena um sechs Uhr auf{aufstehen}. | В понедельник Лена встаёт в шесть часов.
+Sie ist noch sehr müde. | Она ещё очень сонная.
+Zuerst macht sie Kaffee in der Küche. | Сначала она варит кофе на кухне.
+Zum Frühstück isst sie Brot mit Butter und Käse. | На завтрак она ест хлеб с маслом и сыром.
+Dann zieht{anziehen} sie die Jacke an{anziehen}. | Потом она надевает куртку.
+Draußen regnet es. | На улице идёт дождь.
+Leider hat sie keinen Regenschirm. | К сожалению, у неё нет зонта.
+Sie läuft schnell zur Haltestelle. | Она быстро бежит на остановку.
+Die Straßenbahn kommt pünktlich. | Трамвай приходит вовремя.
+Lena ist nass, aber sie ist pünktlich bei der Arbeit. | Лена мокрая, но приходит на работу вовремя.
+~ regenschirm = зонт
+? Во сколько встаёт Лена?
++ В шесть
+- В семь
+- В восемь
+? Что Лена ест на завтрак?
++ Хлеб с маслом и сыром
+- Яйцо и салат
+- Ничего не ест
+? Почему Лена мокрая?
++ Идёт дождь, а у неё нет зонта
+- Она упала в реку
+- Она была в бассейне
+
+=== a2-supermarkt | A2 | Покупки на неделю
+Am Samstag geht Familie Müller einkaufen. | В субботу семья Мюллер идёт за покупками.
+Sie fahren mit dem Auto zum Supermarkt. | Они едут в супермаркет на машине.
+Herr Müller hat eine lange Liste. | У господина Мюллера длинный список.
+Sie brauchen Gemüse, Obst, Fleisch und Reis. | Им нужны овощи, фрукты, мясо и рис.
+Die Tomaten sind heute im Angebot. | Помидоры сегодня по акции.
+Ein Kilo kostet nur zwei Euro. | Килограмм стоит всего два евро.
+Die Kinder wollen Schokolade, aber die Mutter sagt nein. | Дети хотят шоколад, но мама говорит «нет».
+An der Kasse wartet die Familie lange. | На кассе семья долго ждёт.
+Am Ende bezahlen sie hundert Euro. | В итоге они платят сто евро.
+~ liste = список
+? На чём семья едет в магазин?
++ На машине
+- На автобусе
+- На велосипеде
+? Что сегодня по акции?
++ Помидоры
+- Мясо
+- Шоколад
+? Сколько заплатила семья?
++ Сто евро
+- Двадцать евро
+- Пятьдесят евро
+
+=== a2-meer | A2 | Поездка к морю
+Im Sommer fahren Anna und Tom ans Meer. | Летом Анна и Том едут на море.
+Sie haben die Fahrkarten schon im Frühling gekauft. | Билеты они купили ещё весной.
+Der Zug fährt{abfahren} um sieben Uhr ab{abfahren}. | Поезд отправляется в семь часов.
+Tom hat einen großen Koffer. | У Тома большой чемодан.
+Anna hat nur eine kleine Tasche. | У Анны только маленькая сумка.
+Im Zug essen sie Brot und trinken Saft. | В поезде они едят хлеб и пьют сок.
+Leider hat der Zug eine Stunde Verspätung. | К сожалению, поезд опаздывает на час.
+Am Nachmittag kommen{ankommen} sie endlich an{ankommen}. | Днём они наконец приезжают.
+Das Wetter ist toll, und das Meer ist warm. | Погода отличная, и море тёплое.
+Sie gehen sofort an den Strand. | Они сразу идут на пляж.
+? Куда едут Анна и Том?
++ На море
+- В горы
+- В Берлин
+? На сколько опаздывает поезд?
++ На час
+- На десять минут
+- На три часа
+? Что они делают сразу после приезда?
++ Идут на пляж
+- Идут в отель
+- Ложатся спать
+
+=== a2-oma | A2 | Воскресенье у бабушки
+Jeden Sonntag besuchen wir unsere Oma. | Каждое воскресенье мы навещаем нашу бабушку.
+Sie wohnt allein in einem kleinen Haus mit Garten. | Она живёт одна в маленьком доме с садом.
+Oma ist schon alt, aber sie ist noch sehr gesund. | Бабушка уже старая, но ещё очень здоровая.
+Sie kocht immer Suppe und backt einen Kuchen. | Она всегда варит суп и печёт пирог.
+Mein Bruder spielt im Garten mit der Katze. | Мой брат играет в саду с кошкой.
+Mein Vater repariert die Tür. | Мой папа чинит дверь.
+Ich helfe Oma in der Küche. | Я помогаю бабушке на кухне.
+Nach dem Essen erzählt Oma eine Geschichte. | После обеда бабушка рассказывает историю.
+Am Abend fahren wir nach Hause. | Вечером мы едем домой.
+~ backt = печёт
+? Когда семья ездит к бабушке?
++ Каждое воскресенье
+- Каждую субботу
+- Раз в месяц
+? Что делает папа?
++ Чинит дверь
+- Варит суп
+- Играет с кошкой
+? Что делает бабушка после обеда?
++ Рассказывает историю
+- Спит
+- Смотрит телевизор
+
+=== a2-regen | A2 | Дождливый день
+Heute regnet es den ganzen Tag. | Сегодня весь день идёт дождь.
+Der Himmel ist dunkel. | Небо тёмное.
+Max wollte eigentlich Fußball spielen. | Вообще-то Макс хотел играть в футбол.
+Jetzt sitzt er zu Hause und ist traurig. | Теперь он сидит дома и грустит.
+Die Mutter hat eine Idee. | У мамы есть идея.
+„Wir können zusammen einen Kuchen machen!“ | «Мы можем вместе испечь пирог!»
+Max findet die Idee toll. | Максу идея очень нравится.
+Sie brauchen Eier, Zucker, Butter und Milch. | Им нужны яйца, сахар, масло и молоко.
+Nach einer Stunde ist der Kuchen fertig. | Через час пирог готов.
+Der Kuchen ist sehr lecker, und Max ist wieder froh. | Пирог очень вкусный, и Макс снова радуется.
+? Почему Макс грустит?
++ Из-за дождя нельзя играть в футбол
+- Он заболел
+- Он потерял мяч
+? Что предлагает мама?
++ Вместе испечь пирог
+- Пойти в кино
+- Посмотреть фильм
+? Когда пирог готов?
++ Через час
+- Через десять минут
+- Вечером
+
+=== a2-park | A2 | Выходные в парке
+Am Wochenende ist das Wetter endlich schön. | На выходных наконец хорошая погода.
+Eva und Paul treffen sich im Park. | Ева и Пауль встречаются в парке.
+Sie fahren mit dem Fahrrad um den See. | Они катаются на велосипеде вокруг озера.
+Dann machen sie eine Pause. | Потом они делают перерыв.
+Paul hat Brot, Käse und Obst mitgebracht. | Пауль принёс с собой хлеб, сыр и фрукты.
+Sie sitzen unter einem Baum und essen. | Они сидят под деревом и едят.
+Am Nachmittag spielen sie Fußball mit Freunden. | Днём они играют в футбол с друзьями.
+Am Abend gehen sie ins Kino. | Вечером они идут в кино.
+Der Film ist leider langweilig. | Фильм, к сожалению, скучный.
+Aber der Tag war trotzdem toll. | Но день всё равно был отличный.
+? Где встречаются Ева и Пауль?
++ В парке
+- В кафе
+- На вокзале
+? Что принёс Пауль?
++ Хлеб, сыр и фрукты
+- Пирог
+- Шоколад
+? Какой был фильм?
++ Скучный
+- Смешной
+- Страшный
+
+=== a2-buero | A2 | Трудный день в офисе
+Herr Schmidt arbeitet in einem Büro im Zentrum. | Господин Шмидт работает в офисе в центре.
+Heute hat er viel zu tun. | Сегодня у него много дел.
+Um neun Uhr hat er eine Besprechung mit dem Chef. | В девять у него совещание с начальником.
+Dann ruft{anrufen} ein Kunde an{anrufen}. | Потом звонит клиент.
+Der Kunde ist nicht zufrieden mit dem Projekt. | Клиент недоволен проектом.
+Herr Schmidt erklärt alles ganz ruhig. | Господин Шмидт всё спокойно объясняет.
+Zum Mittagessen hat er keine Zeit. | На обед у него нет времени.
+Am Nachmittag funktioniert der Computer nicht. | Днём не работает компьютер.
+Ein Kollege hilft ihm. | Ему помогает коллега.
+Um sechs Uhr hat Herr Schmidt endlich Feierabend. | В шесть часов у господина Шмидта наконец конец рабочего дня.
+? С кем совещание в девять?
++ С начальником
+- С клиентом
+- С коллегой
+? Чем недоволен клиент?
++ Проектом
+- Ценой
+- Компьютером
+? Что сломалось днём?
++ Компьютер
+- Телефон
+- Лифт
+
+=== a2-cafe | A2 | Встреча в кафе
+Maria wartet im Cafe auf Anna. | Мария ждёт Анну в кафе.
+Anna kommt zehn Minuten zu spät. | Анна опаздывает на десять минут.
+„Entschuldigung, der Bus hatte Verspätung!“ | «Извини, автобус опоздал!»
+Der Kellner bringt die Speisekarte. | Официант приносит меню.
+Maria bestellt einen Tee und ein Stück Kuchen. | Мария заказывает чай и кусок пирога.
+Anna möchte nur ein Glas Wasser, denn sie hat Durst. | Анна хочет только стакан воды, потому что хочет пить.
+Der Kuchen schmeckt sehr gut. | Пирог очень вкусный.
+Am Ende bezahlt Maria die Rechnung. | В конце Мария оплачивает счёт.
+„Nächstes Mal bezahle ich!“, sagt Anna. | «В следующий раз плачу я!» — говорит Анна.
+? Почему Анна опоздала?
++ Опоздал автобус
+- Она проспала
+- Она заблудилась
+? Что заказала Мария?
++ Чай и кусок пирога
+- Кофе
+- Суп
+? Кто платит?
++ Мария
+- Анна
+- Каждая за себя
+
+=== a2-arzt | A2 | У врача
+Seit gestern hat Peter Kopfschmerzen und Fieber. | Со вчерашнего дня у Петера болит голова и температура.
+Er ruft{anrufen} beim Arzt an{anrufen}. | Он звонит врачу.
+Er bekommt einen Termin um elf Uhr. | Ему назначают приём на одиннадцать часов.
+Beim Arzt muss er lange warten. | У врача ему приходится долго ждать.
+Der Arzt sagt: „Sie haben eine Erkältung.“ | Врач говорит: «У вас простуда».
+„Sie müssen drei Tage im Bett bleiben und viel Tee trinken.“ | «Вам нужно три дня лежать в постели и пить много чая».
+Peter holt Tabletten in der Apotheke. | Петер берёт таблетки в аптеке.
+Zu Hause schläft er den ganzen Nachmittag. | Дома он спит весь день.
+Nach drei Tagen ist er wieder gesund. | Через три дня он снова здоров.
+? Что у Петера?
++ Простуда
+- Сломанная нога
+- Болит зуб
+? Сколько дней нужно лежать в постели?
++ Три дня
+- Неделю
+- Один день
+? Где Петер берёт таблетки?
++ В аптеке
+- У врача
+- В супермаркете
+
+=== a2-umzug | A2 | Новая квартира
+Familie Schmidt zieht{umziehen} nach Wien um{umziehen}. | Семья Шмидт переезжает в Вену.
+Die neue Wohnung hat drei Zimmer und einen Balkon. | В новой квартире три комнаты и балкон.
+Die Küche ist klein, aber hell. | Кухня маленькая, но светлая.
+Die Kinder freuen sich über den Garten. | Дети радуются саду.
+Die Möbel kommen mit einem großen Auto. | Мебель привозят на большой машине.
+Der Nachbar hilft mit dem Schrank. | Сосед помогает со шкафом.
+Am Abend ist alles fertig. | К вечеру всё готово.
+Alle sind müde, aber glücklich. | Все устали, но счастливы.
+„Hier ist es wirklich gemütlich“, sagt die Mutter. | «Здесь правда уютно», — говорит мама.
+? Куда переезжает семья?
++ В Вену
+- В Мюнхен
+- В Берлин
+? Чему радуются дети?
++ Саду
+- Балкону
+- Новой школе
+? Кто помогает со шкафом?
++ Сосед
+- Папа
+- Друг семьи
+
+# ---------------- B1 ----------------
+
+=== b1-stelle | B1 | Собеседование
+Lena sucht schon seit drei Monaten eine neue Stelle. | Лена уже три месяца ищет новую работу.
+Letzte Woche hat sie endlich eine Einladung von einer Firma in München bekommen. | На прошлой неделе она наконец получила приглашение от фирмы в Мюнхене.
+Am Abend vor dem Termin hat sie alles genau vorbereitet. | Вечером накануне встречи она всё тщательно подготовила.
+Trotzdem konnte sie in der Nacht kaum schlafen. | И всё равно ночью она почти не могла уснуть.
+Sie ist sehr früh aufgestanden, weil sie den Zug nicht verpassen wollte. | Она встала очень рано, потому что не хотела опоздать на поезд.
+Der Chef war freundlich und hat ihr{sie} viele Fragen gestellt. | Начальник был приветлив и задал ей много вопросов.
+Lena hat ihm von ihrer Erfahrung erzählt. | Лена рассказала ему о своём опыте.
+Zwei Tage später hat die Firma angerufen. | Через два дня из фирмы позвонили.
+Sie haben gesagt, dass Lena die Stelle bekommt. | Ей сказали, что она получает эту работу.
+Lena war so glücklich, dass sie sofort ihre Eltern angerufen hat. | Лена была так счастлива, что сразу позвонила родителям.
+~ letzte = прошлая, последняя
+~ vorbereitet = подготовил(а) (vorbereiten — готовить заранее)
+~ kaum = едва, почти не
+~ ihrer = её, своей
+~ ihre = её, своих
+? Сколько Лена ищет работу?
++ Три месяца
+- Год
+- Две недели
+? Что было ночью перед собеседованием?
++ Лена почти не спала
+- Лена спала очень долго
+- Лена работала
+? Кому Лена сразу позвонила?
++ Родителям
+- Подруге
+- Начальнику
+
+=== b1-urlaub | B1 | Неудачный отпуск
+Letzten Sommer wollten Peter und Eva zwei Wochen am Meer verbringen. | Прошлым летом Петер и Ева хотели провести две недели на море.
+Schon am Flughafen gab es das erste Problem. | Уже в аэропорту возникла первая проблема.
+Der Flug hatte vier Stunden Verspätung. | Рейс задержали на четыре часа.
+Als sie endlich im Hotel angekommen sind, war das Zimmer noch nicht fertig. | Когда они наконец добрались до отеля, номер ещё не был готов.
+Am nächsten Tag hat es den ganzen Tag geregnet. | На следующий день весь день шёл дождь.
+Peter hat sich erkältet und musste im Bett bleiben. | Петер простудился, и ему пришлось лежать в постели.
+Eva ist allein ins Museum gegangen, weil sie nicht den ganzen Tag im Hotel sitzen wollte. | Ева пошла в музей одна, потому что не хотела весь день сидеть в отеле.
+Dort hat sie eine Frau aus Wien kennengelernt. | Там она познакомилась с женщиной из Вены.
+Die beiden haben zusammen gegessen und viel gelacht. | Они вместе пообедали и много смеялись.
+Am Ende war der Urlaub doch nicht so schlecht. | В итоге отпуск оказался не таким уж плохим.
+~ letzten = прошлым, последним
+~ verbringen = проводить (время)
+~ flug = рейс, полёт
+~ erkältet = простудился (sich erkälten)
+~ schlecht = плохой; плохо
+~ doch = всё-таки, всё же
+? Какая была первая проблема?
++ Рейс задержали на четыре часа
+- Потеряли багаж
+- Забыли паспорт
+? Что случилось с Петером?
++ Он простудился
+- Он сломал ногу
+- Он потерялся
+? С кем Ева познакомилась в музее?
++ С женщиной из Вены
+- Со старым другом
+- Со своим начальником
+
+=== b1-nachbar | B1 | Новый сосед
+Seit einem Monat wohnt ein neuer Nachbar neben uns. | Уже месяц рядом с нами живёт новый сосед.
+Am Anfang haben wir ihn kaum gesehen, weil er sehr viel arbeitet. | Сначала мы его почти не видели, потому что он очень много работает.
+Aber jeden Abend hat er laut Klavier gespielt. | Но каждый вечер он громко играл на пианино.
+Das hat uns gestört, denn unser Baby konnte nicht schlafen. | Это нам мешало, потому что наш малыш не мог уснуть.
+Deshalb hat mein Mann mit ihm gesprochen. | Поэтому мой муж с ним поговорил.
+Der Nachbar hat sich sofort entschuldigt. | Сосед сразу извинился.
+Er hat erklärt, dass er bald ein Konzert hat und viel üben muss. | Он объяснил, что у него скоро концерт и ему нужно много заниматься.
+Jetzt spielt er nur noch am Nachmittag. | Теперь он играет только днём.
+Letzte Woche hat er uns zu seinem Konzert eingeladen. | На прошлой неделе он пригласил нас на свой концерт.
+Es war toll, und jetzt sind wir gute Freunde. | Было здорово, и теперь мы хорошие друзья.
+~ kaum = едва, почти не
+~ gestört = мешало (stören — мешать)
+~ entschuldigt = извинился (sich entschuldigen)
+~ letzte = прошлая, последняя
+~ seinem = его, своему
+? Что мешало семье?
++ Сосед каждый вечер громко играл на пианино
+- Сосед слушал музыку по ночам
+- Собака соседа лаяла
+? Почему сосед много играл?
++ У него скоро концерт
+- Он учитель музыки
+- Ему было скучно
+? Чем всё закончилось?
++ Они стали друзьями
+- Сосед переехал
+- Они поссорились
+
+=== b1-fest | B1 | Сюрприз для мамы
+Nächste Woche wird unsere Mutter fünfzig. | На следующей неделе нашей маме исполнится пятьдесят.
+Mein Bruder und ich wollten für sie ein Fest machen, ohne dass sie es weiß. | Мы с братом хотели устроить для неё праздник, чтобы она об этом не знала.
+Wir haben heimlich alle Verwandten eingeladen. | Мы тайно пригласили всех родственников.
+Mein Vater hat einen Tisch im Restaurant gebucht. | Папа заказал столик в ресторане.
+Wir haben gesagt, dass wir nur zusammen essen gehen. | Мы сказали, что просто идём вместе поужинать.
+Als sie ins Restaurant gekommen ist, haben alle „Herzlichen Glückwunsch!“ gerufen. | Когда она вошла в ресторан, все закричали: «Поздравляем!»
+Zuerst hat sie gar nichts verstanden. | Сначала она вообще ничего не поняла.
+Dann hat sie vor Freude geweint. | Потом она заплакала от радости.
+Später hat sie gesagt, dass es ihr schönster Geburtstag war. | Позже она сказала, что это был её самый лучший день рождения.
+~ fünfzig = пятьдесят
+~ heimlich = тайно
+~ verwandten = родственники
+~ gerufen = закричали (rufen — кричать, звать)
+~ gar = (gar nichts — совсем ничего)
+~ freude = радость
+~ geweint = заплакала (weinen — плакать)
+~ ihr = её
+? Сколько исполняется маме?
++ Пятьдесят
+- Сорок
+- Шестьдесят
+? Где праздновали?
++ В ресторане
+- Дома
+- В саду
+? Как мама отреагировала?
++ Сначала ничего не поняла, потом заплакала от радости
+- Рассердилась
+- Сразу ушла домой
+
+=== b1-deutsch | B1 | Как я выучил немецкий
+Vor zwei Jahren bin ich mit meiner Familie nach Deutschland gezogen. | Два года назад я с семьёй переехал в Германию.
+Am Anfang habe ich fast nichts verstanden. | Сначала я почти ничего не понимал.
+Wenn mich jemand etwas gefragt hat, habe ich nur gelächelt. | Когда меня что-то спрашивали, я только улыбался.
+Deshalb habe ich einen Kurs besucht. | Поэтому я пошёл на курсы.
+Der Lehrer hat alles langsam und genau erklärt. | Учитель всё объяснял медленно и подробно.
+Jeden Tag habe ich neue Wörter gelernt und laut gelesen. | Каждый день я учил новые слова и читал вслух.
+Manchmal war es schwierig, aber ich habe nicht aufgehört. | Иногда было трудно, но я не бросал.
+Heute kann ich mit meinen Nachbarn sprechen und beim Arzt alles verstehen. | Сегодня я могу говорить с соседями и всё понимаю у врача.
+Ich bin stolz, dass ich so viel geschafft habe. | Я горжусь, что так много сумел.
+~ gezogen = переехал (ziehen — переезжать; тянуть)
+~ gelächelt = улыбался (lächeln — улыбаться)
+~ stolz = гордый
+? Когда рассказчик переехал в Германию?
++ Два года назад
+- В прошлом месяце
+- Десять лет назад
+? Что было сначала?
++ Он почти ничего не понимал
+- Он всё понимал
+- Он свободно говорил
+? Что он умеет сейчас?
++ Говорить с соседями и понимать врача
+- Писать книги на немецком
+- Преподавать немецкий

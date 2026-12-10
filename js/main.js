@@ -13,6 +13,7 @@ import { renderArticles } from './views/articles.js';
 import { renderTest, renderLevel } from './views/test.js';
 import { renderDialogues, renderDialogue } from './views/dialogues.js';
 import { renderSpeaking } from './views/speaking.js';
+import { renderStories, renderStory } from './views/stories.js';
 import { stopListening } from './listen.js';
 
 const root = document.getElementById('view');
@@ -32,6 +33,8 @@ const routes = {
   dialogues: renderDialogues,
   dialogue: renderDialogue,
   speak: renderSpeaking,
+  stories: renderStories,
+  story: renderStory,
 };
 
 let ctx = null;

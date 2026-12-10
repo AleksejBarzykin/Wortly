@@ -34,6 +34,7 @@ export const icons = {
   chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path class="line" d="M19 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-4"/></svg>',
   mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="line" x="9" y="3" width="6" height="11" rx="3"/><path class="line" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
   lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="line" x="5" y="11" width="14" height="10" rx="2"/><path class="line" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  story: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M12 6.5C10 5 7 4.5 3 5v13.5c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/></svg>',
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M5 12.5l4.5 4.5L19 7"/></svg>',
 };
 

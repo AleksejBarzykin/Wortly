@@ -25,9 +25,13 @@ if (synth) {
 }
 
 let activeButton = null;
+let current = null; // держим ссылку, иначе браузер может потерять событие end
 
-/** Произносит текст; кнопка подсвечивается, пока идёт озвучка. */
-export function speak(text, lang, button = null) {
+/**
+ * Произносит текст; кнопка подсвечивается, пока идёт озвучка.
+ * opts.rate — своя скорость (иначе из настроек), opts.onend — после окончания фразы.
+ */
+export function speak(text, lang, button = null, opts = {}) {
   if (!synth || !text) return;
   synth.cancel();
   activeButton?.classList.remove('speaking');
@@ -35,14 +39,19 @@ export function speak(text, lang, button = null) {
   u.lang = lang;
   const voice = pickVoice(lang);
   if (voice) u.voice = voice;
-  u.rate = getSpeechRate();
+  u.rate = opts.rate || getSpeechRate();
+  const done = (ok) => {
+    button?.classList.remove('speaking');
+    if (current === u) current = null;
+    opts.onend?.(ok);
+  };
+  u.onend = () => done(true);
+  u.onerror = () => done(false);
   if (button) {
     activeButton = button;
     button.classList.add('speaking');
-    const done = () => button.classList.remove('speaking');
-    u.onend = done;
-    u.onerror = done;
   }
+  current = u;
   synth.speak(u);
 }
 
